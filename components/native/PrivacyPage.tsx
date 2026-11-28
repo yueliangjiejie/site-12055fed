@@ -10,5 +10,5 @@ export default function PrivacyPage({
   content: PageContent;
   config: SiteConfig;
 }) {
-  return <LegalDoc config={config} content={content} path="/privacy/" />;
+  return <LegalDoc config={config} content={content} />;
 }

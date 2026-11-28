@@ -20,7 +20,7 @@ export default function ContactPage({
   return (
     <>
       <div className="band band-narrow">
-        <SiteHeader config={config} path="/contact/" strings={strings} />
+        <SiteHeader config={config} strings={strings} />
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
           <p className="hero-lede">{content.heroText}</p>

@@ -10,5 +10,5 @@ export default function CookiesPage({
   content: PageContent;
   config: SiteConfig;
 }) {
-  return <LegalDoc config={config} content={content} path="/cookies/" />;
+  return <LegalDoc config={config} content={content} />;
 }

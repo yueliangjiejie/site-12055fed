@@ -48,7 +48,6 @@ const zhCN: UiStrings = {
   runBazi: "开始排盘",
   runAgain: "重新排盘",
   workingBazi: "正在排盘…",
-  notReadyBazi: "先填出生信息",
   beforeRunBazi: "排出的四柱、五行与每柱简读会显示在这里。",
   resultTitle: "排盘结果",
   fourPillars: "四柱八字",
@@ -75,8 +74,6 @@ const zhCN: UiStrings = {
   errTimeFormat: "出生时间格式不对，请按“时:分”填写，如 12:00",
   errPlace: "请填写出生地（城市名即可）",
   errRange: "年份超出可排范围（1901–2050）",
-  notReadyZiwei: "先填出生信息",
-  notReadyHehun: "先填双方生辰",
 
   // —— 紫微斗数 ——
   ziweiTitle: "紫微斗数",
@@ -170,6 +167,7 @@ const zhCN: UiStrings = {
   pricingFaqTitle: "常见问题",
   planFreeTag: "永远免费 · 免注册",
   planIntroTag: "首月价，仅限新客户一次",
+  comingSoon: "即将开通",
   trustLine: "结账与扣款由结算方处理；会员可随时在账号里取消。",
   tableNote: "上表核查于",
 

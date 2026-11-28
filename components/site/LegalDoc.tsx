@@ -10,11 +10,9 @@ import { RichText } from "@/components/site/rich";
 export default function LegalDoc({
   content,
   config,
-  path,
 }: {
   content: PageContent;
   config: SiteConfig;
-  path: string;
 }) {
   const strings: UiStrings = uiStringsFor(config.language ?? "zh");
   const schema = content.schema as { dateModified?: string } | undefined;
@@ -22,7 +20,7 @@ export default function LegalDoc({
   return (
     <>
       <div className="band band-narrow">
-        <SiteHeader config={config} path={path} strings={strings} />
+        <SiteHeader config={config} strings={strings} />
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="hero-lede">{content.heroText}</p> : null}

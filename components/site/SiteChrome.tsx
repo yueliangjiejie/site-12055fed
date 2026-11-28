@@ -2,6 +2,7 @@
 // 全站页眉与页脚：品牌印记 + 导航（含手机菜单）+ 页脚三组链接与小字。
 // 文案全部来自 ui-strings 与 config（作为 props 传入，这里不 import site-config）。
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -10,8 +11,11 @@ function samePath(a: string, b: string): boolean {
   return norm(a) === norm(b);
 }
 
-export function SiteHeader({ config, path, strings }: { config: SiteConfig; path: string; strings: UiStrings }) {
+export function SiteHeader({ config, strings, currentPath }: { config: SiteConfig; strings: UiStrings; currentPath?: string }) {
   const [open, setOpen] = useState(false);
+  // 当前路径由 usePathname 得出；currentPath 仅作可选覆盖（如平台壳组件传入）。
+  const pathname = usePathname();
+  const path = currentPath ?? (pathname || "/");
   const nav = config.nav ?? [];
   const link = (item: { label: string; href: string }, extra?: string) => (
     <a

@@ -377,6 +377,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .plan-features li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--gold-deep); border-radius: 2px; }
 .plan-card .btn-primary,
 .plan-card .btn-secondary { margin-top: auto; justify-content: center; }
+/* 支付未接入时的会员卡占位：虚线框、中性色，明确不是可点的按钮 */
+.plan-soon { margin: var(--space-3) 0 0; align-self: stretch; margin-top: auto; text-align: center; padding: 13px 20px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-control); color: var(--ink-quiet); font-size: 16px; font-weight: 600; }
 .trust-line { color: var(--ink-quiet); font-size: 14px; text-align: center; margin-top: var(--space-5); }
 
 .table-wrap { overflow-x: auto; margin-top: var(--space-5); background: var(--card); border-radius: var(--radius-card); }

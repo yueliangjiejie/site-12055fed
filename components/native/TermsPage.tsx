@@ -10,5 +10,5 @@ export default function TermsPage({
   content: PageContent;
   config: SiteConfig;
 }) {
-  return <LegalDoc config={config} content={content} path="/terms/" />;
+  return <LegalDoc config={config} content={content} />;
 }

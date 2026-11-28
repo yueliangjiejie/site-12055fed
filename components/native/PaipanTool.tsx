@@ -252,10 +252,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
   function runBazi(event: FormEvent) {
     event.preventDefault();
-    if (baziMissing) {
-      document.getElementById(baziMissing as string)?.focus();
-      return;
-    }
+    if (baziMissing) document.getElementById(baziMissing as string)?.focus();
     const outcome = computeBazi({
       year: intOrNull(b.y), month: intOrNull(b.m), day: intOrNull(b.d),
       time: b.t, hourUnknown: b.u === "yes", place: b.p,
@@ -315,10 +312,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
   function runZiwei(event: FormEvent) {
     event.preventDefault();
-    if (ziweiMissing) {
-      document.getElementById(ziweiMissing as string)?.focus();
-      return;
-    }
+    if (ziweiMissing) document.getElementById(ziweiMissing as string)?.focus();
     const outcome = computeZiwei(intOrNull(z.y), intOrNull(z.m), intOrNull(z.d), z.t);
     if (!outcome.ok) {
       setZiweiState("error");
@@ -349,10 +343,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
   function runHehun(event: FormEvent) {
     event.preventDefault();
-    if (hehunMissing) {
-      document.getElementById(hehunMissing as string)?.focus();
-      return;
-    }
+    if (hehunMissing) document.getElementById(hehunMissing as string)?.focus();
     const mk = (y: string, m: string, d: string, t: string) => ({
       year: intOrNull(y), month: intOrNull(m), day: intOrNull(d), time: t, hourUnknown: false, place: "",
     });
@@ -497,8 +488,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </div>
                 <div className="capability-actions">
-                  <button type="submit" className="btn-primary primary" aria-disabled={baziMissing ? "true" : undefined}>
-                    {baziMissing ? strings.notReadyBazi : strings.runBazi}
+                  <button type="submit" className="btn-primary primary">
+                    {strings.runBazi}
                   </button>
                 </div>
               </form>
@@ -534,8 +525,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </div>
                 <div className="capability-actions">
-                  <button type="submit" className="btn-primary primary" aria-disabled={ziweiMissing ? "true" : undefined}>
-                    {ziweiMissing ? strings.notReadyZiwei : strings.runZiwei}
+                  <button type="submit" className="btn-primary primary">
+                    {strings.runZiwei}
                   </button>
                 </div>
               </form>
@@ -596,8 +587,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </fieldset>
                 <div className="capability-actions">
-                  <button type="submit" className="btn-primary primary" aria-disabled={hehunMissing ? "true" : undefined}>
-                    {hehunMissing ? strings.notReadyHehun : strings.runHehun}
+                  <button type="submit" className="btn-primary primary">
+                    {strings.runHehun}
                   </button>
                 </div>
               </form>

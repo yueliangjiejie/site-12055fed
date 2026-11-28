@@ -1,5 +1,5 @@
 // 会员方案与价格 —— 两张方案卡（免费 / 会员）并排，会员卡带首月价大字、
-// 划线原价与「之后」小字，结账链接走站点自己的 /api/pay/checkout；
+// 划线原价与「之后」小字；支付尚未接入，会员卡暂以「即将开通」占位，不设结账入口；
 // 下方是三列对照表与账单问答。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -21,7 +21,6 @@ export default function PricingPage({
   const free = plans?.items?.[0];
   const member = plans?.items?.[1];
   const freeCta = content.ctas[0];
-  const memberCta = content.ctas[1];
   const memberFeatures = member
     ? splitSentences(member.body).filter((sentence) => !sentence.includes("$"))
     : [];
@@ -30,7 +29,7 @@ export default function PricingPage({
   return (
     <>
       <div className="band band-narrow">
-        <SiteHeader config={config} path="/pricing/" strings={strings} />
+        <SiteHeader config={config} strings={strings} />
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
           <p className="hero-lede">{content.heroText}</p>
@@ -71,11 +70,7 @@ export default function PricingPage({
                 ))}
                 <li>首月价仅限新客户一次</li>
               </ul>
-              {memberCta ? (
-                <a className="btn-primary" data-shipsite-checkout data-product="member" href={memberCta.href}>
-                  {memberCta.label}
-                </a>
-              ) : null}
+              <p className="plan-soon">{strings.comingSoon}</p>
             </article>
           </div>
           <p className="trust-line">{strings.trustLine}</p>

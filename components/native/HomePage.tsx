@@ -51,7 +51,7 @@ export default function HomePage({ content, config }: PageProps) {
   return (
     <>
       <div className="band">
-        <SiteHeader config={config} path="/" strings={strings} />
+        <SiteHeader config={config} strings={strings} />
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{content.h1}</h1>
