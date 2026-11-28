@@ -1,0 +1,38 @@
+{
+  "title": "Cookie 政策｜八字算命",
+  "description": "八字算命如何使用浏览器存储：保存排盘偏好、会员登录状态，以及如何在你的浏览器里清除这些数据。",
+  "h1": "Cookie 政策",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "联系我们",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "本站存了什么",
+      "body": "本站使用浏览器本地存储（含 Cookie）保存少量必要数据：你的排盘输入偏好（例如时辰标记）、会员登录状态。免费排盘计算本身不读写这些数据。"
+    },
+    {
+      "id": "not-used-for",
+      "title": "不做什么",
+      "body": "本站不用 Cookie 做跨站跟踪，也不向广告网络共享你的出生信息或五行、命盘数据。"
+    },
+    {
+      "id": "clear",
+      "title": "如何清除",
+      "body": "在你的浏览器设置里清除本站数据即可删除以上内容；清除后下次排盘需重新输入出生信息，会员需重新登录。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie 政策",
+    "isPartOf": {
+      "name": "八字算命"
+    }
+  }
+}

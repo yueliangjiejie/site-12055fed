@@ -1,0 +1,16 @@
+{
+  "name": "八字算命",
+  "short_name": "八字算命",
+  "description": "免费在线八字排盘与紫微斗数排盘：免注册、浏览器本地计算、同一生辰同一张盘；按合婚、复合、子女缘、流年、财运点题生成可下载的个人报告。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#a32c22",
+  "theme_color": "#a32c22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

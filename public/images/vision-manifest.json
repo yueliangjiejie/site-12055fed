@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T15:59:19.821Z",
+  "assets": {
+    "/images/almanac-tongshu.png": {
+      "path": "/images/almanac-tongshu.png",
+      "width": 841,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "一只手握着显示2026年五月日历的手机屏幕，旁边放着两本红色结婚证，背景是白色花束。",
+      "subjectTags": [
+        "日历",
+        "手机",
+        "结婚证",
+        "黄历",
+        "花卉",
+        "日期"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T15:59:19.821Z",
+      "sourceEtag": "56f72d4ecfbbb0056e764052b784ca0f"
+    },
+    "/images/contact-letter.png": {
+      "path": "/images/contact-letter.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of hands writing calligraphy with a dip pen on a small card at a whitewashed wooden desk, surrounded by envelopes, ink bottles, wax seals, and letter-writing supplies.",
+      "subjectTags": [
+        "hands",
+        "calligraphy",
+        "letter",
+        "desk",
+        "ink",
+        "stationery"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T15:59:19.821Z",
+      "sourceEtag": "b16493acf03688785a1d7916d37e388e"
+    },
+    "/images/hero-xiang.png": {
+      "path": "/images/hero-xiang.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "昏暗室内，一座雕龙铜香炉置于红木几案上，炉盖升起一线青烟，背景有虚化的灯笼和木椅。",
+      "subjectTags": [
+        "香炉",
+        "青烟",
+        "寺庙",
+        "昏暗",
+        "铜器",
+        "民俗"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T15:59:19.821Z",
+      "sourceEtag": "0bef7ff8cbb47e75bdbb4a9b344630b3"
+    },
+    "/images/pricing-fu.png": {
+      "path": "/images/pricing-fu.png",
+      "width": 929,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A rose-gold toned dragon-shaped pendant with intricate scales and curled details, suspended against a plain light gray background.",
+      "subjectTags": [
+        "dragon",
+        "pendant",
+        "charm",
+        "metal",
+        "jewelry",
+        "amulet"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "entity-icon"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T15:59:19.821Z",
+      "sourceEtag": "956d1b52aee819d9a3dcc88952f56e2e"
+    },
+    "/images/qiantong.png": {
+      "path": "/images/qiantong.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "数个贴红色标签的竹签筒并排放于塑料箱中，筒内插满带红色顶端和编号的竹签，背景为墙面与告示。",
+      "subjectTags": [
+        "签筒",
+        "竹签",
+        "求签",
+        "庙宇",
+        "红色标签",
+        "民俗"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T15:59:19.821Z",
+      "sourceEtag": "3c3b49acc5fd653923b5d8649683b800"
+    },
+    "/images/temple-lanterns.png": {
+      "path": "/images/temple-lanterns.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "庙宇檐下成串悬挂的大红灯笼，灯笼上有金色汉字与编号牌，垂着黄色流苏，照亮昏暗的庙内走道。",
+      "subjectTags": [
+        "红灯笼",
+        "庙宇",
+        "汉字",
+        "流苏",
+        "民俗",
+        "昏暗"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T15:59:19.821Z",
+      "sourceEtag": "d3790990464dd15ddd6889be7a241ddb"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T15:59:19.821Z"
+  }
+}
