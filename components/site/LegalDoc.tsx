@@ -23,7 +23,7 @@ export default function LegalDoc({
         <SiteHeader config={config} strings={strings} />
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="hero-lede">{content.heroText}</p> : null}
+          {content.heroText ? <p className="hero-lede"><RichText text={content.heroText} /></p> : null}
           {updated ? (
             <p className="updated-line">
               {strings.lastUpdated} <time dateTime={updated}>{updated}</time>

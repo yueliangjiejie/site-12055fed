@@ -32,7 +32,7 @@ export default function PricingPage({
         <SiteHeader config={config} strings={strings} />
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
-          <p className="hero-lede">{content.heroText}</p>
+          <p className="hero-lede"><RichText text={content.heroText} /></p>
         </div>
         <figure className="band-media">
           <img alt="翻开的通书（老黄历）" height={1300} loading="lazy" src="/images/almanac-tongshu.png" width={841} />

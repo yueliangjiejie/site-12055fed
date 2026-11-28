@@ -8,13 +8,6 @@
       "label": "免费排盘看简读",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "开通会员",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "member"
     }
   ],
   "sections": [

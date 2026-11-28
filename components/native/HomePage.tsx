@@ -55,7 +55,7 @@ export default function HomePage({ content, config }: PageProps) {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{content.h1}</h1>
-            <p className="hero-lede">{content.heroText}</p>
+            <p className="hero-lede"><RichText text={content.heroText} /></p>
             <div className="hero-actions">
               {primaryCta ? (
                 <a className="quiet-link" href={primaryCta.href}>
@@ -152,7 +152,7 @@ function HowSection({ section }: { section: PageSection }) {
               <span className="step-no">{index + 1}</span>
               <div className="step-text">
                 <h3>{step.title}</h3>
-                <p>{step.body}</p>
+                <p><RichText text={step.body} /></p>
               </div>
             </li>
           ))}

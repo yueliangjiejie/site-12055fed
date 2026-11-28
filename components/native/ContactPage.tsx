@@ -23,7 +23,7 @@ export default function ContactPage({
         <SiteHeader config={config} strings={strings} />
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
-          <p className="hero-lede">{content.heroText}</p>
+          <p className="hero-lede"><RichText text={content.heroText} /></p>
           {cta ? (
             <div className="hero-actions">
               <a className="btn-gold" href={cta.href}>
