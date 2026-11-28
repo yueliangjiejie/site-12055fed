@@ -35,16 +35,16 @@ const CITY_NAMES = Object.keys(CITY_LONGITUDE);
 
 /* ————— 结果小部件 ————— */
 
-function PillarColumn({ role, gan, zhi, display, shiShen, strings, onBand = false }: {
-  role: string; gan: string; zhi: string; display: string; shiShen: string | null; strings: UiStrings; onBand?: boolean;
+function PillarColumn({ role, gan, zhi, display, shiShen }: {
+  role: string; gan: string; zhi: string; display: string; shiShen: string;
 }) {
   return (
-    <div className={`pillar${onBand ? " pillar--band" : ""}`}>
+    <div className="pillar">
       <span className="pillar-role">{role}</span>
       <span className="pillar-tile gan">{gan}</span>
       <span className="pillar-tile zhi">{zhi}</span>
       <span className="pillar-label">{display}</span>
-      {shiShen !== undefined ? <span className="pillar-shishen">{shiShen ?? strings.overviewTitle.replace(/简读$/, "")}</span> : null}
+      <span className="pillar-shishen">{shiShen}</span>
     </div>
   );
 }
@@ -82,22 +82,10 @@ function BaziChart({ result, strings }: { result: BaziResult; strings: UiStrings
       </div>
       <div className="result-chart">
         {pillars.map(({ role, info }) => (
-          <div className="pillar" key={role}>
-            <span className="pillar-role">{role}</span>
-            <span className="pillar-tile gan">{info.gan}</span>
-            <span className="pillar-tile zhi">{info.zhi}</span>
-            <span className="pillar-label">{info.display}</span>
-            <span className="pillar-shishen">{info.shiShen ?? "日主"}</span>
-          </div>
+          <PillarColumn key={role} role={role} gan={info.gan} zhi={info.zhi} display={info.display} shiShen={info.shiShen ?? "日主"} />
         ))}
         {result.pillars.hour ? (
-          <div className="pillar">
-            <span className="pillar-role">{strings.pillarHour}</span>
-            <span className="pillar-tile gan">{result.pillars.hour.gan}</span>
-            <span className="pillar-tile zhi">{result.pillars.hour.zhi}</span>
-            <span className="pillar-label">{result.pillars.hour.display}</span>
-            <span className="pillar-shishen">{result.pillars.hour.shiShen ?? "日主"}</span>
-          </div>
+          <PillarColumn role={strings.pillarHour} gan={result.pillars.hour.gan} zhi={result.pillars.hour.zhi} display={result.pillars.hour.display} shiShen={result.pillars.hour.shiShen ?? "日主"} />
         ) : (
           <div className="pillar">
             <span className="pillar-role">{strings.pillarHour}</span>
