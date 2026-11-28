@@ -110,10 +110,31 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handleApi } from "./backend/router.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const requestUrl = new URL(request.url);
+    // 站点自己的 /api 路由（登录、点题报告、支付、联系表单、行为事件）。
+    if (requestUrl.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, requestUrl);
+      apiResponse.headers.set("X-Content-Type-Options", "nosniff");
+      apiResponse.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      if (env.SHIPSITE_ENVIRONMENT !== "production") apiResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return apiResponse;
+    }
+    // 生产 Worker 在 workers.dev 上被访问、而站点公开地址是自有域名时，301 到同路径
+    // （上线连域后把访客与搜索排名一起搬过去）。目标仍是 workers.dev 时不重定向。
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      try {
+        const siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL);
+        if (requestUrl.hostname.endsWith(".workers.dev") && !siteUrl.hostname.endsWith(".workers.dev") && siteUrl.hostname !== requestUrl.hostname) {
+          return new Response(null, { status: 301, headers: { Location: `${siteUrl.origin}${requestUrl.pathname}${requestUrl.search}`, "Cache-Control": "public, max-age=3600" } });
+        }
+      } catch {}
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -127,6 +148,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

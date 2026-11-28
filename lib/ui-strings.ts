@@ -1,54 +1,195 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// 全站界面文案的唯一来源：页眉页脚、四个排盘工具的标签、状态、错误、
+// 结果标题、会员提示、联系表单。页面把 uiStringsFor(language) 作为 props
+// 传给客户端组件；客户端组件绝不 import lib/site-config。
+export type UiStrings = Record<string, string>;
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+const zhCN: UiStrings = {
+  // —— 页面骨架 ——
+  skip: "跳到主要内容",
+  navHome: "首页",
+  navPricing: "价格",
+  headerCta: "免费排盘",
+  openMenu: "打开菜单",
+  closeMenu: "关闭菜单",
+  footerHeading: "八字算命在线排盘",
+  footerBlurb: "排盘计算在你的浏览器里完成，出生信息不上传。深度报告是会员项目，云端生成后即取即走。",
+  footerRights: "独立运营的排盘工具站，与任何命理机构或大师无关。",
+  scrollTop: "回到顶部",
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  // —— 工具卡：模式 ——
+  toolCardTitle: "在线排盘",
+  toolCardLead: "填出生信息，选时辰，一分钟出盘。",
+  modeTablist: "选择排盘方式",
+  modeBazi: "八字排盘",
+  modeZiwei: "紫微斗数",
+  modeHehun: "八字合婚",
+  modeDianba: "烦恼点题",
+  privacyNote: "排盘在你的浏览器里完成，出生信息不上传服务器；免注册、不计次数。",
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  // —— 八字排盘 ——
+  baziTitle: "八字排盘",
+  baziIntro: "公历生日 + 出生时间 + 出生地，排出四柱、五行与日主简读。",
+  labelDate: "出生日期",
+  labelYear: "年",
+  labelMonth: "月",
+  labelDay: "日",
+  phYear: "1990",
+  phMonth: "6",
+  phDay: "15",
+  labelTime: "出生时间",
+  phTime: "12:00",
+  hintTime: "24 小时制；23:00–24:00 按“晚子时”处理。",
+  labelUnknown: "时辰不确定？",
+  optUnknownNo: "否，时辰确定",
+  optUnknownYes: "是，时辰不确定",
+  labelPlace: "出生地",
+  phPlace: "北京",
+  hintPlace: "用于真太阳时校正，城市名即可。",
+  runBazi: "开始排盘",
+  runAgain: "重新排盘",
+  workingBazi: "正在排盘…",
+  notReadyBazi: "先填出生信息",
+  beforeRunBazi: "排出的四柱、五行与每柱简读会显示在这里。",
+  resultTitle: "排盘结果",
+  fourPillars: "四柱八字",
+  pillarYear: "年柱",
+  pillarMonth: "月柱",
+  pillarDay: "日柱",
+  pillarHour: "时柱",
+  lunarLine: "农历",
+  zodiacLine: "生肖",
+  trueSolarLine: "真太阳时",
+  shichenLine: "时辰",
+  elementsTitle: "五行分布",
+  tenGodsTitle: "十神",
+  overviewTitle: "日主简读",
+  notesTitle: "排盘说明",
+  upsellBazi: "想问具体的事？用「烦恼点题」生成按你烦恼组织的深度报告（会员权益）。",
+
+  // —— 错误（与 lib/bazi.ts 的 error key 一一对应）——
+  errYear: "请填写出生年份",
+  errMonth: "请填写出生月份",
+  errDay: "请填写出生日期",
+  errDate: "这个日期不存在，请核对年月日",
+  errTime: "请填写出生时间，格式如 12:00",
+  errTimeFormat: "出生时间格式不对，请按“时:分”填写，如 12:00",
+  errPlace: "请填写出生地（城市名即可）",
+  errRange: "年份超出可排范围（1901–2050）",
+  notReadyZiwei: "先填出生信息",
+  notReadyHehun: "先填双方生辰",
+
+  // —— 紫微斗数 ——
+  ziweiTitle: "紫微斗数",
+  ziweiIntro: "按公历生日自动换算农历，安十二宫，看命宫主星与五行局。",
+  labelZiweiYear: "出生年份",
+  labelZiweiMonth: "月",
+  labelZiweiDay: "日",
+  labelZiweiTime: "出生时间",
+  hintZiweiTime: "时辰按 23:00–01:00 为子时换算。",
+  lunarAutoNote: "农历月日由公历生日自动换算。",
+  beforeRunZiwei: "十二宫盘面、命宫主星与五行局会显示在这里。",
+  runZiwei: "安星排盘",
+  workingZiwei: "正在安星…",
+  soulLine: "命主星",
+  bodyLine: "身主星",
+  fiveElementsLine: "五行局",
+  soulPalaceLine: "命宫",
+  palacesTitle: "十二宫",
+  palaceStars: "主星",
+  upsellZiwei: "夫妻宫、财帛宫的逐宫深读在「烦恼点题」报告里（会员权益）。",
+
+  // —— 八字合婚 ——
+  hehunTitle: "八字合婚",
+  hehunIntro: "两个人的出生信息各一份，看年差、日支冲合与五行生克。",
+  groupA: "甲方",
+  groupB: "乙方",
+  runHehun: "开始合婚",
+  workingHehun: "正在对照两盘…",
+  beforeRunHehun: "两张命盘、日支冲合与五行生克对照会显示在这里。",
+  ageGapLine: "年差",
+  clashLine: "日支关系",
+  clashNone: "无六冲",
+  relationLine: "日干五行",
+  verdictTitle: "合婚简读",
+  hisElements: "甲方五行",
+  herElements: "乙方五行",
+  yearsUnit: "岁",
+  upsellHehun: "完整合婚长报告（性格、节奏、相处建议）是会员项目，可在「烦恼点题」里选「合婚」生成。",
+
+  // —— 烦恼点题（服务端生成）——
+  dianbaTitle: "烦恼点题",
+  dianbaIntro: "排完盘，选一件最想问的事，生成按这份烦恼组织的深度报告。",
+  topicLabel: "想问什么",
+  topicMarriage: "合婚",
+  topicRekindle: "复合",
+  topicChildren: "子女缘",
+  topicYear: "流年",
+  topicWealth: "财运",
+  beforeRunDianba: "选一件想问的事，点「生成报告」。深度报告是会员项目。",
+  runDianba: "生成报告",
+  workingDianba: "正在生成报告…",
+  stepReadChart: "正在读取命盘",
+  stepOrganize: "正在按烦恼组织解读",
+  stepWrite: "正在撰写报告",
+  needChart: "请先在「八字排盘」里排出本命盘，再来点题。",
+  notConnected: "报告服务尚未连接：站长还没有配置生成服务。排盘不受影响，服务开通后这里会直接出报告。",
+  authNotConnected: "报告需要会员登录，登录服务尚未连接。排盘不受影响，服务开通后这里会直接出报告。",
+  loginToReport: "生成深度报告需要登录会员账号。没有会员？看会员方案。",
+  quotaExhausted: "本月 60 份报告额度已用完，次月自动恢复。",
+  dianbaFailed: "报告生成失败，请稍后再试。",
+  quotaNote: "会员每月 60 份深度报告，报告即时生成、即时查看。",
+  reportReady: "报告已生成",
+  dianbaOutputLabel: "你的报告",
+  downloadReport: "下载报告",
+
+  // —— 联系表单 ——
+  contactTitle: "联系我们",
+  contactIntro: "排盘问题、会员问题、数据问题，写在这里，我们读每一封。",
+  contactName: "称呼（可选）",
+  contactEmail: "你的邮箱",
+  contactMessage: "想说的话",
+  phMessage: "写清楚遇到的问题或想问的事，我们会尽快回复。",
+  contactSend: "发送",
+  contactSending: "正在发送…",
+  contactOk: "已收到。我们会尽快回复到你留下的邮箱。",
+  contactErr: "发送失败，请稍后再试，或减短内容重试。",
+  contactNeedFields: "请填写邮箱和想说的话。",
+
+  // —— 价格页 ——
+  billingMonthly: "按月付",
+  billingYearly: "按年付",
+  saveYearly: "年付省",
+  billedYearlyNote: "按年计费",
+  thenPrice: "之后",
+  mostPopular: "最受欢迎",
+  perMonth: "/月",
+  currentPlan: "当前方案",
+  goFree: "免费排盘",
+  goMember: "开通会员",
+  manageBilling: "管理订阅",
+  pricingFaqTitle: "常见问题",
+  planFreeTag: "永远免费 · 免注册",
+  planIntroTag: "首月价，仅限新客户一次",
+  trustLine: "结账与扣款由结算方处理；会员可随时在账号里取消。",
+  tableNote: "上表核查于",
+
+  // —— 通用 ——
+  reset: "重置",
+  examples: "示例",
+  learnMore: "了解更多",
+  backHome: "回到首页",
+  faqTitle: "常见问题",
+  hintTimeInline: "如 13:30",
+  hintPlaceShort: "用于真太阳时校正",
+  exampleLoad: "示例盘 · 点按一键载入",
+  contactReturnText: "想先亲手试一试？免费排一张盘只要生辰，不用注册。",
+  contactReturnLink: "回首页免费排盘",
+  lastUpdated: "最后更新",
+  exampleCaption: "例盘：2000 年 1 月 1 日 午时 · 北京，由本页同一套历法代码排出",
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+export const uiStringsZhCN: UiStrings = zhCN;
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  return uiStringsZhCN;
 }

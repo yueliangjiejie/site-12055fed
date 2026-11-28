@@ -190,6 +190,10 @@
   {
     "label": "价格",
     "href": "/pricing/"
+  },
+  {
+    "label": "联系我们",
+    "href": "/contact/"
   }
 ],
   "navGroups": [],

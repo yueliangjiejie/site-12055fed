@@ -1,0 +1,194 @@
+// 首页 —— 朱砂横幅（题图 + 例盘小样）+ 白色排盘卡（八字 / 紫微 / 合婚，
+// PaipanTool 内含第四个工具「按烦恼点题」的服务器报告卡）+ 步骤 + 题目卡
+// + 签筒宽幅 + 常见问答 + 页脚。例盘是构建期用本站同一套历法代码算出的真盘。
+import { computeBazi, type BaziResult } from "@/lib/bazi";
+import type { PageContent, PageSection } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import PaipanTool from "./PaipanTool";
+import ExampleLoadButton from "./ExampleLoadButton";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { RichText } from "@/components/site/rich";
+
+type PageProps = {
+  content: PageContent;
+  config: SiteConfig;
+};
+
+/** 例盘：竖排四柱小样，数据来自 computeBazi 的真实输出。 */
+function ExamplePillars({ result, strings }: { result: BaziResult; strings: UiStrings }) {
+  const pillars = [result.pillars.year, result.pillars.month, result.pillars.day, result.pillars.hour];
+  const roles = [strings.pillarYear, strings.pillarMonth, strings.pillarDay, strings.pillarHour];
+  return (
+    <div className="example-pillars">
+      {pillars.map((pillar, index) =>
+        pillar ? (
+          <div className="example-pillar" key={roles[index] ?? index}>
+            <span className="example-role">{roles[index]}</span>
+            <b className="example-gan">{pillar.gan}</b>
+            <b className="example-zhi">{pillar.zhi}</b>
+          </div>
+        ) : null,
+      )}
+    </div>
+  );
+}
+
+export default function HomePage({ content, config }: PageProps) {
+  const strings = uiStringsFor(config.language ?? "zh");
+  const example = computeBazi({ year: 2000, month: 1, day: 1, time: "12:00", hourUnknown: false, place: "北京" });
+  const how = content.sections?.[0];
+  const topics = content.sections?.[1];
+  const primaryCta = content.ctas[0];
+  const secondaryCta = content.ctas[1];
+  const exampleFigure = (
+    <figure className="example-figure">
+      {example.ok ? <ExamplePillars result={example.result} strings={strings} /> : null}
+      <figcaption>{strings.exampleCaption}</figcaption>
+    </figure>
+  );
+
+  return (
+    <>
+      <div className="band">
+        <SiteHeader config={config} path="/" strings={strings} />
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <h1>{content.h1}</h1>
+            <p className="hero-lede">{content.heroText}</p>
+            <div className="hero-actions">
+              {primaryCta ? (
+                <a className="quiet-link" href={primaryCta.href}>
+                  {primaryCta.label}
+                </a>
+              ) : null}
+              {secondaryCta ? (
+                <a className="quiet-link" href={secondaryCta.href}>
+                  {secondaryCta.label}
+                </a>
+              ) : null}
+            </div>
+          </div>
+          <div className="hero-side">
+            {example.ok ? (
+              <ExampleLoadButton
+                caption={strings.exampleLoad}
+                detail={{ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" }}
+              >
+                <ExamplePillars result={example.result} strings={strings} />
+              </ExampleLoadButton>
+            ) : null}
+          </div>
+        </div>
+      </div>
+      <main id="main" className="page-ground">
+        <PaipanTool
+          middleHead={
+            <>
+              {how ? <HowSection section={how} /> : null}
+              {topics ? <TopicsSection section={topics} /> : null}
+            </>
+          }
+          phoneExample={<div className="only-phone">{exampleFigure}</div>}
+          strings={strings}
+        />
+        <section className="gallery-band band-deep">
+          <div className="container">
+            <div className="gallery-grid">
+              <figure className="gallery-figure">
+                <img
+                  alt="庙里求签用的竹签筒与签支"
+                  height={1300}
+                  loading="lazy"
+                  src="/images/qiantong.png"
+                  width={867}
+                />
+              </figure>
+              <figure className="gallery-figure">
+                <img
+                  alt="红案上点燃的三炷线香"
+                  height={1253}
+                  loading="lazy"
+                  src="/images/hero-xiang.png"
+                  width={1880}
+                />
+              </figure>
+            </div>
+          </div>
+        </section>
+        {content.faq?.length ? (
+          <section className="section faq-section">
+            <div className="container faq-col">
+              <h2>{strings.faqTitle}</h2>
+              <dl className="faq-list">
+                {content.faq.map((item) => (
+                  <div className="faq-item" key={item.question}>
+                    <dt>{item.question}</dt>
+                    <dd><RichText text={item.answer} /></dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} strings={strings} />
+    </>
+  );
+}
+
+function HowSection({ section }: { section: PageSection }) {
+  return (
+    <section className="section steps-section">
+      <div className="container">
+        <div className="section-head"><h2 id={section.id}>{section.title}</h2>
+        <p className="section-body">
+          <RichText text={section.body} />
+        </p>
+        </div>
+        <ol className="plain-steps">
+          {section.steps?.map((step, index) => (
+            <li key={index}>
+              <span className="step-no">{index + 1}</span>
+              <div className="step-text">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function TopicsSection({ section }: { section: PageSection }) {
+  return (
+    <section className="section topics-section">
+      <div className="container">
+        <div className="section-head"><h2 id={section.id}>{section.title}</h2>
+        <p className="section-body">
+          <RichText text={section.body} />
+        </p>
+        </div>
+        <div className="topic-grid">
+          {section.items?.map((item) => (
+            <article className="topic-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p><RichText text={item.body} /></p>
+            </article>
+          ))}
+          <figure className="topic-photo">
+            <img
+              alt="庙廊下挂着的一排红灯笼"
+              height={1200}
+              loading="lazy"
+              src="/images/temple-lanterns.png"
+              width={900}
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}

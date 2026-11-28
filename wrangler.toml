@@ -41,6 +41,15 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-784abaf6-6a6-site-12055fed.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_3icyZxu3KuQcCYxKLfVffj"
+WAFFO_PRODUCT_ID_MEMBER = "PROD_0F7724aggLCdEXsRPY5Xev"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "site-12055fed-preview"
+database_id = "ae12917b-e11f-493a-b1ce-e882348353bb"
+migrations_dir = "migrations"
 
 [env.production]
 name = "shipsite-site-prj-784abaf6-6a6-site-12055fed"
@@ -61,3 +70,12 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-784abaf6-6a6-site-12055fed.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_STORE_ID = "STO_6PMcrVSMOUSHOryGmtpYUg"
+WAFFO_PRODUCT_ID_MEMBER = "PROD_6UKulxfDeVBADvgNOjFwJK"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "site-12055fed-prod"
+database_id = "d05be730-1a9d-4e58-ab2f-bf927f4874a6"
+migrations_dir = "migrations"

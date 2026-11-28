@@ -1,0 +1,67 @@
+// 联系我们 —— 表单卡放左边（访客落地即见），六类事项的说明在右侧；
+// 表单提交到站点自己的 /api/_site/contact，状态行即时反馈。
+import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { RichText } from "@/components/site/rich";
+import ContactForm from "./ContactForm";
+
+export default function ContactPage({
+  content,
+  config,
+}: {
+  content: PageContent;
+  config: SiteConfig;
+}) {
+  const strings = uiStringsFor(config.language ?? "zh");
+  const cta = content.ctas[0];
+
+  return (
+    <>
+      <div className="band band-narrow">
+        <SiteHeader config={config} path="/contact/" strings={strings} />
+        <div className="container narrow-head">
+          <h1>{content.h1}</h1>
+          <p className="hero-lede">{content.heroText}</p>
+          {cta ? (
+            <div className="hero-actions">
+              <a className="btn-gold" href={cta.href}>
+                {cta.label}
+              </a>
+            </div>
+          ) : null}
+        </div>
+        <figure className="band-media">
+          <img alt="摊开的信纸与毛笔" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />
+        </figure>
+      </div>
+      <main id="main" className="page-ground">
+        <section className="section">
+          <article className="container contact-grid">
+            <div className="contact-form-col">
+              <ContactForm strings={strings} />
+            </div>
+            <div className="contact-info-col">
+              {content.sections?.map((section) => (
+                <section className="contact-topic" id={section.id} key={section.id}>
+                  <h2>{section.title}</h2>
+                  <p>
+                    <RichText text={section.body} />
+                  </p>
+                </section>
+              ))}
+            </div>
+          </article>
+          <div className="contact-return">
+            <p>
+              {strings.contactReturnText}{" "}
+              <a className="quiet-link" href="/">{strings.contactReturnLink}</a>
+            </p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter config={config} strings={strings} />
+    </>
+  );
+}
