@@ -31,6 +31,9 @@ export default function ContactPage({
               </a>
             </div>
           ) : null}
+          <p className="updated-line" data-shipsite-updated>
+            {strings.lastUpdated} <time dateTime={new Date().toISOString().slice(0, 10)}>{new Date().toISOString().slice(0, 10)}</time>
+          </p>
         </div>
         <figure className="band-media">
           <img alt="摊开的信纸与毛笔" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />

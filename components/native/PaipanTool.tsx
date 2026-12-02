@@ -96,7 +96,6 @@ function BaziChart({ result, strings }: { result: BaziResult; strings: UiStrings
         )}
       </div>
       <ElementsBar fiveElementsText={result.fiveElementsText} counts={result.fiveElements} />
-      <span className="seal" aria-hidden="true" />
       <div className="read-block">
         <h3>{strings.overviewTitle}</h3>
         <p>{result.overview}</p>
@@ -131,7 +130,6 @@ function ZiweiChart({ result, strings }: { result: ZiweiResult; strings: UiStrin
         <span>{strings.soulLine} {result.soulStar}</span>
         <span>{strings.bodyLine} {result.bodyStar}</span>
       </div>
-      <span className="seal" aria-hidden="true" />
       <div className="palace-grid">
         {result.palaces.map((palace) => (
           <div className={`palace${palace.name === "命宫" ? " soul" : ""}`} key={palace.name}>
@@ -205,6 +203,16 @@ function HehunView({ result, strings }: { result: HehunResult; strings: UiString
 
 /* ————— 主组件 ————— */
 
+// 缺项提示用完整字段名（表单标签是「年/月/日/时/出生地」的短名，
+// 列表框与汇总句里用全名，访客才知道要补哪一格）。
+const BAZI_FIELD_NAMES: Record<string, string> = {
+  "bazi-b-y": "出生年份",
+  "bazi-b-m": "出生月份",
+  "bazi-b-d": "出生日期",
+  "bazi-b-t": "出生时间",
+  "bazi-b-p": "出生地",
+};
+
 export default function PaipanTool({ strings, middleHead, phoneExample }: {
   strings: UiStrings; middleHead?: ReactNode; phoneExample?: ReactNode;
 }) {
@@ -242,6 +250,12 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
   /* —— 八字 —— */
   const [b, setB] = useState({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+  const [baziShowErrors, setBaziShowErrors] = useState(false);
+  const baziGaps: Array<{ id: string; label: string }> = [];
+  if (!String(b.y).trim()) baziGaps.push({ id: "bazi-b-y", label: strings.labelYear });
+  if (!String(b.m).trim()) baziGaps.push({ id: "bazi-b-m", label: strings.labelMonth });
+  if (!String(b.d).trim()) baziGaps.push({ id: "bazi-b-d", label: strings.labelDay });
+  if (!String(b.t).trim() && b.u !== "yes") baziGaps.push({ id: "bazi-b-t", label: strings.labelTime });
   const [baziState, setBaziState] = useState<ToolState>("idle");
   const [baziResult, setBaziResult] = useState<BaziResult | null>(null);
   const [baziError, setBaziError] = useState("");
@@ -455,7 +469,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         <div className="tool-card">
           <div className="tool-card-top">
             <h2>{strings.toolCardTitle}</h2>
-            <p className="tool-lead">{strings.toolCardLead}</p>
           </div>
           <div className="mode-tabs" role="tablist" aria-label={strings.modeTablist} onKeyDown={onTablistKeyDown}>
             {tab("bazi", strings.modeBazi)}
@@ -466,23 +479,47 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           {/* —— 八字排盘 —— */}
           <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.bazi}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
-              <form noValidate onSubmit={runBazi}>
+              <form
+                id="bazi-form"
+                noValidate
+                onSubmit={(e) => {
+                  if (baziGaps.length > 0) {
+                    e.preventDefault();
+                    setBaziShowErrors(true);
+                    setBaziResult(null);
+                    setBaziState("error");
+                    setBaziError(
+                      `请填写${baziGaps
+                        .map((g) => BAZI_FIELD_NAMES[g.id] ?? g.label)
+                        .join("、")}后再点「开始排盘」。`,
+                    );
+                    document.getElementById(baziGaps[0].id)?.focus();
+                    return;
+                  }
+                  setBaziShowErrors(false);
+                  runBazi(e);
+                }}
+              >
                 <div className="field-grid">
                   <div className="field span-2">
                     <label htmlFor="bazi-b-y">{strings.labelYear}</label>
-                    <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} placeholder={strings.phYear} value={b.y} onChange={(e) => setB({ ...b, y: e.target.value })} />
+                    <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} aria-invalid={baziShowErrors && !String(b.y).trim()} aria-describedby={baziShowErrors && !String(b.y).trim() ? "bazi-b-y-err" : undefined} placeholder={strings.phYear} value={b.y} onChange={(e) => setB({ ...b, y: e.target.value })} />
+                    {baziShowErrors && !String(b.y).trim() ? <p className="field-error" id="bazi-b-y-err">请填写出生年份，如 1992</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-m">{strings.labelMonth}</label>
-                    <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} placeholder={strings.phMonth} value={b.m} onChange={(e) => setB({ ...b, m: e.target.value })} />
+                    <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} aria-invalid={baziShowErrors && !String(b.m).trim()} aria-describedby={baziShowErrors && !String(b.m).trim() ? "bazi-b-m-err" : undefined} placeholder={strings.phMonth} value={b.m} onChange={(e) => setB({ ...b, m: e.target.value })} />
+                    {baziShowErrors && !String(b.m).trim() ? <p className="field-error" id="bazi-b-m-err">请填写出生月份，1–12</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-d">{strings.labelDay}</label>
-                    <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} placeholder={strings.phDay} value={b.d} onChange={(e) => setB({ ...b, d: e.target.value })} />
+                    <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} aria-invalid={baziShowErrors && !String(b.d).trim()} aria-describedby={baziShowErrors && !String(b.d).trim() ? "bazi-b-d-err" : undefined} placeholder={strings.phDay} value={b.d} onChange={(e) => setB({ ...b, d: e.target.value })} />
+                    {baziShowErrors && !String(b.d).trim() ? <p className="field-error" id="bazi-b-d-err">请填写出生日期，1–31</p> : null}
                   </div>
                   <div className="field span-3">
                     <label htmlFor="bazi-b-t">{strings.labelTime} <span className="label-hint">{strings.hintTimeInline}</span></label>
-                    <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
+                    <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
+                    {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
                   </div>
                   <div className="field span-3">
                     <label htmlFor="bazi-b-u">{strings.labelUnknown}</label>
@@ -501,21 +538,12 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     </datalist>
                   </div>
                 </div>
-                <div className="capability-actions">
-                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
-                    onClick={(e) => {
-                      const form = (e.currentTarget as HTMLElement).closest("form");
-                      setB({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
-                      requestAnimationFrame(() => form?.requestSubmit());
-                    }}>
-                    {strings.exampleLoad}
-                  </button>
-                  <p className="example-credit" data-shipsite-example-credit>
-                    {strings.exampleCaption}
-                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
-                    {strings.exampleCaptionTail}
+                {baziShowErrors && baziGaps.length > 0 ? (
+                  <p className="form-error-summary" role="alert">
+                    还缺 {baziGaps.length} 项：{baziGaps.map((g) => g.label).join("、")}。补齐后再点「开始排盘」。
                   </p>
-
+                ) : null}
+                <div className="capability-actions">
                   <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runBazi}
                   </button>
@@ -525,6 +553,20 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 {baziState === "error" ? <p className="result-error" data-tool-error>{baziError}</p> : null}
                 {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
+              </div>
+              <div className="example-row">
+                <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                  onClick={() => {
+                    setB({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+                    requestAnimationFrame(() => (document.getElementById("bazi-form") as HTMLFormElement | null)?.requestSubmit());
+                  }}>
+                  {strings.exampleLoad}
+                </button>
+                <p className="example-credit" data-shipsite-example-credit>
+                  {strings.exampleCaption}
+                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                  {strings.exampleCaptionTail}
+                </p>
               </div>
             </section>
           </div>

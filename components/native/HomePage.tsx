@@ -46,7 +46,7 @@ export default function HomePage({ content, config }: PageProps) {
     <figure className="example-figure">
       {example.ok ? <ExamplePillars result={example.result} strings={strings} /> : null}
       <figcaption>
-        {strings.exampleCaption}
+        例盘样张（手机）：2000 年 1 月 1 日 午时 · 北京，以 
         <a rel="license noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">CC0 1.0 公有领域</a>
         {strings.exampleCaptionTail}
       </figcaption>
@@ -126,6 +126,29 @@ export default function HomePage({ content, config }: PageProps) {
           <section className="section faq-section">
             <div className="container faq-col">
               <h2>{strings.faqTitle}</h2>
+              <div className="table-scroll" role="region" aria-label="十二时辰对照表" tabIndex={0}>
+            <table className="mini-table">
+                <caption>十二时辰对照：一个时辰两小时，跨夜的那一格从 23 点起算。</caption>
+                <tbody>
+                  <tr>
+                    <th scope="row">地支</th>
+                    <td>子</td><td>丑</td><td>寅</td><td>卯</td><td>辰</td><td>巳</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">现代时间</th>
+                    <td>23–01</td><td>01–03</td><td>03–05</td><td>05–07</td><td>07–09</td><td>09–11</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">地支</th>
+                    <td>午</td><td>未</td><td>申</td><td>酉</td><td>戌</td><td>亥</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">现代时间</th>
+                    <td>11–13</td><td>13–15</td><td>15–17</td><td>17–19</td><td>19–21</td><td>21–23</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
               <dl className="faq-list">
                 {content.faq.map((item) => (
                   <div className="faq-item" key={item.question}>
@@ -170,7 +193,21 @@ function HowSection({ section }: { section: PageSection }) {
               <span className="step-no">{index + 1}</span>
               <div className="step-text">
                 <h3>{step.title}</h3>
-                <p><RichText text={step.body} /></p>
+                {(() => {
+                  const points = step.body
+                    .split("。")
+                    .map((part) => part.trim())
+                    .filter(Boolean);
+                  return points.length > 1 ? (
+                    <ul className="step-points">
+                      {points.map((point, i) => (
+                        <li key={i}>{point}。</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p><RichText text={step.body} /></p>
+                  );
+                })()}
               </div>
             </li>
           ))}
