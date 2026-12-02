@@ -467,7 +467,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           <div className="tool-card-top">
             <h2>{strings.toolCardTitle}</h2>
           </div>
-          <div className="mode-tabs" aria-label={strings.modeTablist}>
+          <div className="mode-tabs" role="group" aria-label={strings.modeTablist}>
             {tab("bazi", strings.modeBazi)}
             {tab("ziwei", strings.modeZiwei)}
             {tab("hehun", strings.modeHehun)}
