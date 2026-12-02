@@ -428,7 +428,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       aria-selected={mode === key}
       aria-controls={panelIds[key]}
       tabIndex={mode === key ? 0 : -1}
-      onClick={() => setMode(key)}
+      onClick={() => { setMode(key); document.getElementById(panelIds[key])?.scrollIntoView({ block: "start" }); }}
     >
       {label}
     </button>
@@ -449,7 +449,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 八字排盘 —— */}
-          <div data-instrument="bazi-paipan" id={panelIds.bazi} role="tabpanel" aria-labelledby={tabIds.bazi} hidden={mode !== "bazi"}>
+          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.bazi}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
               <form noValidate onSubmit={runBazi}>
                 <div className="field-grid">
@@ -501,7 +501,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 紫微斗数 —— */}
-          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} role="tabpanel" aria-labelledby={tabIds.ziwei} hidden={mode !== "ziwei"}>
+          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.ziwei}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
               <form noValidate onSubmit={runZiwei}>
                 <div className="field-grid">
@@ -538,7 +538,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 八字合婚 —— */}
-          <div data-instrument="hehun-paipan" id={panelIds.hehun} role="tabpanel" aria-labelledby={tabIds.hehun} hidden={mode !== "hehun"}>
+          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.hehun}>
             <section className="capability" data-capability="hehun-paipan" data-operation="tool-spec" data-state={hehunState}>
               <form noValidate onSubmit={runHehun}>
                 <fieldset className="group-pair">

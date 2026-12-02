@@ -1,5 +1,5 @@
 // /api/auth/*：Google 登录。站长未配置 GOOGLE_CLIENT_ID/SECRET 时，
-// start 一律如实回答 google_auth_not_configured（501），登录入口自身显示未连接。
+// start 对脚本答 409 google_auth_not_configured，对浏览器 302 回站内页面。
 import { json, readSession, createSessionToken, sessionCookie, CLEAR_COOKIE, SESSION_COOKIE, SESSION_TTL_MS } from "./util.mjs";
 
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -29,6 +29,8 @@ function sameOriginPath(candidate) {
 export async function handleAuth(request, env, path) {
   const url = new URL(request.url);
   switch (path) {
+    case "/api/auth/config":
+      return json({ sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) });
     case "/api/auth/google/start":
       return googleStart(request, env, url);
     case "/api/auth/google/callback":
@@ -42,9 +44,19 @@ export async function handleAuth(request, env, path) {
   }
 }
 
+// 未连接 Google 时：脚本（Accept 非 html）拿 409 + 错误码；
+// 浏览器被送回站内一页，看到的是人话，不是一段 JSON。
+function notConfigured(request, url) {
+  const accept = request.headers.get("accept") ?? "";
+  if (accept.includes("text/html") && !accept.includes("application/json")) {
+    return Response.redirect(new URL("/?signin=not_configured", url.origin).toString(), 302);
+  }
+  return json({ error: "google_auth_not_configured" }, 409);
+}
+
 async function googleStart(request, env, url) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-    return json({ error: "google_auth_not_configured" }, 501);
+    return notConfigured(request, url);
   }
   const returnTo = sameOriginPath(url.searchParams.get("to"));
   const payload = b64url(JSON.stringify({ n: crypto.randomUUID(), t: Date.now(), to: returnTo }));
@@ -61,7 +73,7 @@ async function googleStart(request, env, url) {
 
 async function googleCallback(request, env, url) {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
-    return json({ error: "google_auth_not_configured" }, 501);
+    return notConfigured(request, url);
   }
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state") ?? "";

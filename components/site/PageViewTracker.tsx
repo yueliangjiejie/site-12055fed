@@ -14,7 +14,9 @@ export default function PageViewTracker() {
     } catch {
       referrer = "";
     }
-    trackEvent("page_view", { referrer });
+    const first = !(window as unknown as { __shipsiteEntered?: boolean }).__shipsiteEntered;
+    (window as unknown as { __shipsiteEntered?: boolean }).__shipsiteEntered = true;
+    trackEvent("page_view", { referrer, entrance: first });
   }, [pathname]);
   return null;
 }

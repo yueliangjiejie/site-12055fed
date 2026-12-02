@@ -95,6 +95,7 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; path?: str
         <div className="footer-small">
           <span>© {year} {config.brandName}</span>
           <span>{config.footerNote || strings.footerRights}</span>
+          <a className="footer-credit" href="https://shipsite.ai" rel="noopener">由 ShipSite 构建</a>
         </div>
       </div>
     </footer>
