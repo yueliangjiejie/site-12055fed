@@ -180,6 +180,195 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/zinv-yuan/",
+      "contentKey": "zinv-yuan",
+      "title": "八字子女缘排盘｜免费看子女缘",
+      "description": "输入生辰免费排出四柱，从子女宫（时柱）、食伤与流年看子女缘的厚薄与相处节奏；想看完整解读，可在首页生成点题报告。",
+      "index": true,
+      "canonical": "/zinv-yuan/",
+      "navLabel": "子女缘",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/zinv-yuan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/fuhe/",
+      "contentKey": "fuhe",
+      "title": "八字看复合｜你们还有缘分吗",
+      "description": "把两个人的生辰并排排出合盘：日支相合还是相冲、五行互补还是相耗、年差几岁，免费看；完整复合解读在首页生成点题报告。",
+      "index": true,
+      "canonical": "/fuhe/",
+      "navLabel": "看复合",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/fuhe/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "排盘方法与原理｜盘是怎么算出来的",
+      "description": "年柱按立春、月柱按节气、时柱用真太阳时校正经度并叠加 1986–1991 夏令时：本站排盘的每一步依据与自检方式。",
+      "index": true,
+      "canonical": "/methodology/",
+      "navLabel": "排盘原理",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/taisui/",
+      "contentKey": "taisui",
+      "title": "犯太岁生肖查询｜今年哪些生肖犯太岁",
+      "description": "2026 丙午年犯太岁的生肖是马、鼠、牛、兔：值、冲、害、破各自的来由与分量，以及怎么放回自己的盘里看。",
+      "index": true,
+      "canonical": "/taisui/",
+      "navLabel": "犯太岁",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/taisui/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/liunian/",
+      "contentKey": "liunian",
+      "title": "流年运势排盘｜今年运程免费查",
+      "description": "流年就是每年的干支：2026 是丙午。看它与日主的十神关系、与大运的叠加，免费排出今年的流年盘。",
+      "index": true,
+      "canonical": "/liunian/",
+      "navLabel": "流年运势",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/liunian/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/hehun/",
+      "contentKey": "hehun",
+      "title": "八字合婚排盘｜两人命盘免费对照",
+      "description": "输入两人的出生年月日与时辰，当场并排排出两副四柱：日支关系、五行互补、年差一眼看得到，完整合婚解读在点题报告里。",
+      "index": true,
+      "canonical": "/hehun/",
+      "navLabel": "合婚排盘",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hehun/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/ziwei-paipan/",
+      "contentKey": "ziwei-paipan",
+      "title": "紫微斗数排盘在线｜免费十二宫命盘与简读",
+      "description": "输入生辰当场排出紫微斗数十二宫，十四主星落宫与每宫一句简读，安星按传统规则，全在浏览器本地算。",
+      "index": true,
+      "canonical": "/ziwei-paipan/",
+      "navLabel": "紫微排盘",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/ziwei-paipan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
     }
   ],
   "nav": [
@@ -1341,6 +1530,39 @@
         {
           "label": "会员方案与价格",
           "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "专题",
+      "links": [
+        {
+          "label": "子女缘",
+          "href": "/zinv-yuan/"
+        },
+        {
+          "label": "看复合",
+          "href": "/fuhe/"
+        },
+        {
+          "label": "排盘原理",
+          "href": "/methodology/"
+        },
+        {
+          "label": "犯太岁",
+          "href": "/taisui/"
+        },
+        {
+          "label": "流年运势",
+          "href": "/liunian/"
+        },
+        {
+          "label": "合婚排盘",
+          "href": "/hehun/"
+        },
+        {
+          "label": "紫微排盘",
+          "href": "/ziwei-paipan/"
         }
       ]
     },

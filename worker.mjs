@@ -120,10 +120,21 @@ export default {
     // 站点自己的 /api 路由（登录、点题报告、支付、联系表单、行为事件）。
     if (requestUrl.pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env, requestUrl);
-      apiResponse.headers.set("X-Content-Type-Options", "nosniff");
-      apiResponse.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-      if (env.SHIPSITE_ENVIRONMENT !== "production") apiResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
-      return apiResponse;
+      // A Response built by Response.redirect() (or Response.json() of a
+      // redirect) carries immutable headers: setting one throws
+      // "Can't modify immutable headers", which the runtime answers as a 500.
+      // Copy the headers into a fresh Response instead, so every API answer —
+      // a 302 included — keeps the transport headers without a throw.
+      const apiHeaders = new Headers(apiResponse.headers);
+      apiHeaders.set("X-Content-Type-Options", "nosniff");
+      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      if (env.SHIPSITE_ENVIRONMENT !== "production") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+      const nullBody = apiResponse.status === 204 || apiResponse.status === 304;
+      return new Response(nullBody ? null : apiResponse.body, {
+        status: apiResponse.status,
+        statusText: apiResponse.statusText,
+        headers: apiHeaders,
+      });
     }
     // 生产 Worker 在 workers.dev 上被访问、而站点公开地址是自有域名时，301 到同路径
     // （上线连域后把访客与搜索排名一起搬过去）。目标仍是 workers.dev 时不重定向。

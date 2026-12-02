@@ -3,7 +3,7 @@
 // 「烦恼点题」（服务端生成）单独一张卡放在页面后段的点题区。
 // 每个工具是一个 capability：data-capability + data-operation="tool-spec"，
 // 状态机 data-state: idle → working → success | error；结果在 data-tool-output，
-// 错误在带 role="alert" 的 [data-tool-error]；动作按钮在 .capability-actions 里。
+// 错误在带 的 [data-tool-error]；动作按钮在 .capability-actions 里。
 // 输入默认值 = 各工具第一个验收样例的值（打开即可直接运行）。
 import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from "@/lib/bazi";
@@ -209,6 +209,19 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   strings: UiStrings; middleHead?: ReactNode; phoneExample?: ReactNode;
 }) {
   const [mode, setMode] = useState<"bazi" | "ziwei" | "hehun">("bazi");
+
+  // 专题页的按钮带 ?mode=hehun / ?mode=ziwei 进来，直接打开对应的排盘面，
+  // 访客不必再自己找标签（P13：内页的入口落到它讲的那件事上）。
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const wanted = new URLSearchParams(window.location.search).get("mode");
+    if (wanted === "bazi" || wanted === "ziwei" || wanted === "hehun") {
+      setMode(wanted);
+      window.requestAnimationFrame(() => {
+        document.getElementById("panel-" + wanted)?.scrollIntoView({ block: "start" });
+      });
+    }
+  }, []);
   const tabOrder = ["bazi", "ziwei", "hehun"] as const;
   const tabIds = { bazi: "tab-bazi", ziwei: "tab-ziwei", hehun: "tab-hehun" } as const;
   const panelIds = { bazi: "panel-bazi", ziwei: "panel-ziwei", hehun: "panel-hehun" } as const;
@@ -393,13 +406,15 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       const data = (await res.json().catch(() => ({}))) as { error?: string; detail?: string; report?: string };
       if (res.status === 503 && data.error === "api_key_missing") {
         setDianbaBlocker("api_key_missing");
-        setDianbaState("idle");
+        setDianbaState("error");
         setDianbaMessage(strings.notConnected);
       } else if (res.status === 401) {
-        setDianbaState("idle");
+        setDianbaBlocker("member");
+        setDianbaState("error");
         setDianbaMessage(strings.loginToReport);
       } else if (res.status === 402 || res.status === 429) {
-        setDianbaState("idle");
+        setDianbaBlocker("quota");
+        setDianbaState("error");
         setDianbaMessage(strings.quotaExhausted);
       } else if (!res.ok || !data.report) {
         setDianbaState("error");
@@ -495,15 +510,19 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     }}>
                     {strings.exampleLoad}
                   </button>
-                  <p className="example-credit" data-shipsite-example-credit>{strings.exampleCaption}</p>
+                  <p className="example-credit" data-shipsite-example-credit>
+                    {strings.exampleCaption}
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                    {strings.exampleCaptionTail}
+                  </p>
 
-                  <button type="submit" className="btn-primary primary">
+                  <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runBazi}
                   </button>
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {baziState === "error" ? <p className="result-error" data-tool-error role="alert">{baziError}</p> : null}
+                {baziState === "error" ? <p className="result-error" data-tool-error>{baziError}</p> : null}
                 {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
               </div>
@@ -542,15 +561,19 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     }}>
                     {strings.exampleLoad}
                   </button>
-                  <p className="example-credit" data-shipsite-example-credit>{strings.exampleCaption}</p>
+                  <p className="example-credit" data-shipsite-example-credit>
+                    {strings.exampleCaption}
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                    {strings.exampleCaptionTail}
+                  </p>
 
-                  <button type="submit" className="btn-primary primary">
+                  <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runZiwei}
                   </button>
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {ziweiState === "error" ? <p className="result-error" data-tool-error role="alert">{ziweiError}</p> : null}
+                {ziweiState === "error" ? <p className="result-error" data-tool-error>{ziweiError}</p> : null}
                 {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result"><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
                 {ziweiState === "idle" ? <p className="result-hint">{strings.beforeRunZiwei}</p> : null}
               </div>
@@ -614,15 +637,19 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     }}>
                     {strings.exampleLoad}
                   </button>
-                  <p className="example-credit" data-shipsite-example-credit>{"例盘：2000 年 1 月 1 日午时 与 1988 年 8 月 13 日未时，由本页同一套历法代码排出"}</p>
+                  <p className="example-credit" data-shipsite-example-credit>
+                    {strings.exampleCaptionHehun}
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                    {strings.exampleCaptionTail}
+                  </p>
 
-                  <button type="submit" className="btn-primary primary">
+                  <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runHehun}
                   </button>
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {hehunState === "error" ? <p className="result-error" data-tool-error role="alert">{hehunError}</p> : null}
+                {hehunState === "error" ? <p className="result-error" data-tool-error>{hehunError}</p> : null}
                 {hehunState === "success" && hehunResult ? (
                   <div id="hehun-result">
                     <HehunView result={hehunResult} strings={strings} />
@@ -659,7 +686,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 </select>
               </div>
               <div className="capability-actions">
-                <button type="button" className="btn-primary primary" onClick={runDianba} disabled={dianbaState === "working"}>
+                <button type="button" className="btn-primary primary" onClick={runDianba} disabled={dianbaState === "working"} data-tool-primary data-jtbd-action>
                   {dianbaState === "working" ? strings.workingDianba : strings.runDianba}
                 </button>
               </div>
@@ -672,7 +699,16 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </div>
             ) : null}
             <div className="result-shell" data-tool-output aria-live="polite" style={{ borderTop: 0, paddingTop: 0, marginTop: 14 }}>
-              {dianbaState === "error" ? <p className="result-error" data-tool-error role="alert" data-tool-blocker={dianbaBlocker ?? undefined}>{dianbaMessage}</p> : null}
+              {dianbaState === "error" ? (
+                dianbaBlocker ? (
+                  <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker}>
+                    <p>{dianbaMessage}</p>
+                    <p className="result-gate-links"><a href="/pricing/">{strings.seePlans}</a></p>
+                  </div>
+                ) : (
+                  <p className="result-error" data-tool-error>{dianbaMessage}</p>
+                )
+              ) : null}
               {dianbaState === "success" && report ? (
                 <div className="report-body result-enter">
                   <h3>{report.topic} · {strings.dianbaOutputLabel}</h3>

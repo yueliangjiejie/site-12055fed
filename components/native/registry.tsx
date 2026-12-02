@@ -10,10 +10,14 @@ import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
+import TopicPage from "./TopicPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
 // An unregistered route renders the deterministic composition.
+// 2026-12-02 (repair): the seven topic pages the owner asked for share one
+// native layout (TopicPage), so each route renders its own content with the
+// site's chrome instead of the fallback composition.
 
 export type NativeRouteProps = {
   route: Route;
@@ -28,5 +32,11 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
+  "/zinv-yuan/": TopicPage,
+  "/fuhe/": TopicPage,
+  "/methodology/": TopicPage,
+  "/taisui/": TopicPage,
+  "/liunian/": TopicPage,
+  "/hehun/": TopicPage,
+  "/ziwei-paipan/": TopicPage,
 };
-

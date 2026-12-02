@@ -7,6 +7,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import PaipanTool from "./PaipanTool";
 import ExampleLoadButton from "./ExampleLoadButton";
+import SigninNotice from "./SigninNotice";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/rich";
 
@@ -44,7 +45,11 @@ export default function HomePage({ content, config }: PageProps) {
   const exampleFigure = (
     <figure className="example-figure">
       {example.ok ? <ExamplePillars result={example.result} strings={strings} /> : null}
-      <figcaption>{strings.exampleCaption}</figcaption>
+      <figcaption>
+        {strings.exampleCaption}
+        <a rel="license noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">CC0 1.0 公有领域</a>
+        {strings.exampleCaptionTail}
+      </figcaption>
     </figure>
   );
 
@@ -52,6 +57,7 @@ export default function HomePage({ content, config }: PageProps) {
     <>
       <div className="band">
         <SiteHeader config={config} strings={strings} />
+        <SigninNotice language={config.language} />
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{content.h1}</h1>

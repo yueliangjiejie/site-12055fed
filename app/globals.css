@@ -689,3 +689,77 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
   border-color: #8a1f12;
   box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
 }
+
+/* —— 登录未开通的说明（/?signin=not_configured）———————————————
+   这是一句正常说明，不是错误：深色横幅上留一层浅底，文字仍用米白。 */
+.signin-notice {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(248, 241, 228, 0.5);
+  background: rgba(248, 241, 228, 0.14);
+  color: var(--paper);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* —— 区块左边缘统一（业主 B14：三步 / 题目 / 常见问题的左边缘对到同一条容器内容边）——
+   之前 .section-head 与 .faq-col 用 margin-inline:auto 居中，窄盒子让标题比其它区块
+   偏右/偏左，视觉上不齐；统一靠左，所有区块从容器内容边 152px 起。 */
+.section-head,
+.steps-section .section-head { margin-inline: 0; }
+/* 常见问题用窄阅读栏，但仍从容器内容边起（1200 容器居中后左边 + 32 内边距 = 152）。 */
+.faq-col {
+  max-width: 760px;
+  margin-left: max(0px, calc((100% - 1200px) / 2));
+  margin-right: auto;
+}
+
+/* —— 专题页（/zinv-yuan/ /fuhe/ /methodology/ /taisui/ /liunian/ /hehun/ /ziwei-paipan/）——
+   两栏：左边正文（一行 45–75 字），右边一栏「这条页给什么」+ 回工具的主按钮。 */
+.topic-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(28px, 4vw, 56px); align-items: start; }
+@media (max-width: 960px) { .topic-layout { grid-template-columns: minmax(0, 1fr); } .topic-aside-card { position: static; } }
+.topic-prose { max-width: 46em; min-width: 0; }
+.topic-prose .topic-section + .topic-section { margin-top: clamp(26px, 3vw, 42px); }
+.topic-prose h2 { font-family: var(--font-display); font-size: var(--type-h3, 26px); margin-bottom: 10px; }
+.topic-prose p { color: var(--ink-soft); font-size: 17px; line-height: 1.8; margin: 0 0 12px; }
+.topic-list { margin: 8px 0 0; padding-left: 1.2em; }
+.topic-list li { color: var(--ink-soft); font-size: 17px; line-height: 1.75; margin-bottom: 10px; }
+.topic-list li strong { color: var(--ink); }
+.topic-prose .table-wrap { margin-top: 14px; }
+.topic-faq dl { margin: 0; }
+.topic-faq .faq-item { padding: 14px 0; border-bottom: 1px solid rgba(160, 138, 114, 0.35); }
+.topic-faq dt { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.topic-faq dd { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.8; }
+.topic-aside-card { position: sticky; top: 90px; background: var(--card); border: 1px solid rgba(160, 138, 114, 0.4); border-radius: var(--radius-card, 16px); padding: 20px; box-shadow: 0 10px 30px rgba(43, 26, 18, 0.06); display: grid; gap: 12px; }
+.topic-aside-title { margin: 0; font-weight: 700; color: var(--ink); }
+.topic-aside-card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.topic-aside-cta { display: inline-flex; justify-content: center; text-decoration: none; }
+.topic-aside-card .quiet-link { font-size: 15px; }
+.topic-closing { text-align: center; }
+
+/* —— B9：聚焦与报错必须两种样子（后加，覆盖上面的旧规则）———————————
+   聚焦 = 深墨 2px 边 + 金色光环 + 纸白底；报错 = 深朱边 + 浅朱底 + 朱红光环。
+   报错态卡片里正在输入的那一格显示聚焦的样子，只有没在输入且标了错误的格子才是朱红。 */
+.capability[data-state="error"] .text-input,
+.capability[data-state="error"] .select,
+.capability .text-input[aria-invalid="true"],
+.capability .select[aria-invalid="true"] {
+  border-color: #8a1f12; border-width: 2px;
+  background: #fbeeea;
+  box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
+}
+.capability .text-input:focus,
+.capability .text-input:focus-visible,
+.capability .select:focus,
+.capability .select:focus-visible,
+.capability[data-state="error"] .text-input:focus,
+.capability[data-state="error"] .text-input:focus-visible,
+.capability[data-state="error"] .select:focus,
+.capability[data-state="error"] .select:focus-visible {
+  border-color: #2b1a12; border-width: 2px;
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px rgba(196, 150, 50, 0.55);
+  outline: none;
+}

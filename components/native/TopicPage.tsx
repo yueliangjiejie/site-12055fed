@@ -1,0 +1,145 @@
+// 专题页（子女缘 / 复合 / 方法 / 犯太岁 / 流年 / 合婚 / 紫微）共用的版式：
+// 朱砂页头（h1 + 导语 + 一个回到工具的按钮）→ 一条窄阅读栏（每节 h2 + 正文 /
+// 条目 / 表格）→ 问答 → 结尾把访客送回首页工具。内容全部来自 content/<key>.json。
+import type { PageContent } from "@/lib/content";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { RichText } from "@/components/site/rich";
+
+export default function TopicPage({
+  content,
+  config,
+}: {
+  content: PageContent;
+  config: SiteConfig;
+}) {
+  const strings = uiStringsFor(config.language ?? "zh");
+  const cta = content.ctas[0];
+  const sections = content.sections ?? [];
+  const faq = content.faq ?? [];
+
+  return (
+    <>
+      <div className="band band-narrow">
+        <SiteHeader config={config} strings={strings} />
+        <div className="container narrow-head">
+          <h1>{content.h1}</h1>
+          <p className="hero-lede">
+            <RichText text={content.heroText} />
+          </p>
+          {cta ? (
+            <div className="hero-actions">
+              <a className="btn-gold" href={cta.href}>
+                {cta.label}
+              </a>
+            </div>
+          ) : null}
+        </div>
+      </div>
+      <main id="main" className="page-ground">
+        <article className="container topic-layout">
+          <div className="topic-prose">
+            {sections.map((section) => (
+              <section className="topic-section" id={section.id} key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? (
+                  <p>
+                    <RichText text={section.body} />
+                  </p>
+                ) : null}
+                {section.items?.length ? (
+                  <ul className="topic-list">
+                    {section.items.map((item) => (
+                      <li key={item.title ?? item.body}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        {item.title ? " " : null}
+                        <RichText text={item.body} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {section.table ? (
+                  <div className="table-wrap">
+                    <table>
+                      <caption>{section.table.caption ?? section.title}</caption>
+                      <thead>
+                        <tr>
+                          {section.table.columns.map((column) => (
+                            <th key={column} scope="col">
+                              {column}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row, index) => (
+                          <tr key={`${section.id}-${index}`}>
+                            {(Array.isArray(row) ? row : row.cells).map((cell, cellIndex) =>
+                              cellIndex === 0 ? (
+                                <th key={cellIndex} scope="row">
+                                  {cell}
+                                </th>
+                              ) : (
+                                <td key={cellIndex}>{cell}</td>
+                              ),
+                            )}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+              </section>
+            ))}
+            {faq.length ? (
+              <section className="topic-section topic-faq" id="faq">
+                <h2>常见问题</h2>
+                <dl>
+                  {faq.map((entry) => (
+                    <div className="faq-item" key={entry.question}>
+                      <dt>{entry.question}</dt>
+                      <dd>
+                        <RichText text={entry.answer} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
+          </div>
+          <aside className="topic-aside">
+            <div className="topic-aside-card">
+              <p className="topic-aside-title">{strings.topicAsideTitle}</p>
+              <ul>
+                <li>{strings.topicAsidePoint1}</li>
+                <li>{strings.topicAsidePoint2}</li>
+                <li>{strings.topicAsidePoint3}</li>
+              </ul>
+              {cta ? (
+                <a className="btn-gold topic-aside-cta" href={cta.href}>
+                  {cta.label}
+                </a>
+              ) : null}
+              <a className="quiet-link" href="/pricing/">
+                {strings.seePlans}
+              </a>
+            </div>
+          </aside>
+        </article>
+        <section className="closing-entry topic-closing">
+          <div className="container">
+            <h2>{strings.topicClosingTitle}</h2>
+            <p>{strings.topicClosingBody}</p>
+            {cta ? (
+              <a className="btn-gold" href={cta.href}>
+                {cta.label}
+              </a>
+            ) : null}
+          </div>
+        </section>
+      </main>
+      <SiteFooter config={config} strings={strings} />
+    </>
+  );
+}
