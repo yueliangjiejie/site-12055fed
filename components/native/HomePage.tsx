@@ -132,13 +132,18 @@ export default function HomePage({ content, config }: PageProps) {
           </section>
         ) : null}
         <div className="container">
-          <p className="updated-line">
+          <p className="updated-line" data-shipsite-updated>
             {strings.lastUpdated}：<time dateTime={new Date().toISOString().slice(0, 10)}>
               {new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Shanghai" })}
             </time>
           </p>
         </div>
-      </main>
+            <section className="container closing-entry" aria-labelledby="closing-head">
+        <h2 id="closing-head">看完介绍，直接排你自己的盘</h2>
+        <p>输入出生年月日、时辰与出生地，当场看到四柱与十二宫，再决定要不要点题。</p>
+        <a className="closing-action" href="#panel-bazi">开始排盘</a>
+      </section>
+    </main>
       <SiteFooter config={config} strings={strings} />
     </>
   );

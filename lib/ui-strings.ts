@@ -12,7 +12,7 @@ const zhCN: UiStrings = {
   openMenu: "打开菜单",
   closeMenu: "关闭菜单",
   footerHeading: "八字算命在线排盘",
-  footerBlurb: "排盘计算在你的浏览器里完成，出生信息不上传。深度报告是会员项目，云端生成后即取即走。",
+  footerBlurb: "排盘在你的设备上完成，生辰不上传；只有生成点题报告时，才会把这张盘的结构化数据发到本站服务器交给云端模型。免注册、不计次数。",
   footerRights: "独立运营的排盘工具站，与任何命理机构或大师无关。",
   scrollTop: "回到顶部",
 
@@ -24,7 +24,7 @@ const zhCN: UiStrings = {
   modeZiwei: "紫微斗数",
   modeHehun: "八字合婚",
   modeDianba: "烦恼点题",
-  privacyNote: "排盘在你的浏览器里完成，出生信息不上传服务器；免注册、不计次数。",
+  privacyNote: "排盘在你的设备上完成，生辰不上传；只有生成点题报告时，才会把这张盘的结构化数据发到本站服务器交给云端模型。免注册、不计次数。",
 
   // —— 八字排盘 ——
   baziTitle: "八字排盘",

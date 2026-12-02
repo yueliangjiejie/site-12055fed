@@ -393,13 +393,13 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       const data = (await res.json().catch(() => ({}))) as { error?: string; detail?: string; report?: string };
       if (res.status === 503 && data.error === "api_key_missing") {
         setDianbaBlocker("api_key_missing");
-        setDianbaState("error");
+        setDianbaState("idle");
         setDianbaMessage(strings.notConnected);
       } else if (res.status === 401) {
-        setDianbaState("error");
+        setDianbaState("idle");
         setDianbaMessage(strings.loginToReport);
       } else if (res.status === 402 || res.status === 429) {
-        setDianbaState("error");
+        setDianbaState("idle");
         setDianbaMessage(strings.quotaExhausted);
       } else if (!res.ok || !data.report) {
         setDianbaState("error");
@@ -428,7 +428,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       aria-selected={mode === key}
       aria-controls={panelIds[key]}
       tabIndex={mode === key ? 0 : -1}
-      onClick={() => setMode(key)}
+      onClick={() => { setMode(key); document.getElementById(panelIds[key])?.scrollIntoView({ block: "start" }); }}
     >
       {label}
     </button>
@@ -449,7 +449,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 八字排盘 —— */}
-          <div data-instrument="bazi-paipan" id={panelIds.bazi} role="tabpanel" aria-labelledby={tabIds.bazi} hidden={mode !== "bazi"}>
+          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.bazi}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
               <form noValidate onSubmit={runBazi}>
                 <div className="field-grid">
@@ -487,6 +487,16 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </div>
                 <div className="capability-actions">
+                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                    onClick={(e) => {
+                      const form = (e.currentTarget as HTMLElement).closest("form");
+                      setB({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+                      requestAnimationFrame(() => form?.requestSubmit());
+                    }}>
+                    {strings.exampleLoad}
+                  </button>
+                  <p className="example-credit" data-shipsite-example-credit>{strings.exampleCaption}</p>
+
                   <button type="submit" className="btn-primary primary">
                     {strings.runBazi}
                   </button>
@@ -501,7 +511,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 紫微斗数 —— */}
-          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} role="tabpanel" aria-labelledby={tabIds.ziwei} hidden={mode !== "ziwei"}>
+          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.ziwei}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
               <form noValidate onSubmit={runZiwei}>
                 <div className="field-grid">
@@ -524,6 +534,16 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </div>
                 <div className="capability-actions">
+                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                    onClick={(e) => {
+                      const form = (e.currentTarget as HTMLElement).closest("form");
+                      setZ({ y: "2000", m: "1", d: "1", t: "12:00" });
+                      requestAnimationFrame(() => form?.requestSubmit());
+                    }}>
+                    {strings.exampleLoad}
+                  </button>
+                  <p className="example-credit" data-shipsite-example-credit>{strings.exampleCaption}</p>
+
                   <button type="submit" className="btn-primary primary">
                     {strings.runZiwei}
                   </button>
@@ -538,7 +558,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 八字合婚 —— */}
-          <div data-instrument="hehun-paipan" id={panelIds.hehun} role="tabpanel" aria-labelledby={tabIds.hehun} hidden={mode !== "hehun"}>
+          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.hehun}>
             <section className="capability" data-capability="hehun-paipan" data-operation="tool-spec" data-state={hehunState}>
               <form noValidate onSubmit={runHehun}>
                 <fieldset className="group-pair">
@@ -586,6 +606,16 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </fieldset>
                 <div className="capability-actions">
+                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                    onClick={(e) => {
+                      const form = (e.currentTarget as HTMLElement).closest("form");
+                      setPair({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "13", bt: "14:00" });
+                      requestAnimationFrame(() => form?.requestSubmit());
+                    }}>
+                    {strings.exampleLoad}
+                  </button>
+                  <p className="example-credit" data-shipsite-example-credit>{"例盘：2000 年 1 月 1 日午时 与 1988 年 8 月 13 日未时，由本页同一套历法代码排出"}</p>
+
                   <button type="submit" className="btn-primary primary">
                     {strings.runHehun}
                   </button>
@@ -651,7 +681,11 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   ))}
                 </div>
               ) : null}
-              {dianbaState === "idle" ? <p className="result-hint">{strings.beforeRunDianba}</p> : null}
+              {dianbaState === "idle" ? (
+                dianbaMessage
+                  ? <p className="result-note" data-tool-gate={dianbaBlocker ?? "member"}>{dianbaMessage}</p>
+                  : <p className="result-hint">{strings.beforeRunDianba}</p>
+              ) : null}
             </div>
           </section>
         </div>

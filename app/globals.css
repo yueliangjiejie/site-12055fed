@@ -267,7 +267,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .footer-brand .brand { margin-bottom: 14px; }
 .footer-blurb { color: var(--paper-soft); font-size: 14px; max-width: 30em; margin: 0; }
 .footer-group h3 { font-size: 15px; color: var(--accent); margin-bottom: 12px; }
-.footer-group a { display: block; color: var(--paper-soft); text-decoration: none; padding: 7px 0; font-size: 15px; }
+.footer-group a { display: flex; align-items: center; min-height: 44px; color: var(--paper-soft); text-decoration: none; padding: 2px 0; font-size: 15px; }
 .footer-group a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
 .footer-group a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .footer-small { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(248, 241, 228, 0.16); color: var(--paper-faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
@@ -393,12 +393,12 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); align-items: start; }
 .contact-form-col { background: var(--card); border-radius: var(--radius-card); padding: var(--space-5); }
 .contact-info-col { display: grid; gap: var(--space-5); }
-.contact-topic h2 { font-size: 20px; margin-bottom: 6px; }
+.contact-topic h2 { font-size: var(--type-h3); margin-bottom: 6px; }
 .contact-topic p { color: var(--ink-soft); margin: 0; }
 
 .reading-col { max-width: 40em; margin-inline: auto; padding-block: var(--space-7) var(--space-8); }
 .legal-section { margin-bottom: var(--space-6); }
-.legal-section h2 { font-size: 22px; margin-bottom: var(--space-3); }
+.legal-section h2 { font-size: var(--type-h3); margin-bottom: var(--space-3); }
 .updated-line { color: var(--paper-on-dark-soft); font-size: 14px; margin-top: var(--space-3); }
 .legal-ctas { margin-top: var(--space-6); display: flex; gap: var(--space-5); }
 
@@ -601,7 +601,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
    1) 三步区块：标题与三列都从容器左缘起（与工具卡、题区同一条左线）。
    2) 标签按钮：未选中也有底色与边框；选中用品牌深红实底。
    3) 输入框：聚焦 = 深墨描边 + 金色光环；留空报错 = 深红描边 + 浅红底 + 红晕。 */
-.steps-section .section-head { margin-inline: 0; }
+.steps-section .section-head { margin-inline: auto; }
 
 .mode-tab[aria-selected="true"] {
   background: var(--background);
@@ -640,3 +640,52 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
    墨灰 --ink-quiet 在 #a32c22 上只有 1.23:1，读不出来。 */
 .band .updated-line,
 .band .updated-line time { color: var(--paper); }
+
+/* —— 修复轮：三张排盘面板常驻、干支色块、聚焦与报错区分、触达尺寸 —— */
+.capability-panel { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; scroll-margin-top: 24px; }
+.capability-panel:first-of-type { border-top: 0; margin-top: 4px; padding-top: 0; }
+.capability-title { font-family: var(--font-serif); font-size: 18px; margin: 0 0 10px; color: var(--ink); }
+.capability-title .capability-sub { font-family: var(--font-body); font-size: 13px; font-weight: 400; color: var(--ink-soft); margin-left: 8px; }
+/* 干支格子：无论浅底还是深底，字都读得出来 */
+.example-gan, .example-zhi, .pillar-tile {
+  background: #fdf8ee; color: #2b1a12; border: 1px solid #cbb08a; line-height: 1.15;
+}
+.example-gan { background: #f7e2ae; }
+.band .example-gan, .band .example-zhi, .band .pillar-tile { color: #2b1a12; }
+/* 未选中的面板按钮：有底色有边框，看着就是控件 */
+.mode-tab { background: #ffffff; border: 1.5px solid #a08a72; color: var(--ink); }
+.mode-tab[aria-current="true"], .mode-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+/* 聚焦 = 深墨边 + 金环；出错 = 朱红边 + 朱红环，两种状态一眼分得开 */
+.capability .text-input:focus-visible, .capability .select:focus-visible {
+  border-color: #2b1a12; border-width: 2px; box-shadow: 0 0 0 3px rgba(196, 150, 50, 0.55); outline: none;
+}
+.capability[data-state="error"] .text-input, .capability[data-state="error"] .select {
+  border-color: #a32c22; border-width: 2px; box-shadow: 0 0 0 3px rgba(163, 44, 34, 0.16);
+}
+/* 页脚链接：手机上给足触达高度 */
+.footer-links a, .footer-nav a, .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 首页收尾：回到工具的入口 */
+.closing-entry { text-align: center; padding: var(--space-6) var(--space-5); margin-top: var(--space-6); background: var(--paper); border: 1px solid var(--gold-line); border-radius: var(--radius-card); }
+.closing-entry h2 { font-size: var(--type-h3); margin-bottom: var(--space-2); }
+.closing-entry p { color: var(--ink-quiet); margin: 0 auto var(--space-4); max-width: 34em; }
+.closing-action { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: var(--radius-control); background: var(--background); color: var(--paper); font-weight: 700; text-decoration: none; }
+.closing-action:hover, .closing-action:focus-visible { background: var(--background-deep); color: var(--paper); }
+
+/* —— 主按钮悬停：亮度与投影变化，让静态指针也有反馈 —— */
+.btn-primary:hover:not(:disabled), .btn-gold:hover { filter: brightness(1.08); box-shadow: 0 8px 20px rgba(43, 26, 18, 0.22); }
+.btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+/* —— 能力面板：点击/锚点跳转时避开吸顶页眉 —— */
+.capability-panel { scroll-margin-top: 96px; }
+
+/* 示例控件：面板内的安静次要按钮 + 出处小字 */
+.example-btn { font-size: 14px; }
+.example-credit { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #6b5b4d; }
+/* 报错态即使正在输入也保持深红边，和聚焦态的墨色/金晕区分开 */
+.capability .text-input[aria-invalid="true"],
+.capability .select[aria-invalid="true"],
+.capability[data-state="error"] .text-input:focus-visible,
+.capability[data-state="error"] .select:focus-visible {
+  border-color: #8a1f12;
+  box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
+}
