@@ -6,626 +6,272 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "八字算命在线排盘｜免费八字与紫微命盘，按烦恼出报告",
-    "description": "免费八字算命在线排盘：输入生辰当场排出四柱与紫微十二宫，附简读；想看得更深，按合婚、流年等烦恼解锁点题报告。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "首页",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "27ad178be31f6c3695173592ba56f739f2d138f681cd5c2e5deeb94a287efa89",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:d0835e77bee3b5807f5c670ff5b19d3ac92704c5ee0d40fc6de27ac48d2a82f4",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "会员方案与价格｜八字算命 — 八字算命多少钱",
-    "description": "免费排盘永远免注册；会员每月 60 次云端点题报告，首月 $4.9，次月起 $8.9/月，可随时取消。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "价格",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "31483c17cf7b5eca7a975584a96d9bfb830ca15b08ce9b778e02d27a9e8eaa6d",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:0428f9fbd26f85b17a19311e9cf7d217e830ec0829887a37c4f38f13d8195d4b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系我们｜八字算命",
-    "description": "向八字算命站长留言：排盘结果报错、会员付款、隐私删除或功能建议。说明问题与输入，站长会查看并回复。",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "联系我们｜八字算命",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "隐私政策｜八字算命",
-    "description": "八字算命如何处理你的出生信息与排盘数据：排盘在浏览器本地完成，付费报告生成时的数据处理与删除方式说明。",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策｜八字算命",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b57363d4ab554956002b1d259ee66c6e1f4f8125311ef6543da660f0cbf5d8a6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:1545ffd658fc49f73858faa19be2bf322db3221268138ceb38b40e8346aae5e0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "服务条款｜八字算命",
-    "description": "八字算命的服务条款：命理内容仅供参考，会员 $8.90/月含 60 次生成，首月 $4.9，取消与续费方式说明。",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "服务条款｜八字算命",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "637e77a674bdc6458aa3ed77668e4f4fc454fbde7ea36986447cd0639e3b8f2e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3982787ddd61980fb09e664c6190142143ac4e59abcf87de03c2bba332beb164",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie 政策｜八字算命",
-    "description": "八字算命如何使用浏览器存储：保存排盘偏好、会员登录状态，以及如何在你的浏览器里清除这些数据。",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie 政策｜八字算命",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "90ce96abc74056215938228dad66a69425a14a18fdb10d4f3d2fc0c91d269448",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b0e3c6b3db1d6a61b2de914e27b8a7a56be0bc48acfd4c4d38f478cb6beaeb60",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "八字算命在线排盘｜免费八字与紫微命盘，按烦恼出报告",
+      "description": "免费八字算命在线排盘：输入生辰当场排出四柱与紫微十二宫，附简读；想看得更深，按合婚、流年等烦恼解锁点题报告。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "首页",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "27ad178be31f6c3695173592ba56f739f2d138f681cd5c2e5deeb94a287efa89",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d0835e77bee3b5807f5c670ff5b19d3ac92704c5ee0d40fc6de27ac48d2a82f4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "会员方案与价格｜八字算命 — 八字算命多少钱",
+      "description": "免费排盘永远免注册；会员每月 60 次云端点题报告，首月 $4.9，次月起 $8.9/月，可随时取消。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "31483c17cf7b5eca7a975584a96d9bfb830ca15b08ce9b778e02d27a9e8eaa6d",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:0428f9fbd26f85b17a19311e9cf7d217e830ec0829887a37c4f38f13d8195d4b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系我们｜八字算命",
+      "description": "向八字算命站长留言：排盘结果报错、会员付款、隐私删除或功能建议。说明问题与输入，站长会查看并回复。",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "联系我们｜八字算命",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be61b461acce9116fc5dcad34ec0c5485cae3f2955a4cb39194b97e859f5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私政策｜八字算命",
+      "description": "八字算命如何处理你的出生信息与排盘数据：排盘在浏览器本地完成，付费报告生成时的数据处理与删除方式说明。",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策｜八字算命",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b57363d4ab554956002b1d259ee66c6e1f4f8125311ef6543da660f0cbf5d8a6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:1545ffd658fc49f73858faa19be2bf322db3221268138ceb38b40e8346aae5e0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "服务条款｜八字算命",
+      "description": "八字算命的服务条款：命理内容仅供参考，会员 $8.90/月含 60 次生成，首月 $4.9，取消与续费方式说明。",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "服务条款｜八字算命",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "637e77a674bdc6458aa3ed77668e4f4fc454fbde7ea36986447cd0639e3b8f2e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3982787ddd61980fb09e664c6190142143ac4e59abcf87de03c2bba332beb164",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie 政策｜八字算命",
+      "description": "八字算命如何使用浏览器存储：保存排盘偏好、会员登录状态，以及如何在你的浏览器里清除这些数据。",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie 政策｜八字算命",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "90ce96abc74056215938228dad66a69425a14a18fdb10d4f3d2fc0c91d269448",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b0e3c6b3db1d6a61b2de914e27b8a7a56be0bc48acfd4c4d38f478cb6beaeb60",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "首页",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  },
-  {
-    "label": "联系我们",
-    "href": "/contact/"
-  }
-],
+    {
+      "label": "首页",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "联系我们",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#a32c22",
-  "surface": "#7e1b12",
-  "text": "#f8f1e4",
-  "accent": "#f6cb5a",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "朱砂色场上一张纸白工具卡为首的竖排长页：带、卡、照片段、竖长题目卡交替，每段用不同方式分缝",
-  "navigationModel": "页眉三链接成组靠右，页脚三组补全；内容页与工具之间靠页内链接与页脚往返",
-  "heroComposition": "反白宋体标题立在朱砂横带左，代码绘制的示例命盘小样挂在标题旁，纸白生辰卡跨过带下缘",
-  "radiusFamily": "一个圆角族：卡片 14px，控件 8px，不做胶囊",
-  "buttonGeometry": "实心矩形，高 44px 以上，主按钮唯一朱砂填充、纸白字，次按钮 2px 描边透底，未就绪保持同形只降对比并换标动词提示",
-  "surfaceTreatment": "面板是地面的明度台阶（深一度朱砂或纸白），靠明度分层，不用描边与阴影；只有真正悬浮的菜单和对话框可以带阴影；工具生辰卡用",
-  "backgroundTexture": "无纹理——朱砂地保持平净，朱砂只以角印与主按钮出现",
-  "dataDisplay": "盘面用竖排四柱＋五行五格条代码绘制；对照与比较一律表格，手机折成带标签的行卡",
-  "iconLanguage": "2px 描边线性小图标（印章、日、时、地点），不用彩色底块",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "responsive",
-  "motionMotifs": [
-    "排盘完成一刻朱砂角印落下（scale 0.6→1，180ms）",
-    "五行条按值从 0 生长（300ms）",
-    "其余控件 150ms ease 过渡"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 60,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#a32c22",
     "surface": "#7e1b12",
     "text": "#f8f1e4",
     "accent": "#f6cb5a",
-    "secondary": "#2b1a12",
-    "gradient": {
-      "angle": 195,
-      "from": "#ad3f29",
-      "to": "#bc5c33"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "朱砂色场上一张纸白工具卡为首的竖排长页：带、卡、照片段、竖长题目卡交替，每段用不同方式分缝",
+    "navigationModel": "页眉三链接成组靠右，页脚三组补全；内容页与工具之间靠页内链接与页脚往返",
+    "heroComposition": "反白宋体标题立在朱砂横带左，代码绘制的示例命盘小样挂在标题旁，纸白生辰卡跨过带下缘",
+    "radiusFamily": "一个圆角族：卡片 14px，控件 8px，不做胶囊",
+    "buttonGeometry": "实心矩形，高 44px 以上，主按钮唯一朱砂填充、纸白字，次按钮 2px 描边透底，未就绪保持同形只降对比并换标动词提示",
+    "surfaceTreatment": "面板是地面的明度台阶（深一度朱砂或纸白），靠明度分层，不用描边与阴影；只有真正悬浮的菜单和对话框可以带阴影；工具生辰卡用",
+    "backgroundTexture": "无纹理——朱砂地保持平净，朱砂只以角印与主按钮出现",
+    "dataDisplay": "盘面用竖排四柱＋五行五格条代码绘制；对照与比较一律表格，手机折成带标签的行卡",
+    "iconLanguage": "2px 描边线性小图标（印章、日、时、地点），不用彩色底块",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "排盘完成一刻朱砂角印落下（scale 0.6→1，180ms）",
+      "五行条按值从 0 生长（300ms）",
+      "其余控件 150ms ease 过渡"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 60,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#a32c22",
+      "surface": "#7e1b12",
+      "text": "#f8f1e4",
+      "accent": "#f6cb5a",
+      "secondary": "#2b1a12",
+      "gradient": {
+        "angle": 195,
+        "from": "#ad3f29",
+        "to": "#bc5c33"
+      },
+      "font": "'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif",
+      "headingFont": "'Noto Serif SC','Songti SC','SimSun',serif"
     },
-    "font": "'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif",
-    "headingFont": "'Noto Serif SC','Songti SC','SimSun',serif"
-  },
-  "variantDefaults": {
-    "hero": "反白 Noto Serif SC 标题 clamp(34px,4.2vw,56px) 立在朱砂带上，lede 17px",
-    "tool": "纸白生辰卡跨带下缘：模式行（八字/紫微/合婚安静切换）、生辰输入一列、朱砂实心主按钮；结果为代码绘制竖排命盘，完成盖朱砂",
-    "select": "与 text-input 同族：appearance:none 自绘下拉箭头，展开选项面板为纸白面板带阴影（真悬浮）",
-    "slider": "本站暂无滑轨；如需出现：2px 轨道、朱砂 thumb 与旁边随时更新的数值文本"
-  },
-  "aestheticDirection": "朱砂开盘",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "反白 Noto Serif SC 标题 clamp(34px,4.2vw,56px) 立在朱砂带上，lede 17px",
+      "tool": "纸白生辰卡跨带下缘：模式行（八字/紫微/合婚安静切换）、生辰输入一列、朱砂实心主按钮；结果为代码绘制竖排命盘，完成盖朱砂",
+      "select": "与 text-input 同族：appearance:none 自绘下拉箭头，展开选项面板为纸白面板带阴影（真悬浮）",
+      "slider": "本站暂无滑轨；如需出现：2px 轨道、朱砂 thumb 与旁边随时更新的数值文本"
     },
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "同一生辰，永远同一张盘。",
-    "lede": "输入生辰，当场免费排出八字四柱与紫微十二宫；心里有事，再按烦恼点题出报告。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "朱砂地上的反白页眉：左侧印记与「八字算命」字标，右侧「首页 / 价格 / 联系」成组靠右，主行动不占页眉"
+    "aestheticDirection": "朱砂开盘",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "row",
-        "variant": "朱砂横带，高约首屏一半，下缘被工具卡跨过约 60px；带内右侧低亮度线香照片窗作空气，不与标题争位",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "反白 Noto Serif SC 标题与一句话 lede 立在朱砂带上；标题右下挂一幅页面代码绘制的竖排示例命盘小样（四",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "低亮度线香照片横幅，压暗四成，作为横带的空气而非内容",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "tool",
-        "variant": "白色生辰卡跨在横带下缘：卡内一枚模式行（八字 / 紫微 / 合婚，三个安静切换标签）、一列生辰输入（年、月、日、时、时辰",
-        "capability": "bazi-paipan"
-      },
-      {
-        "type": "statusStrip",
-        "variant": "白卡底缘一行小字：排盘在你的设备上完成，生辰不上传；免注册、不计次数"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "三步以正文同字号 plain 序号排出，步与步之间留大空",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "五道竖长题目卡（合婚、复合、子女缘、流年、财运），Stripe Press 书脊的借法：竖长比例、宋体题字、卡片不描边只",
-                "source": "topic-reports"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "灯笼照片 figure，配一行图注",
-                "source": "topic-reports"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "gallery",
-            "variant": "一条窄幅签筒照片，页面内唯一的宽幅收尾图",
-            "source": "topic-reports"
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "单列问答，问题左对齐，问句用宋体加重，答句正文色"
-      },
-      {
-        "type": "footer",
-        "variant": "深一度的朱砂地面，反白小字与三组链接"
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同首页页眉，价格链接高亮"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "宋体标题「会员方案与价格」与一句话 heroText，立在朱砂带上",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "低亮度实物照片窗，压暗处理作带的空气",
-                  "source": "plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "两档卡并排：免费档与会员档，会员档朱砂描边标记为推荐；会员卡大字价格是今天付的首月 $4.9，旁边划线 $8.90，卡内",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "两档差在哪：三列对照表，桌面整宽，手机折成带标签的行卡（mobilePresentation: cards）",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "variant": "单列账单问答",
-          "source": "faq"
-        },
-        {
-          "type": "footer",
-          "variant": "同首页页脚"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "同一生辰，永远同一张盘。",
+      "lede": "输入生辰，当场免费排出八字四柱与紫微十二宫；心里有事，再按烦恼点题出报告。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同首页页眉，联系链接高亮"
-        },
-        {
-          "type": "hero",
-          "variant": "朱砂窄带：标题「联系我们」与一句话，右缘低亮度写字照片窗",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "stack",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "write-us",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "report-result"
-                },
-                {
-                  "type": "prose",
-                  "source": "billing"
-                },
-                {
-                  "type": "prose",
-                  "source": "privacy-request"
-                },
-                {
-                  "type": "prose",
-                  "source": "feature"
-                },
-                {
-                  "type": "prose",
-                  "source": "not-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "同首页页脚"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同首页页眉"
-        },
-        {
-          "type": "hero",
-          "variant": "朱砂窄带：标题「隐私政策」"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "who",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "paipan-local"
-            },
-            {
-              "type": "prose",
-              "source": "report-data"
-            },
-            {
-              "type": "prose",
-              "source": "form-message"
-            },
-            {
-              "type": "prose",
-              "source": "deletion"
-            },
-            {
-              "type": "prose",
-              "source": "changes"
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "同首页页脚"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同首页页眉"
-        },
-        {
-          "type": "hero",
-          "variant": "朱砂窄带：标题「服务条款」"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "service-nature",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "membership"
-            },
-            {
-              "type": "prose",
-              "source": "renew-cancel"
-            },
-            {
-              "type": "prose",
-              "source": "usage-rules"
-            },
-            {
-              "type": "prose",
-              "source": "accuracy"
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "同首页页脚"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同首页页眉"
-        },
-        {
-          "type": "hero",
-          "variant": "朱砂窄带：标题「Cookie 政策」"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-we-store",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "not-used-for"
-            },
-            {
-              "type": "prose",
-              "source": "clear"
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "同首页页脚"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -733,630 +379,1004 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉，价格链接高亮"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "宋体标题「会员方案与价格」与一句话 heroText，立在朱砂带上",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "低亮度实物照片窗，压暗处理作带的空气",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "两档卡并排：免费档与会员档，会员档朱砂描边标记为推荐；会员卡大字价格是今天付的首月 $4.9，旁边划线 $8.90，卡内",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "两档差在哪：三列对照表，桌面整宽，手机折成带标签的行卡（mobilePresentation: cards）",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "variant": "单列账单问答",
+            "source": "faq"
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉，联系链接高亮"
+          },
+          {
+            "type": "hero",
+            "variant": "朱砂窄带：标题「联系我们」与一句话，右缘低亮度写字照片窗",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "stack",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "write-us",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "report-result"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "billing"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "privacy-request"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "feature"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "not-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "朱砂窄带：标题「隐私政策」"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "who",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "paipan-local"
+              },
+              {
+                "type": "prose",
+                "source": "report-data"
+              },
+              {
+                "type": "prose",
+                "source": "form-message"
+              },
+              {
+                "type": "prose",
+                "source": "deletion"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "朱砂窄带：标题「服务条款」"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "service-nature",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "membership"
+              },
+              {
+                "type": "prose",
+                "source": "renew-cancel"
+              },
+              {
+                "type": "prose",
+                "source": "usage-rules"
+              },
+              {
+                "type": "prose",
+                "source": "accuracy"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同首页页眉"
+          },
+          {
+            "type": "hero",
+            "variant": "朱砂窄带：标题「Cookie 政策」"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-store",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "not-used-for"
+              },
+              {
+                "type": "prose",
+                "source": "clear"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "同首页页脚"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "朱砂地上的反白页眉：左侧印记与「八字算命」字标，右侧「首页 / 价格 / 联系」成组靠右，主行动不占页眉"
+          },
+          {
+            "type": "row",
+            "variant": "朱砂横带，高约首屏一半，下缘被工具卡跨过约 60px；带内右侧低亮度线香照片窗作空气，不与标题争位",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "反白 Noto Serif SC 标题与一句话 lede 立在朱砂带上；标题右下挂一幅页面代码绘制的竖排示例命盘小样（四",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "低亮度线香照片横幅，压暗四成，作为横带的空气而非内容",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "variant": "白色生辰卡跨在横带下缘：卡内一枚模式行（八字 / 紫微 / 合婚，三个安静切换标签）、一列生辰输入（年、月、日、时、时辰",
+            "capability": "bazi-paipan"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "白卡底缘一行小字：排盘在你的设备上完成，生辰不上传；免注册、不计次数"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "三步以正文同字号 plain 序号排出，步与步之间留大空",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "五道竖长题目卡（合婚、复合、子女缘、流年、财运），Stripe Press 书脊的借法：竖长比例、宋体题字、卡片不描边只",
+                    "source": "topic-reports"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "灯笼照片 figure，配一行图注",
+                    "source": "topic-reports"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "gallery",
+                "variant": "一条窄幅签筒照片，页面内唯一的宽幅收尾图",
+                "source": "topic-reports"
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "单列问答，问题左对齐，问句用宋体加重，答句正文色"
+          },
+          {
+            "type": "footer",
+            "variant": "深一度的朱砂地面，反白小字与三组链接"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "bazi-paipan",
-    "title": "八字排盘",
-    "jtbd": "八字排盘：访客输入出生年月日、时辰（可标记时辰未知）与出生地，页面在浏览器本地用确定性历法规则排出年、月、日、时四柱干支，算出五行分布与十神，并给出本地句库简读；含立春年界、晚子时日柱进位、真太阳时与历史夏令时校正，同一生辰永远输出同一张盘，全程不发送网络请求、不消耗任何额度。",
-    "inputs": [
-      {
-        "id": "b-y",
-        "kind": "number",
-        "label": "出生年",
-        "required": true
+    {
+      "id": "bazi-paipan",
+      "title": "八字排盘",
+      "jtbd": "八字排盘：访客输入出生年月日、时辰（可标记时辰未知）与出生地，页面在浏览器本地用确定性历法规则排出年、月、日、时四柱干支，算出五行分布与十神，并给出本地句库简读；含立春年界、晚子时日柱进位、真太阳时与历史夏令时校正，同一生辰永远输出同一张盘，全程不发送网络请求、不消耗任何额度。",
+      "inputs": [
+        {
+          "id": "b-y",
+          "kind": "number",
+          "label": "出生年",
+          "required": true
+        },
+        {
+          "id": "b-m",
+          "kind": "number",
+          "label": "月",
+          "required": true
+        },
+        {
+          "id": "b-d",
+          "kind": "number",
+          "label": "日",
+          "required": true
+        },
+        {
+          "id": "b-t",
+          "kind": "text",
+          "label": "时:分",
+          "placeholder": "12:00",
+          "required": true
+        },
+        {
+          "id": "b-u",
+          "kind": "select",
+          "label": "时辰未知",
+          "required": true,
+          "options": [
+            {
+              "value": "no",
+              "label": "否"
+            },
+            {
+              "value": "yes",
+              "label": "是"
+            }
+          ]
+        },
+        {
+          "id": "b-p",
+          "kind": "text",
+          "label": "出生地",
+          "placeholder": "北京",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "四柱命盘与简读",
+        "description": "竖排四柱干支（标注「己卯年」式年柱）、五行分布按「木1 火3 土3 金0 水1」式印出每行元素计数、十神与每柱一句话简读；时辰未知时年、月、日三柱照常排出，时柱留空并印出「时柱留空」与其影响说明；23:00–24:00 之间按晚子时把日柱进位到次日并印出「晚子时」提示"
       },
-      {
-        "id": "b-m",
-        "kind": "number",
-        "label": "月",
-        "required": true
-      },
-      {
-        "id": "b-d",
-        "kind": "number",
-        "label": "日",
-        "required": true
-      },
-      {
-        "id": "b-t",
-        "kind": "text",
-        "label": "时:分",
-        "placeholder": "12:00",
-        "required": true
-      },
-      {
-        "id": "b-u",
-        "kind": "select",
-        "label": "时辰未知",
-        "required": true,
-        "options": [
-          {
-            "value": "no",
-            "label": "否"
+      "acceptance": [
+        {
+          "id": "wu-hou",
+          "given": {
+            "b-y": "2000",
+            "b-m": "1",
+            "b-d": "1",
+            "b-t": "12:00",
+            "b-u": "no",
+            "b-p": "北京"
           },
-          {
-            "value": "yes",
-            "label": "是"
-          }
-        ]
-      },
-      {
-        "id": "b-p",
-        "kind": "text",
-        "label": "出生地",
-        "placeholder": "北京",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "四柱命盘与简读",
-      "description": "竖排四柱干支（标注「己卯年」式年柱）、五行分布按「木1 火3 土3 金0 水1」式印出每行元素计数、十神与每柱一句话简读；时辰未知时年、月、日三柱照常排出，时柱留空并印出「时柱留空」与其影响说明；23:00–24:00 之间按晚子时把日柱进位到次日并印出「晚子时」提示"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "己卯年"
+            },
+            {
+              "kind": "contains",
+              "value": "丙子"
+            },
+            {
+              "kind": "contains",
+              "value": "戊午"
+            },
+            {
+              "kind": "contains",
+              "value": "戊午时"
+            },
+            {
+              "kind": "contains",
+              "value": "土3"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "wan-zi",
+          "given": {
+            "b-y": "2000",
+            "b-m": "1",
+            "b-d": "1",
+            "b-t": "23:30",
+            "b-u": "no",
+            "b-p": "北京"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "己未"
+            },
+            {
+              "kind": "contains",
+              "value": "晚子时"
+            }
+          ]
+        },
+        {
+          "id": "shi-chen-unknown",
+          "given": {
+            "b-y": "2000",
+            "b-m": "1",
+            "b-d": "1",
+            "b-t": "12:00",
+            "b-u": "yes",
+            "b-p": "北京"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "时辰未知"
+            },
+            {
+              "kind": "contains",
+              "value": "时柱留空"
+            }
+          ]
+        },
+        {
+          "id": "empty-year",
+          "given": {
+            "b-y": "",
+            "b-m": "1",
+            "b-d": "1",
+            "b-t": "12:00",
+            "b-u": "no",
+            "b-p": "北京"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请填写出生年份"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "排盘全部在访客浏览器本地完成，无网络请求，生辰不离开设备"
     },
-    "acceptance": [
-      {
-        "id": "wu-hou",
-        "given": {
-          "b-y": "2000",
-          "b-m": "1",
-          "b-d": "1",
-          "b-t": "12:00",
-          "b-u": "no",
-          "b-p": "北京"
+    {
+      "id": "ziwei-paipan",
+      "title": "紫微排盘",
+      "jtbd": "紫微排盘：访客输入出生年月日与时辰，页面在浏览器本地排出紫微斗数十二宫与主星曜安星结果，同一生辰同一张盘，每宫附本地句库一句话简读；计算纯本地 CPU 运行，零成本、零密钥、零后端依赖。",
+      "inputs": [
+        {
+          "id": "z-y",
+          "kind": "number",
+          "label": "出生年",
+          "required": true
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "己卯年"
-          },
-          {
-            "kind": "contains",
-            "value": "丙子"
-          },
-          {
-            "kind": "contains",
-            "value": "戊午"
-          },
-          {
-            "kind": "contains",
-            "value": "戊午时"
-          },
-          {
-            "kind": "contains",
-            "value": "土3"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
+        {
+          "id": "z-m",
+          "kind": "number",
+          "label": "月",
+          "required": true
+        },
+        {
+          "id": "z-d",
+          "kind": "number",
+          "label": "日",
+          "required": true
+        },
+        {
+          "id": "z-t",
+          "kind": "text",
+          "label": "时:分",
+          "placeholder": "12:00",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "紫微十二宫命盘",
+        "description": "盘首印出由历法换算的农历月作「农历11月」式；十二宫格子盘（命宫、兄弟宫、夫妻宫、子女宫、财帛宫、疾厄宫、迁移宫、仆役宫、官禄宫、田宅宫、福德宫、父母宫），命宫以「命宫·午」式标注地支，并印出由命宫干支纳音定的五行局（如「土五局」）；每宫列出安星主星与一句话简读"
       },
-      {
-        "id": "wan-zi",
-        "given": {
-          "b-y": "2000",
-          "b-m": "1",
-          "b-d": "1",
-          "b-t": "23:30",
-          "b-u": "no",
-          "b-p": "北京"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "己未"
+      "acceptance": [
+        {
+          "id": "shi-er-gong",
+          "given": {
+            "z-y": "2000",
+            "z-m": "1",
+            "z-d": "1",
+            "z-t": "12:00"
           },
-          {
-            "kind": "contains",
-            "value": "晚子时"
-          }
-        ]
-      },
-      {
-        "id": "shi-chen-unknown",
-        "given": {
-          "b-y": "2000",
-          "b-m": "1",
-          "b-d": "1",
-          "b-t": "12:00",
-          "b-u": "yes",
-          "b-p": "北京"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "农历11月"
+            },
+            {
+              "kind": "contains",
+              "value": "命宫·午"
+            },
+            {
+              "kind": "contains",
+              "value": "土五局"
+            },
+            {
+              "kind": "contains",
+              "value": "夫妻宫"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "时辰未知"
+        {
+          "id": "same-chart",
+          "given": {
+            "z-y": "1988",
+            "z-m": "8",
+            "z-d": "8",
+            "z-t": "14:00"
           },
-          {
-            "kind": "contains",
-            "value": "时柱留空"
-          }
-        ]
-      },
-      {
-        "id": "empty-year",
-        "given": {
-          "b-y": "",
-          "b-m": "1",
-          "b-d": "1",
-          "b-t": "12:00",
-          "b-u": "no",
-          "b-p": "北京"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "命宫"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "请填写出生年份"
-          }
-        ],
-        "expectedState": "error"
-      }
+        {
+          "id": "ziwei-error",
+          "given": {
+            "z-y": "",
+            "z-m": "8",
+            "z-d": "8",
+            "z-t": "14:00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请填写出生年份"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "安星纯本地 CPU 计算，零网络请求"
+    },
+    {
+      "id": "hehun-paipan",
+      "title": "合婚排盘",
+      "jtbd": "合婚排盘：访客输入两个人的出生年月日与时辰，页面在浏览器本地排出两张八字命盘并对照两人日柱干支、五行与十神关系，输出本地合婚简读；深度合婚长报告由云端大模型生成，属会员付费项。",
+      "inputs": [
+        {
+          "id": "a-y",
+          "kind": "number",
+          "label": "甲出生年",
+          "required": true
+        },
+        {
+          "id": "a-m",
+          "kind": "number",
+          "label": "甲月",
+          "required": true
+        },
+        {
+          "id": "a-d",
+          "kind": "number",
+          "label": "甲日",
+          "required": true
+        },
+        {
+          "id": "a-t",
+          "kind": "text",
+          "label": "甲时:分",
+          "required": true
+        },
+        {
+          "id": "b-y",
+          "kind": "number",
+          "label": "乙出生年",
+          "required": true
+        },
+        {
+          "id": "b-m",
+          "kind": "number",
+          "label": "乙月",
+          "required": true
+        },
+        {
+          "id": "b-d",
+          "kind": "number",
+          "label": "乙日",
+          "required": true
+        },
+        {
+          "id": "b-t",
+          "kind": "text",
+          "label": "乙时:分",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "两张命盘与对照简读",
+        "description": "左右并排两张竖排四柱盘，下方对照区印出两人年差（如「两人年差12岁」）、两人日柱干支与关系（地支六冲印作「午子相冲」式）、日柱五行相生相克（如「土生金」）、五行对照与本地合婚简读；付费深度长报告一行带过"
+      },
+      "acceptance": [
+        {
+          "id": "wu-zi-chong",
+          "given": {
+            "a-y": "2000",
+            "a-m": "1",
+            "a-d": "1",
+            "a-t": "12:00",
+            "b-y": "1988",
+            "b-m": "8",
+            "b-d": "8",
+            "b-t": "14:00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "戊午"
+            },
+            {
+              "kind": "contains",
+              "value": "庚子"
+            },
+            {
+              "kind": "contains",
+              "value": "午子相冲"
+            },
+            {
+              "kind": "contains",
+              "value": "土生金"
+            },
+            {
+              "kind": "contains",
+              "value": "12岁"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ]
+        },
+        {
+          "id": "hehun-error",
+          "given": {
+            "a-y": "",
+            "a-m": "1",
+            "a-d": "1",
+            "a-t": "12:00",
+            "b-y": "1988",
+            "b-m": "8",
+            "b-d": "8",
+            "b-t": "14:00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "请填写出生年份"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "两人生辰均在本地计算，不上传；只有购买深度报告时结构化盘面才发往服务器"
+    },
+    {
+      "id": "dianba-report",
+      "title": "点题报告",
+      "jtbd": "点题报告：访客在已排出的命盘上选择一个烦恼主题（合婚、复合、子女缘、流年、财运），云端大模型只读取该盘的结构化排盘数据撰写针对该题的个人解读报告并可下载 PDF；大模型不参与排盘计算，交付前由服务端校验会员权益与当月剩余额度（60 次/月）。",
+      "inputs": [
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "烦恼题目",
+          "required": true,
+          "options": [
+            {
+              "value": "合婚",
+              "label": "合婚"
+            },
+            {
+              "value": "复合",
+              "label": "复合"
+            },
+            {
+              "value": "子女缘",
+              "label": "子女缘"
+            },
+            {
+              "value": "流年",
+              "label": "流年"
+            },
+            {
+              "value": "财运",
+              "label": "财运"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "点题长报告（可下载 PDF）",
+        "description": "针对所选题目的逐段报告，每段对得回盘面结构数据；未登录或额度用尽时给出明确提示而非假结果"
+      },
+      "acceptance": [
+        {
+          "id": "caiyun",
+          "given": {
+            "topic": "财运"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ]
+        }
+      ],
+      "execution": "server",
+      "privacy": "upload-ephemeral",
+      "privacyNote": "生成时把该盘的结构化排盘数据发往本站服务器交给云端模型撰写，用后不用于训练；属会员项，服务端校验 60 次/月额度"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "八字排盘：访客输入出生年月日、时辰（可标记时辰未知）与出生地，页面在浏览器本地用确定性历法规则排出年、月、日、时四柱干支，算出五行分布与十神，并给出本地句库简读；含立春年界、晚子时日柱进位、真太阳时与历史夏令时校正，同一生辰永远输出同一张盘，全程不发送网络请求、不消耗任何额度。",
+      "紫微排盘：访客输入出生年月日与时辰，页面在浏览器本地排出紫微斗数十二宫与主星曜安星结果，同一生辰同一张盘，每宫附本地句库一句话简读；计算纯本地 CPU 运行，零成本、零密钥、零后端依赖。",
+      "合婚排盘：访客输入两个人的出生年月日与时辰，页面在浏览器本地排出两张八字命盘并对照两人日柱干支、五行与十神关系，输出本地合婚简读；深度合婚长报告由云端大模型生成，属会员付费项。",
+      "点题报告：访客在已排出的命盘上选择一个烦恼主题（合婚、复合、子女缘、流年、财运），云端大模型只读取该盘的结构化排盘数据撰写针对该题的个人解读报告并可下载 PDF；大模型不参与排盘计算，交付前由服务端校验会员权益与当月剩余额度（60 次/月）。"
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "排盘全部在访客浏览器本地完成，无网络请求，生辰不离开设备"
+    "requiresAuth": true,
+    "requiresBilling": false
   },
-  {
-    "id": "ziwei-paipan",
-    "title": "紫微排盘",
-    "jtbd": "紫微排盘：访客输入出生年月日与时辰，页面在浏览器本地排出紫微斗数十二宫与主星曜安星结果，同一生辰同一张盘，每宫附本地句库一句话简读；计算纯本地 CPU 运行，零成本、零密钥、零后端依赖。",
-    "inputs": [
-      {
-        "id": "z-y",
-        "kind": "number",
-        "label": "出生年",
-        "required": true
-      },
-      {
-        "id": "z-m",
-        "kind": "number",
-        "label": "月",
-        "required": true
-      },
-      {
-        "id": "z-d",
-        "kind": "number",
-        "label": "日",
-        "required": true
-      },
-      {
-        "id": "z-t",
-        "kind": "text",
-        "label": "时:分",
-        "placeholder": "12:00",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "紫微十二宫命盘",
-      "description": "盘首印出由历法换算的农历月作「农历11月」式；十二宫格子盘（命宫、兄弟宫、夫妻宫、子女宫、财帛宫、疾厄宫、迁移宫、仆役宫、官禄宫、田宅宫、福德宫、父母宫），命宫以「命宫·午」式标注地支，并印出由命宫干支纳音定的五行局（如「土五局」）；每宫列出安星主星与一句话简读"
-    },
-    "acceptance": [
-      {
-        "id": "shi-er-gong",
-        "given": {
-          "z-y": "2000",
-          "z-m": "1",
-          "z-d": "1",
-          "z-t": "12:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "农历11月"
-          },
-          {
-            "kind": "contains",
-            "value": "命宫·午"
-          },
-          {
-            "kind": "contains",
-            "value": "土五局"
-          },
-          {
-            "kind": "contains",
-            "value": "夫妻宫"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "same-chart",
-        "given": {
-          "z-y": "1988",
-          "z-m": "8",
-          "z-d": "8",
-          "z-t": "14:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "命宫"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "ziwei-error",
-        "given": {
-          "z-y": "",
-          "z-m": "8",
-          "z-d": "8",
-          "z-t": "14:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "请填写出生年份"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "安星纯本地 CPU 计算，零网络请求"
-  },
-  {
-    "id": "hehun-paipan",
-    "title": "合婚排盘",
-    "jtbd": "合婚排盘：访客输入两个人的出生年月日与时辰，页面在浏览器本地排出两张八字命盘并对照两人日柱干支、五行与十神关系，输出本地合婚简读；深度合婚长报告由云端大模型生成，属会员付费项。",
-    "inputs": [
-      {
-        "id": "a-y",
-        "kind": "number",
-        "label": "甲出生年",
-        "required": true
-      },
-      {
-        "id": "a-m",
-        "kind": "number",
-        "label": "甲月",
-        "required": true
-      },
-      {
-        "id": "a-d",
-        "kind": "number",
-        "label": "甲日",
-        "required": true
-      },
-      {
-        "id": "a-t",
-        "kind": "text",
-        "label": "甲时:分",
-        "required": true
-      },
-      {
-        "id": "b-y",
-        "kind": "number",
-        "label": "乙出生年",
-        "required": true
-      },
-      {
-        "id": "b-m",
-        "kind": "number",
-        "label": "乙月",
-        "required": true
-      },
-      {
-        "id": "b-d",
-        "kind": "number",
-        "label": "乙日",
-        "required": true
-      },
-      {
-        "id": "b-t",
-        "kind": "text",
-        "label": "乙时:分",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "两张命盘与对照简读",
-      "description": "左右并排两张竖排四柱盘，下方对照区印出两人年差（如「两人年差12岁」）、两人日柱干支与关系（地支六冲印作「午子相冲」式）、日柱五行相生相克（如「土生金」）、五行对照与本地合婚简读；付费深度长报告一行带过"
-    },
-    "acceptance": [
-      {
-        "id": "wu-zi-chong",
-        "given": {
-          "a-y": "2000",
-          "a-m": "1",
-          "a-d": "1",
-          "a-t": "12:00",
-          "b-y": "1988",
-          "b-m": "8",
-          "b-d": "8",
-          "b-t": "14:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "戊午"
-          },
-          {
-            "kind": "contains",
-            "value": "庚子"
-          },
-          {
-            "kind": "contains",
-            "value": "午子相冲"
-          },
-          {
-            "kind": "contains",
-            "value": "土生金"
-          },
-          {
-            "kind": "contains",
-            "value": "12岁"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ]
-      },
-      {
-        "id": "hehun-error",
-        "given": {
-          "a-y": "",
-          "a-m": "1",
-          "a-d": "1",
-          "a-t": "12:00",
-          "b-y": "1988",
-          "b-m": "8",
-          "b-d": "8",
-          "b-t": "14:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "请填写出生年份"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "两人生辰均在本地计算，不上传；只有购买深度报告时结构化盘面才发往服务器"
-  },
-  {
-    "id": "dianba-report",
-    "title": "点题报告",
-    "jtbd": "点题报告：访客在已排出的命盘上选择一个烦恼主题（合婚、复合、子女缘、流年、财运），云端大模型只读取该盘的结构化排盘数据撰写针对该题的个人解读报告并可下载 PDF；大模型不参与排盘计算，交付前由服务端校验会员权益与当月剩余额度（60 次/月）。",
-    "inputs": [
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "烦恼题目",
-        "required": true,
-        "options": [
-          {
-            "value": "合婚",
-            "label": "合婚"
-          },
-          {
-            "value": "复合",
-            "label": "复合"
-          },
-          {
-            "value": "子女缘",
-            "label": "子女缘"
-          },
-          {
-            "value": "流年",
-            "label": "流年"
-          },
-          {
-            "value": "财运",
-            "label": "财运"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "点题长报告（可下载 PDF）",
-      "description": "针对所选题目的逐段报告，每段对得回盘面结构数据；未登录或额度用尽时给出明确提示而非假结果"
-    },
-    "acceptance": [
-      {
-        "id": "caiyun",
-        "given": {
-          "topic": "财运"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ]
-      }
-    ],
-    "execution": "server",
-    "privacy": "upload-ephemeral",
-    "privacyNote": "生成时把该盘的结构化排盘数据发往本站服务器交给云端模型撰写，用后不用于训练；属会员项，服务端校验 60 次/月额度"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["八字排盘：访客输入出生年月日、时辰（可标记时辰未知）与出生地，页面在浏览器本地用确定性历法规则排出年、月、日、时四柱干支，算出五行分布与十神，并给出本地句库简读；含立春年界、晚子时日柱进位、真太阳时与历史夏令时校正，同一生辰永远输出同一张盘，全程不发送网络请求、不消耗任何额度。","紫微排盘：访客输入出生年月日与时辰，页面在浏览器本地排出紫微斗数十二宫与主星曜安星结果，同一生辰同一张盘，每宫附本地句库一句话简读；计算纯本地 CPU 运行，零成本、零密钥、零后端依赖。","合婚排盘：访客输入两个人的出生年月日与时辰，页面在浏览器本地排出两张八字命盘并对照两人日柱干支、五行与十神关系，输出本地合婚简读；深度合婚长报告由云端大模型生成，属会员付费项。","点题报告：访客在已排出的命盘上选择一个烦恼主题（合婚、复合、子女缘、流年、财运），云端大模型只读取该盘的结构化排盘数据撰写针对该题的个人解读报告并可下载 PDF；大模型不参与排盘计算，交付前由服务端校验会员权益与当月剩余额度（60 次/月）。"],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "fd252fa18f8e40a081a1d511589af30f6a4409ccbb623ec4a2680866b4e158a4",
   "assetPlan": [
-  {
-    "path": "/images/hero-xiang.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "hero subject",
-    "source": "https://images.pexels.com/photos/10611771/pexels-photo-10611771.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/golden-box-on-table-10611771/",
-    "license": "pexels-license",
-    "attribution": "Khanh Pham via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "压暗四成的窄幅照片窗，嵌在朱砂横带右缘，作为空气而非内容，绝不与标题和工具争位"
-  },
-  {
-    "path": "/images/almanac-tongshu.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/37890464/pexels-photo-37890464.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/romantic-wedding-planning-scene-with-calendar-37890464/",
-    "license": "pexels-license",
-    "attribution": "Li Chunyu via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "纸白卡面上的 figure，窄边框裁成竖长比例，配一行图注"
-  },
-  {
-    "path": "/images/temple-lanterns.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/12547326/pexels-photo-12547326.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/low-angle-shot-of-hanging-chinese-lanterns-12547326/",
-    "license": "pexels-license",
-    "attribution": "Jimmy Liao via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "topic-reports",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "竖长照片窗立在题目卡旁，压暗一成与地面同调"
-  },
-  {
-    "path": "/images/qiantong.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "gallery media",
-    "source": "https://images.pexels.com/photos/40494804/pexels-photo-40494804.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/traditional-chinese-bamboo-divination-sticks-40494804/",
-    "license": "pexels-license",
-    "attribution": "HONG SON via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "全宽窄幅横图，压暗一成，作为问答前的收尾画面"
-  },
-  {
-    "path": "/images/pricing-fu.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/16056815/pexels-photo-16056815.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/design-golden-dragon-pendant-in-white-background-16056815/",
-    "license": "pexels-license",
-    "attribution": "COPPERTIST WU via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "plans",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "压暗四成的窄幅照片窗嵌在价格页朱砂横带右缘，不与价格卡争位"
-  },
-  {
-    "path": "/images/contact-letter.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/6232452/pexels-photo-6232452.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-doing-calligraphy-6232452/",
-    "license": "pexels-license",
-    "attribution": "Anastasia Shuraeva via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "write-us",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "压暗处理的窄幅照片窗嵌在联系页朱砂窄带右缘"
-  }
-],
+    {
+      "path": "/images/hero-xiang.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/10611771/pexels-photo-10611771.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/golden-box-on-table-10611771/",
+      "license": "pexels-license",
+      "attribution": "Khanh Pham via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "压暗四成的窄幅照片窗，嵌在朱砂横带右缘，作为空气而非内容，绝不与标题和工具争位"
+    },
+    {
+      "path": "/images/almanac-tongshu.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/37890464/pexels-photo-37890464.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/romantic-wedding-planning-scene-with-calendar-37890464/",
+      "license": "pexels-license",
+      "attribution": "Li Chunyu via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "纸白卡面上的 figure，窄边框裁成竖长比例，配一行图注"
+    },
+    {
+      "path": "/images/temple-lanterns.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/12547326/pexels-photo-12547326.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/low-angle-shot-of-hanging-chinese-lanterns-12547326/",
+      "license": "pexels-license",
+      "attribution": "Jimmy Liao via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "topic-reports",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "竖长照片窗立在题目卡旁，压暗一成与地面同调"
+    },
+    {
+      "path": "/images/qiantong.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "gallery media",
+      "source": "https://images.pexels.com/photos/40494804/pexels-photo-40494804.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/traditional-chinese-bamboo-divination-sticks-40494804/",
+      "license": "pexels-license",
+      "attribution": "HONG SON via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "全宽窄幅横图，压暗一成，作为问答前的收尾画面"
+    },
+    {
+      "path": "/images/pricing-fu.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/16056815/pexels-photo-16056815.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/design-golden-dragon-pendant-in-white-background-16056815/",
+      "license": "pexels-license",
+      "attribution": "COPPERTIST WU via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "plans",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "压暗四成的窄幅照片窗嵌在价格页朱砂横带右缘，不与价格卡争位"
+    },
+    {
+      "path": "/images/contact-letter.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/6232452/pexels-photo-6232452.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-doing-calligraphy-6232452/",
+      "license": "pexels-license",
+      "attribution": "Anastasia Shuraeva via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "write-us",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "压暗处理的窄幅照片窗嵌在联系页朱砂窄带右缘"
+    }
+  ],
   "recipeCss": ":root{--background:#A32C22;--background-deep:#7E1B12;--paper:#F8F1E4;--ink:#2B1A12;--ink-quiet:#5C4636;--accent:#F6CB5A;--radius-card:14px;--radius-control:8px;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--space-7:96px;--container:1200px;--measure:60ch;--type-h1:clamp(34px,4.2vw,56px);--type-h2:clamp(26px,2.6vw,36px);--type-h3:20px;--type-body:17px;--type-small:14px}html{background:var(--background)}body{margin:0;background:var(--background);color:var(--paper);font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:var(--type-body);line-height:1.8}h1,h2,h3{font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-weight:600;line-height:1.35;letter-spacing:0;margin-block:0}h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}::selection{background:var(--accent);color:var(--ink)} .btn-primary{background:var(--background);color:var(--paper);border:0;border-radius:var(--radius-control);min-height:48px;padding:12px 28px;font-size:17px;font-weight:600;cursor:pointer;transition:background-color 150ms ease}.btn-primary:hover{background:var(--background-deep)}.btn-primary:active{background:#5f130b}.btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:var(--radius-control);min-height:44px;padding:10px 24px;cursor:pointer;transition:border-color 150ms ease,color 150ms ease}.btn-secondary:hover{border-color:var(--background);color:var(--background)}.btn-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn-secondary:disabled,.btn-secondary[aria-disabled=true]{opacity:.45;cursor:not-allowed}.text-input,.select{background:var(--paper);color:var(--ink);border:1.5px solid #8a7360;border-radius:var(--radius-control);min-height:44px;padding:10px 14px;font:inherit;transition:border-color 150ms ease}.text-input:hover,.select:hover{border-color:var(--ink)}.text-input:focus-visible,.select:focus-visible{border-color:var(--background);outline:none}.text-input[aria-invalid=true]{border-color:var(--background);border-width:2px}.select{appearance:none;padding-right:36px}.select-wrap{position:relative;display:inline-flex}.select-wrap::after{content:\"\";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}.dropzone{border:2px dashed #8a7360;border-radius:var(--radius-card);padding:24px;background:var(--paper);transition:border-color 150ms ease}.dropzone:hover,.dropzone.is-dragover{border-color:var(--background);border-style:solid}.dropzone input[type=file]{margin-top:12px}input[type=range]{appearance:none;accent-color:var(--background);height:44px}input[type=range]::-webkit-slider-thumb{width:22px;height:22px;border-radius:50%;background:var(--background);border:2px solid var(--paper)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "bazi-paipan",
-    "ziwei-paipan",
-    "hehun-paipan",
-    "dianba-report"
-  ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
+    "executableCapabilityIds": [
+      "bazi-paipan",
+      "ziwei-paipan",
+      "hehun-paipan",
+      "dianba-report"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [],
   "ogImage": "/images/hero-xiang.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "排盘",
-    "links": [
-      {
-        "label": "首页排盘",
-        "href": "/"
-      },
-      {
-        "label": "会员方案与价格",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "帮助",
-    "links": [
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "法律",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "服务条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie 政策",
-        "href": "/cookies/"
-      }
+    {
+      "title": "排盘",
+      "links": [
+        {
+          "label": "首页排盘",
+          "href": "/"
+        },
+        {
+          "label": "会员方案与价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "帮助",
+      "links": [
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "法律",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie 政策",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "排盘与解读内容仅供娱乐参考，不构成医疗、财务或法律建议；本站为独立运营的排盘工具站，与任何命理机构或大师无关。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "排盘与解读内容仅供娱乐参考，不构成医疗、财务或法律建议；本站为独立运营的排盘工具站，与任何命理机构或大师无关。"
 }

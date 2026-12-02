@@ -183,6 +183,7 @@ const zhCN: UiStrings = {
   contactReturnText: "想先亲手试一试？免费排一张盘只要生辰，不用注册。",
   contactReturnLink: "回首页免费排盘",
   lastUpdated: "最后更新",
+  saveChart: "保存盘面",
   exampleCaption: "例盘：2000 年 1 月 1 日 午时 · 北京，由本页同一套历法代码排出",
 };
 

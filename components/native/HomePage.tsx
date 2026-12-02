@@ -131,6 +131,13 @@ export default function HomePage({ content, config }: PageProps) {
             </div>
           </section>
         ) : null}
+        <div className="container">
+          <p className="updated-line">
+            {strings.lastUpdated}：<time dateTime={new Date().toISOString().slice(0, 10)}>
+              {new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Shanghai" })}
+            </time>
+          </p>
+        </div>
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

@@ -10,6 +10,8 @@ import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from 
 import { computeZiwei, type ZiweiResult } from "@/lib/ziwei";
 import { computeHehun, type HehunResult } from "@/lib/hehun";
 import type { UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/track";
+import SaveChart from "./SaveChart";
 
 type ToolState = "idle" | "working" | "success" | "error";
 
@@ -239,6 +241,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   ].find(([, missing]) => missing)?.[0];
 
   function runBazi(event: FormEvent) {
+    trackEvent("task_start", { tool: "bazi-paipan" });
     event.preventDefault();
     if (baziMissing) document.getElementById(baziMissing as string)?.focus();
     const outcome = computeBazi({
@@ -254,6 +257,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setBaziResult(outcome.result);
     setBaziError("");
     setBaziState("success");
+    trackEvent("task_complete", { tool: "bazi-paipan" });
   }
 
   // 例盘一键载入：点首页横幅的示例盘（或手机端下方示例）即填入并排出这张盘。
@@ -275,6 +279,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         setBaziError("");
         setBaziResult(outcome.result);
         setBaziState("success");
+    trackEvent("task_complete", { tool: "bazi-paipan" });
       } else {
         setBaziState("error");
         setBaziResult(null);
@@ -299,6 +304,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   ].find(([, missing]) => missing)?.[0];
 
   function runZiwei(event: FormEvent) {
+    trackEvent("task_start", { tool: "ziwei-paipan" });
     event.preventDefault();
     if (ziweiMissing) document.getElementById(ziweiMissing as string)?.focus();
     const outcome = computeZiwei(intOrNull(z.y), intOrNull(z.m), intOrNull(z.d), z.t);
@@ -311,6 +317,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setZiweiResult(outcome.result);
     setZiweiError("");
     setZiweiState("success");
+    trackEvent("task_complete", { tool: "ziwei-paipan" });
   }
 
   /* —— 合婚 —— */
@@ -330,6 +337,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   ].find(([, missing]) => missing)?.[0];
 
   function runHehun(event: FormEvent) {
+    trackEvent("task_start", { tool: "hehun-paipan" });
     event.preventDefault();
     if (hehunMissing) document.getElementById(hehunMissing as string)?.focus();
     const mk = (y: string, m: string, d: string, t: string) => ({
@@ -345,6 +353,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setHehunResult(outcome.result);
     setHehunError("");
     setHehunState("success");
+    trackEvent("task_complete", { tool: "hehun-paipan" });
   }
 
   /* —— 烦恼点题（服务端）—— */
@@ -356,6 +365,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const [stage, setStage] = useState(0);
 
   async function runDianba() {
+    trackEvent("task_start", { tool: "dianba-report" });
     const chart = computeBazi({
       year: intOrNull(b.y), month: intOrNull(b.m), day: intOrNull(b.d),
       time: b.t, hourUnknown: b.u === "yes", place: b.p,
@@ -398,6 +408,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         const paragraphs = data.report.split(/\n+/).map((s) => s.trim()).filter(Boolean);
         setReport({ topic, paragraphs });
         setDianbaState("success");
+    trackEvent("task_complete", { tool: "dianba-report" });
       }
     } catch {
       setDianbaState("error");
@@ -483,7 +494,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
                 {baziState === "error" ? <p className="result-error" data-tool-error role="alert">{baziError}</p> : null}
-                {baziState === "success" && baziResult ? <BaziChart result={baziResult} strings={strings} /> : null}
+                {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
               </div>
             </section>
@@ -520,7 +531,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
                 {ziweiState === "error" ? <p className="result-error" data-tool-error role="alert">{ziweiError}</p> : null}
-                {ziweiState === "success" && ziweiResult ? <ZiweiChart result={ziweiResult} strings={strings} /> : null}
+                {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result"><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
                 {ziweiState === "idle" ? <p className="result-hint">{strings.beforeRunZiwei}</p> : null}
               </div>
             </section>
@@ -582,7 +593,12 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
                 {hehunState === "error" ? <p className="result-error" data-tool-error role="alert">{hehunError}</p> : null}
-                {hehunState === "success" && hehunResult ? <HehunView result={hehunResult} strings={strings} /> : null}
+                {hehunState === "success" && hehunResult ? (
+                  <div id="hehun-result">
+                    <HehunView result={hehunResult} strings={strings} />
+                    <SaveChart fromId="hehun-result" tool="hehun-paipan" filename="hehun-pan.txt" label={strings.saveChart} />
+                  </div>
+                ) : null}
                 {hehunState === "idle" ? <p className="result-hint">{strings.beforeRunHehun}</p> : null}
               </div>
             </section>

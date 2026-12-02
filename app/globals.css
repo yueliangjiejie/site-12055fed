@@ -530,3 +530,113 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .field-grid { gap: 8px 14px; }
 .text-input, .select { padding: 8px 13px; }
 @media (max-width: 960px) { .tool-card { padding-top: 12px; } }
+
+/* —— self-hosted CJK faces —————————————————————————————————————————————
+   Subset of Noto Sans SC / Noto Serif SC (site copy + GB2312 level-1, so
+   every gan/zhi, palace and report word has a glyph) served from this
+   origin: /fonts/*.woff2. No third-party font host, so no load error. */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/noto-sans-sc.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/noto-serif-sc.woff2") format("woff2");
+}
+:root {
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", "SimSun", ui-serif, Georgia, serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Serif SC", "Songti SC", "Noto Serif CJK SC", "SimSun", ui-serif, Georgia, serif;
+}
+body { font-family: var(--font-body); }
+h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
+/* the gan/zhi tiles must never fall back to a face without CJK glyphs */
+.pillar-tile, .pillar-tile.gan, .pillar-tile.zhi,
+.example-gan, .example-zhi,
+.result-chart .pillar-tile {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-variant-ligatures: none;
+  color: var(--ink);
+}
+.band .pillar-tile, .band .pillar-tile.gan, .band .pillar-tile.zhi { color: var(--paper); }
+
+/* tab buttons read as buttons in the unselected state too (mobile especially) */
+.mode-tab {
+  background: var(--paper);
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink);
+}
+.mode-tab:hover { background: var(--card); border-color: var(--ink); }
+.mode-tab[aria-selected="true"] {
+  background: var(--cinnabar-soft);
+  border-color: var(--background);
+  color: var(--background);
+  font-weight: 700;
+}
+
+/* focus is ink + gold ring; the error state keeps the deep red border */
+.text-input:focus, .text-input:focus-visible,
+.select:focus, .select:focus-visible,
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(246, 203, 90, 0.6);
+  outline: none;
+}
+.contact-status.bad { color: #8a1f12; }
+
+/* page's own last-updated stamp */
+.updated-line { margin: var(--space-4) 0 0; font-size: 13.5px; color: var(--ink-quiet); letter-spacing: 0.01em; }
+.updated-line time { font-variant-numeric: tabular-nums; }
+
+/* —— 输入框：聚焦与留空报错一眼可分 ———————————————————————————————
+   聚焦 = 深墨边框 + 墨色细光晕；报错 = 深红边框 + 红色光晕。 */
+/* —— 本轮修正 —————————————————————————————————————————————
+   1) 三步区块：标题与三列都从容器左缘起（与工具卡、题区同一条左线）。
+   2) 标签按钮：未选中也有底色与边框；选中用品牌深红实底。
+   3) 输入框：聚焦 = 深墨描边 + 金色光环；留空报错 = 深红描边 + 浅红底 + 红晕。 */
+.steps-section .section-head { margin-inline: 0; }
+
+.mode-tab[aria-selected="true"] {
+  background: var(--background);
+  border-color: var(--background-deep, #7e1b12);
+  color: var(--paper);
+}
+
+.text-input:focus, .text-input:focus-visible,
+.select:focus, .select:focus-visible,
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none;
+  border-color: #2b1a12;
+  box-shadow: 0 0 0 3px rgba(246, 203, 90, 0.85);
+}
+.text-input[aria-invalid="true"], .select[aria-invalid="true"],
+.field input[aria-invalid="true"], .field textarea[aria-invalid="true"] {
+  border-color: #8a1f12;
+  background: #fbeeea;
+  box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
+}
+.text-input:user-invalid, .field input:user-invalid, .field textarea:user-invalid {
+  border-color: #8a1f12;
+  background: #fbeeea;
+  box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
+}
+.text-input[aria-invalid="true"], .select[aria-invalid="true"] { border-color: #8a1f12; box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22); }
+
+/* 结果保存（导出）按钮：安静的次要按钮，不抢主动作 */
+.btn-ghost { background: transparent; color: var(--background); border: 1.5px solid var(--background); border-radius: var(--radius-control); min-height: 40px; padding: 8px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn-ghost:hover { background: rgba(163, 44, 34, 0.07); }
+.btn-ghost:focus-visible { outline: 2px solid var(--background); outline-offset: 2px; }
+.save-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.save-note { font-size: 13px; color: var(--ink-quiet); }
+
+/* 法务页的「最后更新」坐在朱砂色页头（.band）里：用纸色；
+   墨灰 --ink-quiet 在 #a32c22 上只有 1.23:1，读不出来。 */
+.band .updated-line,
+.band .updated-line time { color: var(--paper); }
