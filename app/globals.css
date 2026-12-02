@@ -336,7 +336,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .page-ground .example-figure figcaption { color: var(--ink-soft); }
 
 .section { padding-block: var(--space-7); }
-.section-body { color: var(--ink-soft); max-width: 46em; }
+.section-body { color: var(--ink-soft); max-width: 52em; }
 .steps-section h2,
 .topics-section h2 { margin-bottom: var(--space-3); }
 .plain-steps { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
@@ -437,8 +437,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .example-load .example-pillars { gap: 10px; }
 .example-load .example-role { font-size: 13px; color: var(--paper-on-dark-soft); }
 .example-load .example-gan, .example-load .example-zhi { width: 40px; height: 40px; font-size: 21px; }
-.example-load::before { content: ""; position: absolute; right: 12px; bottom: 10px; width: 26px; height: 26px; background: var(--background); border-radius: 6px; transform: rotate(-4deg); }
-.example-load::after { content: ""; position: absolute; right: 15px; bottom: 13px; width: 20px; height: 20px; border: 1.5px solid rgba(248, 241, 228, 0.62); border-radius: 4px; transform: rotate(-4deg); }
+/* 例盘按钮角上的装饰方块已去掉：它只是空框，还被访客当成挡住结果的杂块。 */
 .example-caption { font-size: 13px; color: var(--paper-on-dark-soft); }
 .tool-card { margin-top: -40px; padding: clamp(14px, 1.8vw, 22px) clamp(16px, 2vw, 26px) clamp(16px, 2vw, 24px); }
 .tool-card-top { margin-bottom: 8px; }
@@ -485,12 +484,12 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .seal::after { content: ""; position: absolute; inset: 15px; background: rgba(248, 241, 228, 0.62); border-radius: 2px; }
 /* 阅读栏居中 + 段落节奏 + 画册双图 + 联系页平衡 */
 .section { padding-block: clamp(48px, 6vw, 76px); }
-.section-head { max-width: 46em; margin-inline: auto; }
+.section-head { max-width: 52em; margin-inline: auto; }
 .section-head p { margin-top: 10px; }
 .faq-col { max-width: 760px; margin-inline: auto; }
 .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .gallery-grid img { width: 100%; height: clamp(180px, 24vw, 280px); object-fit: cover; border-radius: var(--radius-card); display: block; }
-.contact-return { max-width: 46em; margin: var(--space-6) auto 0; text-align: center; }
+.contact-return { max-width: 52em; margin: var(--space-6) auto 0; text-align: center; }
 .contact-return p { margin: 0; }
 .contact-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
 @media (max-width: 960px) {
@@ -720,7 +719,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
    两栏：左边正文（一行 45–75 字），右边一栏「这条页给什么」+ 回工具的主按钮。 */
 .topic-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(28px, 4vw, 56px); align-items: start; }
 @media (max-width: 960px) { .topic-layout { grid-template-columns: minmax(0, 1fr); } .topic-aside-card { position: static; } }
-.topic-prose { max-width: 46em; min-width: 0; }
+.topic-prose { max-width: 52em; min-width: 0; }
 .topic-prose .topic-section + .topic-section { margin-top: clamp(26px, 3vw, 42px); }
 .topic-prose h2 { font-family: var(--font-display); font-size: var(--type-h3, 26px); margin-bottom: 10px; }
 .topic-prose p { color: var(--ink-soft); font-size: 17px; line-height: 1.8; margin: 0 0 12px; }
@@ -832,7 +831,7 @@ button, .btn-ghost, .btn-primary, .example-btn { cursor: pointer; }
   .contact-info-col { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
 /* reading pages: 45-75 CJK characters per line on a desktop */
-.reading-col { max-width: 48em; margin-inline: auto; }
+.reading-col { max-width: 52em; margin-inline: auto; }
 .reading-col p, .reading-col li { max-width: none; }
 /* faq: two columns of questions, one anchor table at the top of the section */
 .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
@@ -849,3 +848,240 @@ button, .btn-ghost, .btn-primary, .example-btn { cursor: pointer; }
 /* wide mini tables scroll inside their own box on narrow screens */
 .table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table-scroll > .mini-table { margin: 0; }
+
+/* —— 读数宽度、区块节奏与悬停（2026-12 修复轮） —— */
+@media (min-width: 900px) {
+  .section-body,
+  .hero-lede,
+  .step-body,
+  .step-points li,
+  .guidance-list p,
+  .contact-info-col p,
+  .legal-doc p,
+  .legal-doc li,
+  .faq-list dd,
+  .closing-entry p,
+  .plain-steps .step-points { max-width: 52em; }
+}
+
+/* 三步走：单列、每步一行，标题、正文与要点分层，便于扫读 */
+.plain-steps { grid-template-columns: minmax(0, 1fr) !important; gap: 14px; }
+.plain-steps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 18px 20px 18px 22px;
+  border-left: 3px solid var(--accent, #b8860b);
+  background: var(--surface-soft, #fbf6ec);
+  border-radius: 4px;
+}
+.plain-steps .step-points { margin: 4px 0 0; padding-left: 18px; }
+.plain-steps .step-points li { margin: 2px 0; }
+
+/* 内页小标题层级：明显大于正文 */
+.legal-doc h2,
+.guidance-list h2,
+.contact-info-col h2 { font-size: 24px; line-height: 1.35; margin-bottom: 10px; }
+
+/* 联系页：表单先占满一行，说明在下，避免窄栏留白 */
+.contact-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 28px; }
+.contact-form { max-width: 720px; }
+.contact-info-col { grid-template-columns: minmax(0, 1fr) !important; gap: 20px; }
+
+/* 结尾区块不再自带超大间距与最小高度 */
+.closing-entry { margin-top: 0 !important; min-height: 0 !important; padding-block: 48px !important; }
+
+/* 按钮悬停：填充、光圈、抬升都看得出来 */
+.btn-primary:hover,
+.btn-primary:focus-visible,
+button.primary:hover,
+.capability-actions button.primary:hover,
+.closing-action:hover {
+  background-color: #7c1a12 !important;
+  filter: none !important;
+  border-color: #7c1a12 !important;
+  box-shadow: 0 0 0 3px rgba(246, 203, 90, 0.65), 0 12px 24px rgba(90, 12, 10, 0.34) !important;
+  transform: translateY(-2px);
+  cursor: pointer;
+}
+.btn-ghost:hover,
+.example-btn:hover,
+.btn-quiet:hover {
+  background: #f3dfb6 !important;
+  border-color: #8a5a1f !important;
+  box-shadow: 0 6px 14px rgba(120, 80, 20, 0.18) !important;
+  transform: translateY(-1px);
+  cursor: pointer;
+}
+.example-btn { min-height: 44px; }
+
+/* —— 2026-12 修复轮：内页标题层级、页长与留白、更多选项 —— */
+.legal-section h2,
+.contact-topic h2 { font-size: clamp(23px, 1.9vw, 26px); line-height: 1.35; }
+
+:root { --section-pad: 46px; }
+@media (max-width: 720px) { :root { --section-pad: 32px; } }
+.closing-entry { padding-block: var(--section-pad) !important; }
+.gallery-band img { height: clamp(150px, 16vw, 220px); }
+.topic-grid { gap: 14px; }
+.topic-card { padding: 16px 16px 14px; }
+.topic-card p { margin-bottom: 0; }
+.topic-photo img { max-height: 200px; object-fit: cover; }
+
+.tool-more { margin-top: 8px; }
+.tool-more > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 8px 14px; cursor: pointer; list-style: none;
+  border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card);
+  font-size: 14.5px; font-weight: 600; color: var(--ink-soft);
+}
+.tool-more > summary::-webkit-details-marker { display: none; }
+.tool-more > summary::after { content: "＋"; font-size: 17px; font-weight: 700; color: var(--background); }
+.tool-more[open] > summary::after { content: "－"; }
+.tool-more > summary:hover { border-color: var(--background); color: var(--ink); }
+.tool-more-grid { margin-top: 12px; }
+
+/* —— 2026-12 修复轮：内页标题层级、更多选项、页长收敛 —— */
+.legal-section h2,
+.contact-topic h2 { font-size: clamp(23px, 1.9vw, 26px); line-height: 1.35; }
+
+/* 「更多选项」折叠：可点区域 ≥44px，与主按钮拉开层次 */
+.tool-more { margin-top: 4px; }
+.tool-more > summary {
+  cursor: pointer; list-style: none; min-height: 44px; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border: 1px solid rgba(94, 62, 38, 0.42); border-radius: 8px;
+  background: #fbf4e6; color: #6b4a2c; font-size: 14px; font-weight: 600;
+}
+.tool-more > summary::-webkit-details-marker { display: none; }
+.tool-more > summary::after { content: "＋"; font-size: 16px; line-height: 1; }
+.tool-more[open] > summary::after { content: "－"; }
+.tool-more > summary:hover { border-color: #7e1b12; color: #7e1b12; background: #f7ead4; }
+.tool-more-grid { margin-top: 12px; }
+
+/* 页长：装饰图与卡片收敛 */
+:root { --section-pad: 44px; }
+.gallery-band img { height: clamp(150px, 16vw, 220px); }
+.topic-grid { gap: 14px; }
+.topic-card { padding: 16px 16px 14px; }
+.topic-card p:last-child { margin-bottom: 0; }
+
+/* —— 2026-12 修复轮：页长收敛（B27）与更多选项（B28） —— */
+.tool-more > summary { cursor: pointer; list-style: none; min-height: 44px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgba(94,62,38,.45); border-radius: 8px; background: #fbf4e6; color: #6b4a2c; font-size: 14px; font-weight: 600; }
+.tool-more > summary::-webkit-details-marker { display: none; }
+.tool-more > summary::after { content: "＋"; font-size: 16px; line-height: 1; }
+.tool-more[open] > summary::after { content: "－"; }
+.tool-more > summary:hover { border-color: #7E1B12; color: #7E1B12; background: #f7ead4; }
+.tool-more-grid { margin-top: 12px; }
+.steps-section, .topics-section, .faq-section { padding-block: 34px; }
+.gallery-band { padding-block: 30px; }
+.gallery-band img { height: clamp(140px, 14vw, 190px); }
+.topic-grid { gap: 12px; }
+.topic-card { padding: 14px 14px 12px; }
+.step-points li, .faq-item { margin-bottom: 6px; }
+.capability { padding: 22px 22px 18px; }
+
+/* ===== repair: home density, honest tool panels, page measure ===== */
+.mode-tabs { margin-bottom: 10px; }
+.capability-panel + .capability-panel { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(43, 26, 18, 0.12); }
+.plain-steps { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px !important; }
+.plain-steps > li { margin: 0 !important; padding: 16px 18px; border: 1px solid rgba(43, 26, 18, 0.12); border-radius: 14px; background: #fffdf7; }
+.plain-steps > li p { font-size: 15px; line-height: 1.55; }
+@media (max-width: 900px) { .plain-steps { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; } }
+.topic-grid { align-items: start !important; }
+.topic-card { aspect-ratio: auto !important; height: auto !important; }
+.topic-photo, .topic-grid figure { aspect-ratio: 3 / 2 !important; max-height: 300px; }
+.topic-photo img, .topic-grid figure img { width: 100%; height: 100%; object-fit: cover; }
+.site-footer { padding-block: 40px 26px !important; }
+.footer-group a { min-height: 38px; }
+.footer-small { margin-top: 22px !important; padding-top: 14px !important; }
+.gallery-band figure img { max-height: 250px; object-fit: cover; }
+.legal-section h2, .contact-topic h2 { font-size: clamp(24px, 2.1vw, 28px); }
+/* —— repair: home density trims —— */
+.site-footer { padding-block: 34px 22px !important; }
+.footer-group a { min-height: 38px; }
+.footer-small { margin-top: 20px !important; padding-top: 14px !important; }
+.gallery-band { gap: 16px; }
+.gallery-band figure { aspect-ratio: 16 / 7; max-height: 240px; overflow: hidden; }
+.gallery-band figure img { width: 100%; height: 100%; object-fit: cover; }
+.faq-list { row-gap: 14px !important; }
+.faq-list dd { margin-bottom: 0 !important; line-height: 1.6; }
+.tool-card { padding-bottom: 18px; }
+.capability-panel { padding-block: 4px; }
+/* —— repair: steps as scannable rows, tighter sections —— */
+.plain-steps { display: block !important; }
+.plain-steps > li { display: grid !important; grid-template-columns: 220px minmax(0, 1fr); column-gap: 28px; row-gap: 6px; align-items: start; padding: 14px 18px !important; margin: 0 0 10px !important; }
+.plain-steps > li > *:not(strong):not(.step-num) { grid-column: 2; }
+.plain-steps > li > strong { font-size: 18px; }
+.plain-steps > li p, .plain-steps > li li { max-width: 46em; font-size: 16px; line-height: 1.6; }
+@media (max-width: 760px) {
+  .plain-steps > li { grid-template-columns: minmax(0, 1fr) !important; }
+  .plain-steps > li > *:not(strong) { grid-column: 1 !important; }
+}
+.band { padding-block: 30px 34px !important; }
+.band-media { min-height: 300px !important; }
+.faq-section { padding-block: 34px !important; }
+.site-footer { padding-block: 28px 18px !important; }
+
+/* —— repair: 手机不横向溢出 + 正文行宽 45–75 字 —— */
+.gallery-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px; }
+.gallery-band figure, .gallery-band img { width: 100% !important; max-width: 100% !important; }
+.topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.topic-card { display: grid; grid-template-columns: minmax(0, 1fr); }
+.topic-card p { max-width: none; }
+.faq-list { grid-template-columns: minmax(0, 1fr) !important; max-width: 54em !important; }
+.faq-list dd, .faq-item dd { width: 100% !important; max-width: 54em !important; }
+@media (max-width: 900px) {
+  .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .gallery-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 560px) {
+  .topic-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .topic-photo, .topic-grid figure, .gallery-figure { width: 100% !important; max-width: 100% !important; }
+  .faq-list, .faq-list dd { max-width: 100% !important; }
+}
+
+/* —— repair: 阅读行宽 45–75 字、页长、手机不横溢 —— */
+.topic-grid { grid-template-columns: minmax(0, 1fr) !important; }
+.topic-card { aspect-ratio: auto !important; min-height: 0 !important; }
+.topic-photo { aspect-ratio: auto !important; height: 200px !important; max-height: 200px !important; }
+.topic-photo img { height: 100% !important; width: 100% !important; object-fit: cover; }
+.faq-list { max-width: 60em !important; gap: 18px !important; }
+.faq-list dd { max-width: none !important; }
+@media (min-width: 901px) {
+  .capability-panel .field-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .capability-panel .field-grid .field { grid-column: span 1 !important; }
+  .tool-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tool-more-grid .field { grid-column: span 1 !important; }
+}
+.gallery-band img { height: clamp(120px, 12vw, 170px) !important; }
+.gallery-band { padding-block: 22px !important; }
+.plain-steps li { padding-block: 12px !important; }
+
+/* —— repair: 阅读栏统一 64em（约 50–64 字/行） —— */
+.section-body, .section-head, .section-head p, .section-head > p,
+.reading-col, .reading-col p, .prose p, .faq-list, .faq-list dd, dd,
+.topic-body, .legal-section p, .legal-doc p, .contact-topic p,
+.band p, .container > p, .steps-section p, article p { max-width: 64em !important; }
+
+/* —— repair: 窄栏放宽到 45 字以上 —— */
+.faq-col { max-width: 60em !important; }
+.faq-item, .faq-list { max-width: 100% !important; }
+@media (min-width: 901px) {
+  .topic-layout { grid-template-columns: minmax(0, 1fr) 250px !important; }
+  .plain-steps li { grid-template-columns: 170px minmax(0, 1fr) !important; }
+}
+
+/* —— repair: 同级区块统一留白、页面收束到约 5 屏 —— */
+.section, .gallery-band, .closing-entry, .steps-section, .faq-section, .topics-section {
+  padding-block: 32px !important;
+}
+.section-head { margin-bottom: 10px !important; }
+.faq-list { gap: 14px !important; margin-top: 16px !important; }
+.faq-list dt { font-size: 17px !important; margin-bottom: 4px !important; }
+.faq-list dd { line-height: 1.55 !important; }
+.plain-steps li { padding-block: 10px !important; }
+.plain-steps ul { margin: 6px 0 0 !important; gap: 4px !important; }
+.gallery-band img { height: 150px !important; }
+.capability-panel { padding-block: 4px !important; }
+.tool-card { padding-top: 14px !important; }

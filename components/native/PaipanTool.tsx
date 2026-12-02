@@ -451,12 +451,9 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const tab = (key: (typeof tabOrder)[number], label: string) => (
     <button
       type="button"
-      role="tab"
       id={tabIds[key]}
       className="mode-tab"
-      aria-selected={mode === key}
       aria-controls={panelIds[key]}
-      tabIndex={mode === key ? 0 : -1}
       onClick={() => { setMode(key); document.getElementById(panelIds[key])?.scrollIntoView({ block: "start" }); }}
     >
       {label}
@@ -470,14 +467,14 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           <div className="tool-card-top">
             <h2>{strings.toolCardTitle}</h2>
           </div>
-          <div className="mode-tabs" role="tablist" aria-label={strings.modeTablist} onKeyDown={onTablistKeyDown}>
+          <div className="mode-tabs" aria-label={strings.modeTablist}>
             {tab("bazi", strings.modeBazi)}
             {tab("ziwei", strings.modeZiwei)}
             {tab("hehun", strings.modeHehun)}
           </div>
 
           {/* —— 八字排盘 —— */}
-          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.bazi}>
+          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-labelledby={tabIds.bazi}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
               <form
                 id="bazi-form"
@@ -488,11 +485,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     setBaziShowErrors(true);
                     setBaziResult(null);
                     setBaziState("error");
-                    setBaziError(
-                      `请填写${baziGaps
-                        .map((g) => BAZI_FIELD_NAMES[g.id] ?? g.label)
-                        .join("、")}后再点「开始排盘」。`,
-                    );
+                    setBaziError("");
                     document.getElementById(baziGaps[0].id)?.focus();
                     return;
                   }
@@ -521,26 +514,33 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
                     {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
                   </div>
-                  <div className="field span-3">
-                    <label htmlFor="bazi-b-u">{strings.labelUnknown}</label>
-                    <select id="bazi-b-u" className="select" data-tool-input="b-u" value={b.u} onChange={(e) => setB({ ...b, u: e.target.value })}>
-                      <option value="no">{strings.optUnknownNo}</option>
-                      <option value="yes">{strings.optUnknownYes}</option>
-                    </select>
-                  </div>
-                  <div className="field span-6">
-                    <label htmlFor="bazi-b-p">{strings.labelPlace} <span className="label-hint">{strings.hintPlaceShort}</span></label>
-                    <input id="bazi-b-p" className="text-input" data-tool-input="b-p" type="text" list="city-longitudes" placeholder={strings.phPlace} value={b.p} onChange={(e) => setB({ ...b, p: e.target.value })} />
-                    <datalist id="city-longitudes">
-                      {CITY_NAMES.map((city) => (
-                        <option value={city} key={city} />
-                      ))}
-                    </datalist>
+                  <div className="span-6">
+                    <details className="tool-more">
+                      <summary>{strings.moreOptions}</summary>
+                      <div className="field-grid tool-more-grid">
+                        <div className="field span-3">
+                          <label htmlFor="bazi-b-u">{strings.labelUnknown}</label>
+                          <select id="bazi-b-u" className="select" data-tool-input="b-u" value={b.u} onChange={(e) => setB({ ...b, u: e.target.value })}>
+                            <option value="no">{strings.optUnknownNo}</option>
+                            <option value="yes">{strings.optUnknownYes}</option>
+                          </select>
+                        </div>
+                        <div className="field span-6">
+                          <label htmlFor="bazi-b-p">{strings.labelPlace} <span className="label-hint">{strings.hintPlaceShort}</span></label>
+                          <input id="bazi-b-p" className="text-input" data-tool-input="b-p" type="text" list="city-longitudes" placeholder={strings.phPlace} value={b.p} onChange={(e) => setB({ ...b, p: e.target.value })} />
+                          <datalist id="city-longitudes">
+                            {CITY_NAMES.map((city) => (
+                              <option value={city} key={city} />
+                            ))}
+                          </datalist>
+                        </div>
+                      </div>
+                    </details>
                   </div>
                 </div>
                 {baziShowErrors && baziGaps.length > 0 ? (
                   <p className="form-error-summary" role="alert">
-                    还缺 {baziGaps.length} 项：{baziGaps.map((g) => g.label).join("、")}。补齐后再点「开始排盘」。
+                    请填写{baziGaps.map((g) => BAZI_FIELD_NAMES[g.id] ?? g.label).join("、")}后再点「开始排盘」。
                   </p>
                 ) : null}
                 <div className="capability-actions">
@@ -550,7 +550,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {baziState === "error" ? <p className="result-error" data-tool-error>{baziError}</p> : null}
+                {baziState === "error" && baziError ? <p className="result-error" data-tool-error>{baziError}</p> : null}
                 {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
               </div>
@@ -572,7 +572,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 紫微斗数 —— */}
-          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.ziwei}>
+          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="group" aria-labelledby={tabIds.ziwei}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
               <form noValidate onSubmit={runZiwei}>
                 <div className="field-grid">
@@ -623,7 +623,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 八字合婚 —— */}
-          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="tabpanel" aria-labelledby={tabIds.hehun}>
+          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="group" aria-labelledby={tabIds.hehun}>
             <section className="capability" data-capability="hehun-paipan" data-operation="tool-spec" data-state={hehunState}>
               <form noValidate onSubmit={runHehun}>
                 <fieldset className="group-pair">
