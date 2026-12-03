@@ -1359,10 +1359,39 @@
           },
           "expect": [
             {
+              "kind": "contains",
+              "value": "报告生成失败"
+            }
+          ],
+          "expectedState": "error",
+          "platformNote": "请求失败（服务端 5xx、断网或响应里没有 report）时，结果区印出错误文案「报告生成失败，请稍后再试。」"
+        },
+        {
+          "id": "caiyun-report",
+          "given": {
+            "topic": "财运"
+          },
+          "setup": [
+            {
+              "toolId": "bazi-paipan",
+              "acceptanceId": "wu-hou"
+            }
+          ],
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "财运"
+            },
+            {
+              "kind": "contains",
+              "value": "你的报告"
+            },
+            {
               "kind": "non-empty"
             }
           ],
-          "expectedState": "error"
+          "expectedState": "success",
+          "platformNote": "成功用例走会员云端报告：需会员登录与站长 LLM_API_KEY。free-first 上线期间两者都没接通，工具只给「尚未接通／需会员」的说明，不出假报告；接通后在 60 次/月额度内出报告。"
         }
       ],
       "execution": "server",

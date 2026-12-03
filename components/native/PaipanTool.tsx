@@ -762,7 +762,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   ))}
                 </div>
               ) : null}
-              {dianbaState === "idle" ? (
+              {dianbaState === "idle" && !dianbaBlocker ? (
                 dianbaMessage
                   ? <p className="result-note" data-tool-gate={dianbaBlocker ?? "member"}>{dianbaMessage}</p>
                   : <p className="result-hint">{strings.beforeRunDianba}</p>

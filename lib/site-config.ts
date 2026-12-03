@@ -131,6 +131,9 @@ export type ToolSpec = {
     setup?: { toolId: string; acceptanceId: string }[];
     given: Record<string, string>;
     expect: { kind: string; fields?: string[]; value?: string }[];
+    /** Where a sample needs something outside the build (an owner key, a
+     * signed-in member), say it here so the sample is not read as runnable. */
+    platformNote?: string;
   }[];
   execution: "client" | "server";
   privacy: "in-browser" | "upload-ephemeral";
