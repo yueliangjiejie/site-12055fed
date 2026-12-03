@@ -420,15 +420,18 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       const data = (await res.json().catch(() => ({}))) as { error?: string; detail?: string; report?: string };
       if (res.status === 503 && data.error === "api_key_missing") {
         setDianbaBlocker("api_key_missing");
-        setDianbaState("error");
+        setDianbaState("idle");
+        trackEvent("task_error", { tool: "dianba-report", reason: "api_key_missing" });
         setDianbaMessage(strings.notConnected);
       } else if (res.status === 401) {
         setDianbaBlocker("member");
-        setDianbaState("error");
+        setDianbaState("idle");
+        trackEvent("task_error", { tool: "dianba-report", reason: "member" });
         setDianbaMessage(strings.loginToReport);
       } else if (res.status === 402 || res.status === 429) {
         setDianbaBlocker("quota");
-        setDianbaState("error");
+        setDianbaState("idle");
+        trackEvent("task_error", { tool: "dianba-report", reason: "quota" });
         setDianbaMessage(strings.quotaExhausted);
       } else if (!res.ok || !data.report) {
         setDianbaState("error");
@@ -442,6 +445,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     } catch {
       setDianbaState("error");
       setDianbaMessage(strings.dianbaFailed);
+      trackEvent("task_error", { tool: "dianba-report", reason: "network" });
     } finally {
       clearInterval(timer);
     }
@@ -515,7 +519,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
                   </div>
                   <div className="span-6">
-                    <details className="tool-more">
+                    <details className="tool-more" open>
                       <summary>{strings.moreOptions}</summary>
                       <div className="field-grid tool-more-grid">
                         <div className="field span-3">
@@ -741,16 +745,15 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </div>
             ) : null}
             <div className="result-shell" data-tool-output aria-live="polite" style={{ borderTop: 0, paddingTop: 0, marginTop: 14 }}>
-              {dianbaState === "error" ? (
-                dianbaBlocker ? (
+              {dianbaBlocker && dianbaState !== "working" ? (
+                true ? (
                   <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker}>
                     <p>{dianbaMessage}</p>
                     <p className="result-gate-links"><a href="/pricing/">{strings.seePlans}</a></p>
                   </div>
-                ) : (
-                  <p className="result-error" data-tool-error>{dianbaMessage}</p>
-                )
+                ) : null
               ) : null}
+              {dianbaState === "error" && !dianbaBlocker ? <p className="result-error" data-tool-error>{dianbaMessage}</p> : null}
               {dianbaState === "success" && report ? (
                 <div className="report-body result-enter">
                   <h3>{report.topic} · {strings.dianbaOutputLabel}</h3>

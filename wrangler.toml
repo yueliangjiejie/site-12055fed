@@ -48,7 +48,7 @@ WAFFO_PRODUCT_ID_MEMBER = "PROD_0F7724aggLCdEXsRPY5Xev"
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "site-12055fed-preview"
-database_id = "ae12917b-e11f-493a-b1ce-e882348353bb"
+database_id = "d8344e3c-c454-4e5c-ab7c-22a425bd6cab"
 migrations_dir = "migrations"
 
 [env.production]

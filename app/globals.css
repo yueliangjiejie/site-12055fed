@@ -1085,3 +1085,19 @@ button.primary:hover,
 .gallery-band img { height: 150px !important; }
 .capability-panel { padding-block: 4px !important; }
 .tool-card { padding-top: 14px !important; }
+
+/* —— 修复轮 2：统一按钮语法、工具卡整体感、手机导航、窄屏定义列表 —— */
+@media (max-width: 1023px) { .nav-group { display: none !important; } .menu-btn { display: inline-flex !important; } }
+@media (min-width: 1024px) { .nav-group { display: flex !important; } .menu-btn { display: none !important; } }
+.capability { background: #fffdf7; border: 1px solid rgba(43,26,18,.14); border-radius: 14px; padding: 18px 18px 16px; }
+.capability-actions { align-items: center; }
+.capability-actions button, .capability-actions .example-btn, .capability-actions .btn-primary, .capability-actions .btn-gold, .example-btn { height: 52px; min-height: 52px; padding-block: 0; display: inline-flex; align-items: center; justify-content: center; }
+.tool-more > summary { background: transparent !important; border: 1.5px solid rgba(43,26,18,.4) !important; color: #3b2418 !important; font-weight: 600; }
+.tool-more > summary:hover { background: #f7ead4 !important; }
+.btn-gold { background: #a32c22 !important; border-color: #a32c22 !important; color: #fff8ee !important; }
+.btn-gold:hover { background: #8c231a !important; border-color: #8c231a !important; }
+@media (max-width: 600px) {
+  .topic-prose dl, .legal-doc dl { display: block; }
+  .topic-prose dt, .legal-doc dt { margin: 0 0 2px; }
+  .topic-prose dd, .legal-doc dd { margin: 0 0 12px; }
+}

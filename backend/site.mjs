@@ -15,6 +15,8 @@ const EVENT_NAMES = new Set([
   "purchase",
   "refund",
   "upgrade_click",
+  "task_error",
+  "tool_job",
 ]);
 
 function hex16() {

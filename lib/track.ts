@@ -10,7 +10,9 @@ export type SiteEventName =
   | "task_start"
   | "task_complete"
   | "result_download"
-  | "contact_submit";
+  | "contact_submit"
+  | "task_error"
+  | "tool_job";
 
 export type SiteEvent = { name: SiteEventName; path: string; at: string };
 
