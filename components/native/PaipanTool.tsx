@@ -420,17 +420,17 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       const data = (await res.json().catch(() => ({}))) as { error?: string; detail?: string; report?: string };
       if (res.status === 503 && data.error === "api_key_missing") {
         setDianbaBlocker("api_key_missing");
-        setDianbaState("idle");
+        setDianbaState("error");
         trackEvent("task_error", { tool: "dianba-report", reason: "api_key_missing" });
         setDianbaMessage(strings.notConnected);
       } else if (res.status === 401) {
         setDianbaBlocker("member");
-        setDianbaState("idle");
+        setDianbaState("error");
         trackEvent("task_error", { tool: "dianba-report", reason: "member" });
         setDianbaMessage(strings.loginToReport);
       } else if (res.status === 402 || res.status === 429) {
         setDianbaBlocker("quota");
-        setDianbaState("idle");
+        setDianbaState("error");
         trackEvent("task_error", { tool: "dianba-report", reason: "quota" });
         setDianbaMessage(strings.quotaExhausted);
       } else if (!res.ok || !data.report) {
@@ -746,12 +746,10 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
             ) : null}
             <div className="result-shell" data-tool-output aria-live="polite" style={{ borderTop: 0, paddingTop: 0, marginTop: 14 }}>
               {dianbaBlocker && dianbaState !== "working" ? (
-                true ? (
-                  <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker}>
-                    <p>{dianbaMessage}</p>
-                    <p className="result-gate-links"><a href="/pricing/">{strings.seePlans}</a></p>
-                  </div>
-                ) : null
+                <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker}>
+                  <p>{dianbaMessage}</p>
+                  <p className="result-gate-links"><a href="/pricing/">{strings.seePlans}</a></p>
+                </div>
               ) : null}
               {dianbaState === "error" && !dianbaBlocker ? <p className="result-error" data-tool-error>{dianbaMessage}</p> : null}
               {dianbaState === "success" && report ? (
