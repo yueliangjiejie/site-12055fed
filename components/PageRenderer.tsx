@@ -415,8 +415,9 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
         {/* 站点自己的事件上报（owner-accounts.md 数据线）：建 __shipsiteEvents
-            队列并在每次页面浏览发一条 page_view 信标到 /api/_site/events。 */}
-        <script dangerouslySetInnerHTML={{ __html: TRACKING_SNIPPET_JS }} />
+            队列并在每次页面浏览发一条 page_view 信标到 /api/_site/events。
+            与上方 JSON-LD 同一写法：script 的字符串子节点按原文渲染。 */}
+        <script>{TRACKING_SNIPPET_JS}</script>
       </head>
       <body data-composition="native-authored">
       <PageViewTracker />
