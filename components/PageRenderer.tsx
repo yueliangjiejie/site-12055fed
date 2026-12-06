@@ -6,7 +6,6 @@ import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
 import PageViewTracker from "./site/PageViewTracker";
-import { TRACKING_SNIPPET_JS } from "../lib/tracking-snippet";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -414,10 +413,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
-        {/* 站点自己的事件上报（owner-accounts.md 数据线）：建 __shipsiteEvents
-            队列并在每次页面浏览发一条 page_view 信标到 /api/_site/events。
-            与上方 JSON-LD 同一写法：script 的字符串子节点按原文渲染。 */}
-        <script>{TRACKING_SNIPPET_JS}</script>
+        {/* 站点自己的事件上报（owner-accounts.md 数据线）不在这棵 JSX 树里：
+            站点代码不允许写 <script>（js_admission: inline_embed），标准
+            Shipsite 片段由 worker.mjs 在服务端注入每个 HTML 页面的 </head> 前
+            （backend/tracking-snippet.mjs，哈希进 CSP 白名单）。 */}
       </head>
       <body data-composition="native-authored">
       <PageViewTracker />

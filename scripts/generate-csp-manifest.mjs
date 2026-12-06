@@ -23,6 +23,10 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+// 标准 Shipsite 事件上报片段：worker.mjs 在服务端把它注入每个 HTML 页面，dist
+// HTML 里没有它的字节，扫描器扫不到 —— 每条路由单独追加它的哈希，CSP 一旦
+// enforce 也放行这条信标脚本。
+import { TRACKING_SNIPPET_JS } from "../backend/tracking-snippet.mjs";
 
 export const CSP_MANIFEST_CONTRACT = "shipsite.csp-script-src-manifest.v1";
 export const CSP_MANIFEST_DIST_PATH = "__shipsite/csp.json";
@@ -97,6 +101,13 @@ export async function buildCspManifest(distRoot, siteConfig, hostsFor) {
     // whichever file the asset router serves is covered.
     const hashes = new Set(routes[key] ?? []);
     for (const source of executableInlineScripts(html)) hashes.add(inlineScriptHash(source));
+    routes[key] = [...hashes].sort((left, right) => left.localeCompare(right, "en"));
+  }
+  // 服务端注入的追踪片段：每条路由（含 /404，未知路径都由它兜底）都带它。
+  const trackingHash = inlineScriptHash(TRACKING_SNIPPET_JS);
+  for (const key of Object.keys(routes)) {
+    const hashes = new Set(routes[key]);
+    hashes.add(trackingHash);
     routes[key] = [...hashes].sort((left, right) => left.localeCompare(right, "en"));
   }
   const sortedRoutes = Object.fromEntries(

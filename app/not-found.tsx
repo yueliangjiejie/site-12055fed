@@ -1,7 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
-import { TRACKING_SNIPPET_JS } from "@/lib/tracking-snippet";
 
 // Why this file exists at all.
 //
@@ -80,9 +79,8 @@ export default function NotFound() {
             (Beat Maker, 2026-11-18). The page's look is the site's: the
             platform ships no stylesheet and no layout for it. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
-        {/* Same form as the JSON-LD scripts: a script tag's string children
-            render verbatim. */}
-        <script>{TRACKING_SNIPPET_JS}</script>
+        {/* 标准 Shipsite 事件片段不在这棵 JSX 树里：站点代码不允许写 <script>，
+            worker.mjs 在服务端把它注入每个 HTML 页面（含这份 404 文档）。 */}
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
