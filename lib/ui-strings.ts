@@ -64,7 +64,7 @@ const zhCN: UiStrings = {
   tenGodsTitle: "十神",
   overviewTitle: "日主简读",
   notesTitle: "排盘说明",
-  upsellBazi: "想问具体的事？用「烦恼点题」生成按你烦恼组织的深度报告（会员权益）。",
+  upsellBazi: "想追问具体的事？在「烦恼点题」选一题，报告逐段显示。",
 
   // —— 错误（与 lib/bazi.ts 的 error key 一一对应）——
   errYear: "请填写出生年份",
@@ -94,7 +94,7 @@ const zhCN: UiStrings = {
   soulPalaceLine: "命宫",
   palacesTitle: "十二宫",
   palaceStars: "主星",
-  upsellZiwei: "夫妻宫、财帛宫的逐宫深读在「烦恼点题」报告里（会员权益）。",
+  upsellZiwei: "夫妻宫的对照在「烦恼点题」选「合婚」接着看。",
 
   // —— 八字合婚 ——
   hehunTitle: "八字合婚",
@@ -112,18 +112,18 @@ const zhCN: UiStrings = {
   hisElements: "甲方五行",
   herElements: "乙方五行",
   yearsUnit: "岁",
-  upsellHehun: "完整合婚长报告（性格、节奏、相处建议）是会员项目，可在「烦恼点题」里选「合婚」生成。",
+  upsellHehun: "想看两人日支与五行的对照，在「烦恼点题」选「合婚」。",
 
   // —— 烦恼点题（服务端生成）——
   dianbaTitle: "烦恼点题",
-  dianbaIntro: "排完盘，选一件最想问的事，生成按这份烦恼组织的深度报告。",
+  dianbaIntro: "排完盘，选一件最想问的事，报告逐段显示在这里。",
   topicLabel: "想问什么",
   topicMarriage: "合婚",
   topicRekindle: "复合",
   topicChildren: "子女缘",
   topicYear: "流年",
   topicWealth: "财运",
-  beforeRunDianba: "选一件想问的事，点「生成报告」。深度报告是会员项目。",
+  beforeRunDianba: "选一件想问的事，点「生成报告」：报告会逐段显示在这里。",
   runDianba: "生成报告",
   workingDianba: "正在生成报告…",
   stepReadChart: "正在读取命盘",
@@ -135,9 +135,9 @@ const zhCN: UiStrings = {
   loginToReport: "生成深度报告需要登录会员账号：会员 $8.9/月含 60 次云端点题解读，新客户首月 $4.9。登录与会员开通尚未上线，免费排盘与简读照常可用。",
   quotaExhausted: "本月 60 份报告额度已用完，次月自动恢复。",
   dianbaFailed: "报告生成失败，请稍后再试。",
-  quotaNote: "会员每月 60 份深度报告，报告即时生成、即时查看。",
+  quotaNote: "报告逐段对得回你的盘面结构，当场生成，不需要注册。",
   reportReady: "报告已生成",
-  dianbaOutputLabel: "你的报告",
+  dianbaOutputLabel: "点题报告",
   downloadReport: "下载报告",
 
   // —— 联系表单 ——
@@ -187,7 +187,7 @@ const zhCN: UiStrings = {
   topicAsideTitle: "在这条页里能得到什么",
   topicAsidePoint1: "排盘所需的生辰与资料会发送到本站服务器，免注册、不计次数",
   topicAsidePoint2: "四柱、十神、五行与紫微十二宫当场排出，附一句话简读",
-  topicAsidePoint3: "完整点题报告是会员项目：$8.9/月含 60 次云端点题解读，新客首月 $4.9",
+  topicAsidePoint3: "完整点题报告是会员项目（即将开通）：$8.9/月含 60 次云端点题解读，新客首月 $4.9",
   saveChart: "保存盘面",
   exampleCaption: "例盘（本站用同一套历法代码算出的示例）：2000 年 1 月 1 日 午时 · 北京，以 ",
   exampleCaptionHehun: "例盘（本站用同一套历法代码算出的示例）：2000 年 1 月 1 日午时 与 1988 年 8 月 13 日未时，以 ",

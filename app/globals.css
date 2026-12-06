@@ -1129,3 +1129,10 @@ button.primary:hover,
   .topic-prose dt, .legal-doc dt, .topic-faq dt { margin: 0 0 2px; }
   .topic-prose dd, .legal-doc dd, .topic-faq dd { margin: 0 0 12px; }
 }
+
+/* —— 修复轮（B1 首页节奏）：三步卡片桌面回到三列（短句正文，卡片即锚点）；报告出处行样式 —— */
+@media (min-width: 901px) {
+  .plain-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .plain-steps > li { margin: 0; }
+}
+.report-source { font-size: 13px; line-height: 1.6; color: var(--ink-quiet); margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }

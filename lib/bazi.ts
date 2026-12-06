@@ -177,7 +177,7 @@ export interface BaziResult {
 
 export type BaziOutcome = { ok: true; result: BaziResult } | { ok: false; error: BaziErrorKey };
 
-const GOD_NOTES: Record<string, string> = {
+export const GOD_NOTES: Record<string, string> = {
   比肩: "自立自强，同辈助力分明。",
   劫财: "行动果决，财来财去需留意。",
   食神: "才艺与口福之星，表达从容。",

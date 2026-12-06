@@ -9,6 +9,7 @@ import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode
 import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from "@/lib/bazi";
 import { computeZiwei, type ZiweiResult } from "@/lib/ziwei";
 import { computeHehun, type HehunResult } from "@/lib/hehun";
+import { buildLocalReport, isFreeTopic, type PartnerContext } from "@/lib/dianba-report";
 import type { UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/track";
 import SaveChart from "./SaveChart";
@@ -388,8 +389,18 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const [dianbaState, setDianbaState] = useState<ToolState>("idle");
   const [dianbaMessage, setDianbaMessage] = useState("");
   const [dianbaBlocker, setDianbaBlocker] = useState<string | null>(null);
-  const [report, setReport] = useState<{ topic: string; paragraphs: string[] } | null>(null);
+  const [report, setReport] = useState<{ topic: string; title: string; paragraphs: string[]; sourceNote: string } | null>(null);
   const [stage, setStage] = useState(0);
+
+  // 合婚页已排过对方盘时，把对方要点带进本地合婚/复合报告（全部本机 state，不发请求）。
+  const partnerFromHehun = (): PartnerContext | null =>
+    hehunResult
+      ? {
+          ageGapText: hehunResult.ageGapText,
+          clashText: hehunResult.clashText,
+          relationText: hehunResult.elementRelationText,
+        }
+      : null;
 
   async function runDianba() {
     trackEvent("task_start", { tool: "dianba-report" });
@@ -402,10 +413,20 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       setDianbaMessage(strings[ERR_TEXT[chart.error]] ?? strings.dianbaFailed);
       return;
     }
-    setDianbaState("working");
-    setDianbaMessage("");
     setDianbaBlocker(null);
-    setStage(0);
+    setReport(null);
+    if (isFreeTopic(topic)) {
+      // 免费题目：本地解读版直接在浏览器生成——零网络请求、不计次数（免费档零成本）。
+      const local = buildLocalReport(topic, chart.result, partnerFromHehun());
+      setReport({ topic, title: local.title, paragraphs: local.paragraphs, sourceNote: local.sourceNote });
+      setDianbaMessage("");
+      setDianbaState("success");
+      trackEvent("task_complete", { tool: "dianba-report" });
+      return;
+    }
+    // 财运：云端深度报告是会员项，服务端校验登录与 60 次/月额度；未登录答 401。
+    setDianbaMessage("");
+    setDianbaState("working");
     const timer = setInterval(() => setStage((s) => Math.min(s + 1, 2)), 1800);
     try {
       const res = await fetch("/api/report/generate", {
@@ -438,9 +459,14 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         setDianbaMessage(strings.dianbaFailed + (data.detail ? `（${data.detail}）` : ""));
       } else {
         const paragraphs = data.report.split(/\n+/).map((s) => s.trim()).filter(Boolean);
-        setReport({ topic, paragraphs });
+        setReport({
+          topic,
+          title: `${topic}点题报告（云端版）`,
+          paragraphs,
+          sourceNote: "云端深度报告由大模型只读这张盘的结构化数据撰写，排盘本身不含 AI；属会员项，按每月 60 次计额。",
+        });
         setDianbaState("success");
-    trackEvent("task_complete", { tool: "dianba-report" });
+        trackEvent("task_complete", { tool: "dianba-report" });
       }
     } catch {
       setDianbaState("error");
@@ -754,10 +780,11 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               {dianbaState === "error" && !dianbaBlocker ? <p className="result-error" data-tool-error>{dianbaMessage}</p> : null}
               {dianbaState === "success" && report ? (
                 <div className="report-body result-enter">
-                  <h3>{report.topic} · {strings.dianbaOutputLabel}</h3>
+                  <h3>{report.title}</h3>
                   {report.paragraphs.map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>
                   ))}
+                  {report.sourceNote ? <p className="report-source">{report.sourceNote}</p> : null}
                 </div>
               ) : null}
               {dianbaState === "idle" ? (

@@ -1614,12 +1614,12 @@
     }
   ],
   "footerNote": "排盘与解读内容仅供娱乐参考，不构成医疗、财务或法律建议；本站为独立运营的排盘工具站，与任何命理机构或大师无关。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
       "own_domain",
       "google_sign_in"
     ]
-  },
-  "attribution": false
+  }
 }
