@@ -227,7 +227,7 @@ function TopicsSection({ section }: { section: PageSection }) {
         </p>
         </div>
         <div className="topic-grid">
-          {section.items?.map((item) => (
+          {(section.items ?? []).slice(0, 2).map((item) => (
             <article className="topic-card" key={item.title}>
               <h3>{item.title}</h3>
               <p><RichText text={item.body} /></p>
@@ -247,6 +247,17 @@ function TopicsSection({ section }: { section: PageSection }) {
               width={900}
             />
           </figure>
+          {(section.items ?? []).slice(2).map((item) => (
+            <article className="topic-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p><RichText text={item.body} /></p>
+              {item.href ? (
+                <a className="topic-card-link" href={item.href}>
+                  {item.href.startsWith("#") ? `在本页点题卡选「${item.title}」` : `打开「${item.title}」题页`}
+                </a>
+              ) : null}
+            </article>
+          ))}
         </div>
       </div>
     </section>

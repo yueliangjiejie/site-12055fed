@@ -52,6 +52,37 @@ export default function ContactPage({
                   <p>
                     <RichText text={section.body} />
                   </p>
+                  {section.table ? (
+                    <div className="table-wrap">
+                      <table>
+                        <caption>{section.table.caption ?? section.title}</caption>
+                        <thead>
+                          <tr>
+                            {section.table.columns.map((column) => (
+                              <th key={column} scope="col">
+                                {column}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row, index) => (
+                            <tr key={`${section.id}-${index}`}>
+                              {(Array.isArray(row) ? row : row.cells).map((cell, cellIndex) =>
+                                cellIndex === 0 ? (
+                                  <th key={cellIndex} scope="row">
+                                    {cell}
+                                  </th>
+                                ) : (
+                                  <td key={cellIndex}>{cell}</td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </section>
               ))}
             </div>

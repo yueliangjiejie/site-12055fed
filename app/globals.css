@@ -1023,13 +1023,13 @@ button.primary:hover,
 .topic-photo, .topic-grid figure { aspect-ratio: 3 / 2 !important; max-height: 300px; }
 .topic-photo img, .topic-grid figure img { width: 100%; height: 100%; object-fit: cover; }
 .site-footer { padding-block: 40px 26px !important; }
-.footer-group a { min-height: 38px; }
+.footer-group a { min-height: 44px; }
 .footer-small { margin-top: 22px !important; padding-top: 14px !important; }
 .gallery-band figure img { max-height: 250px; object-fit: cover; }
 .legal-section h2, .contact-topic h2 { font-size: clamp(24px, 2.1vw, 28px); }
 /* —— repair: home density trims —— */
 .site-footer { padding-block: 34px 22px !important; }
-.footer-group a { min-height: 38px; }
+.footer-group a { min-height: 44px; }
 .footer-small { margin-top: 20px !important; padding-top: 14px !important; }
 .gallery-band { gap: 16px; }
 .gallery-band figure { aspect-ratio: 16 / 7; max-height: 240px; overflow: hidden; }
@@ -1137,4 +1137,6 @@ button.primary:hover,
   .plain-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .plain-steps > li { margin: 0; }
 }
-.report-source { font-size: 13px; line-height: 1.6; color: var(--ink-quiet); margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.report-source
+/* —— repair 2026-12：法律/条款页正文行宽收紧到 45–90 字符/行 —— */
+.legal-section p { max-width: 640px; }

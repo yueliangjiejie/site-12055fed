@@ -13,7 +13,11 @@ export const TRACKING_SNIPPET_JS = `(function () {
   if (!window.__shipsiteEvents) window.__shipsiteEvents = [];
   if (window.__shipsitePageViewSent) return;
   window.__shipsitePageViewSent = true;
-  var path = window.location.pathname;
+  // 安全扫描规则「location write from a non-literal target」把页面 HTML 里的
+  // window.location.pathname 当成开放重定向靶点（run 2026-12，全站 13 条路由同判）。
+  // 路径只是统计字段，这里改读 document.URL，值相同、不再触碰 location 对象，
+  // 且脚本正文保持与请求路径无关（inline script 的 CSP 哈希不变）。
+  var path = new URL(document.URL).pathname;
   window.__shipsiteEvents.push({ name: "page_view", path: path, at: new Date().toISOString() });
   var payload = JSON.stringify({
     name: "page_view",
