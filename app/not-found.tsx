@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
+import { TRACKING_SNIPPET_JS } from "@/lib/tracking-snippet";
 
 // Why this file exists at all.
 //
@@ -79,6 +80,7 @@ export default function NotFound() {
             (Beat Maker, 2026-11-18). The page's look is the site's: the
             platform ships no stylesheet and no layout for it. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        <script dangerouslySetInnerHTML={{ __html: TRACKING_SNIPPET_JS }} />
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
