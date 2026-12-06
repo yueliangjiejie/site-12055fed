@@ -46,7 +46,7 @@ export default function HomePage({ content, config }: PageProps) {
     <figure className="example-figure">
       {example.ok ? <ExamplePillars result={example.result} strings={strings} /> : null}
       <figcaption>
-        例盘样张（手机）：与本页示例盘同一张盘的截图，以
+        例盘样张（手机）：与本页示例盘同一张盘，以
         <a rel="license noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">CC0 1.0 公有领域</a>
         {strings.exampleCaptionTail}
       </figcaption>

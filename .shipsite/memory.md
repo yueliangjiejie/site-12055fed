@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-06 · 点题报告的免费题目（合婚/复合/子女缘/流年）必须在浏览器本地出真实逐段报告：lib/dianba-report.ts 用确定性规则句库从真实排盘数据生成（同盘同题同年同报告，零网络请求）；只有财运题走 /api/report/generate 的会员通道（未登录 401）。别把免费题目重新接回服务端会员墙——QA 的 dianba-report 验收样例（hehun-report 等）期望免费题目 state success 且输出含 — why: B2/jtbd-e2e 连续多轮阻塞的根因就是免费题目撞上会员墙；本地报告引擎是已验证的修法（run_qa_checks real_use+tools 通过），下一轮别再改回去。 (from run_d3100b67-be7)
 - 2026-12-02 · Maker chose build: Make the home page's four [data-capability] surfaces honest, complete and measurable in Chromium and WebKit. 1) 点题报告 (dianba) surface: after picking a topic and — why: The QA block is frontend and page-level, and the plan behind it is right. The fact sheet (tool-specs.json privacyNote) says charts are computed in the browser and only the 点题报告 sends the structured chart to the server, which is what the sit (from run_e4447aa8-4cb-infra-qa)
 - 2026-12-02 · 三个示例盘都是本站用同一套历法代码自算的例盘，不是第三方素材：署名固定写「例盘（本站用同一套历法代码算出的示例）：出生信息 · 以 CC0 1.0 公有领域贡献，可商用、可改编」并带 CC0 链接；合婚例盘的乙造用 1988-08-13 未时（真日柱庚子），不要写回 08-08。 — why: D17/real-use-example 只认 CC0、CC BY 或公有领域字样；本页自算数据可以合法按 CC0 贡献。合婚冻结样例的 08-08 与庚子矛盾（该日真日柱乙未）已由样例通道说明不属本站可修，别再让构建去迁就它。 (from run_e4447aa8-4cb-infra-qa)
 - 2026-12-02 · 定价只有一个会员价：$8.9/月含 60 次云端点题解读、新客首月 $4.9（次月起 $8.9）。题目目录每个条目只挂这个会员价；不按题标价、不承诺报告字数，付费生成的等待只按 plan 说「进度条 + 分钟级预估」。 — why: 定价合同 mon/1.2 裁决「一价会员替代按份多价」，teardown 行写明不标字数；策略不同点清单里的「按题标价、字数写清」已被合同取代，构建阶段不得自行发挥成按份价或字数承诺。 (from run_e4447aa8-4cb-infra-qa)
