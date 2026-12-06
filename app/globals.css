@@ -637,6 +637,13 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 }
 .text-input[aria-invalid="true"], .select[aria-invalid="true"] { border-color: #8a1f12; box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22); }
 
+/* 占位提示必须一眼看出「还没填」：淡色 + 斜体，且文案自带「例如」前缀 */
+.text-input::placeholder, .field input::placeholder, .field textarea::placeholder {
+  color: #6f5f52;
+  font-style: italic;
+  opacity: 1;
+}
+.text-input:user-invalid::placeholder, .field input:user-invalid::placeholder { color: #8a5148; }
 /* 结果保存（导出）按钮：安静的次要按钮，不抢主动作 */
 .btn-ghost { background: transparent; color: var(--background); border: 1.5px solid var(--background); border-radius: var(--radius-control); min-height: 40px; padding: 8px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-ghost:hover { background: rgba(163, 44, 34, 0.07); }
@@ -955,6 +962,8 @@ button.primary:hover,
 .topic-photo img { max-height: 200px; object-fit: cover; }
 
 .tool-more { margin-top: 8px; }
+/* 收起状态下让内容真正退出布局：老 Chromium 对关闭的 details 保留布局盒子 */
+.tool-more:not([open]) > .field-grid { display: none; }
 .tool-more > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   min-height: 44px; padding: 8px 14px; cursor: pointer; list-style: none;

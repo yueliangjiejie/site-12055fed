@@ -5,7 +5,7 @@
 // 状态机 data-state: idle → working → success | error；结果在 data-tool-output，
 // 错误在带 的 [data-tool-error]；动作按钮在 .capability-actions 里。
 // 输入默认值 = 各工具第一个验收样例的值（打开即可直接运行）。
-import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from "@/lib/bazi";
 import { computeZiwei, type ZiweiResult } from "@/lib/ziwei";
 import { computeHehun, type HehunResult } from "@/lib/hehun";
@@ -493,13 +493,22 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   }
 
   /* —— 渲染 —— */
+  // 切换标签后滚动到对应面板（面板用 hidden 收起，须等重渲染后再滚）。
+  const touchedMode = useRef(false);
+  useEffect(() => {
+    if (!touchedMode.current) {
+      touchedMode.current = true;
+      return;
+    }
+    document.getElementById(panelIds[mode])?.scrollIntoView({ block: "start" });
+  }, [mode]);
   const tab = (key: (typeof tabOrder)[number], label: string) => (
     <button
       type="button"
       id={tabIds[key]}
       className="mode-tab"
       aria-controls={panelIds[key]}
-      onClick={() => { setMode(key); document.getElementById(panelIds[key])?.scrollIntoView({ block: "start" }); }}
+      onClick={() => setMode(key)}
     >
       {label}
     </button>
@@ -519,7 +528,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 八字排盘 —— */}
-          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-labelledby={tabIds.bazi}>
+          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-labelledby={tabIds.bazi} hidden={mode !== "bazi"}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
               <form
                 id="bazi-form"
@@ -555,7 +564,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     {baziShowErrors && !String(b.d).trim() ? <p className="field-error" id="bazi-b-d-err">请填写出生日期，1–31</p> : null}
                   </div>
                   <div className="field span-3">
-                    <label htmlFor="bazi-b-t">{strings.labelTime} <span className="label-hint">{strings.hintTimeInline}</span></label>
+                    <label htmlFor="bazi-b-t">{strings.labelTime}</label>
                     <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
                     {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
                   </div>
@@ -617,9 +626,9 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
 
           {/* —— 紫微斗数 —— */}
-          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="group" aria-labelledby={tabIds.ziwei}>
+          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="group" aria-labelledby={tabIds.ziwei} hidden={mode !== "ziwei"}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
-              <form noValidate onSubmit={runZiwei}>
+              <form id="ziwei-form" noValidate onSubmit={runZiwei}>
                 <div className="field-grid">
                   <div className="field span-2">
                     <label htmlFor="ziwei-z-y">{strings.labelZiweiYear}</label>
@@ -640,20 +649,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </div>
                 <div className="capability-actions">
-                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
-                    onClick={(e) => {
-                      const form = (e.currentTarget as HTMLElement).closest("form");
-                      setZ({ y: "2000", m: "1", d: "1", t: "12:00" });
-                      requestAnimationFrame(() => form?.requestSubmit());
-                    }}>
-                    {strings.exampleLoad}
-                  </button>
-                  <p className="example-credit" data-shipsite-example-credit>
-                    {strings.exampleCaption}
-                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
-                    {strings.exampleCaptionTail}
-                  </p>
-
                   <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runZiwei}
                   </button>
@@ -664,13 +659,27 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result"><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
                 {ziweiState === "idle" ? <p className="result-hint">{strings.beforeRunZiwei}</p> : null}
               </div>
+              <div className="example-row">
+                <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                  onClick={() => {
+                    setZ({ y: "2000", m: "1", d: "1", t: "12:00" });
+                    requestAnimationFrame(() => (document.getElementById("ziwei-form") as HTMLFormElement | null)?.requestSubmit());
+                  }}>
+                  {strings.exampleLoad}
+                </button>
+                <p className="example-credit" data-shipsite-example-credit>
+                  {strings.exampleCaption}
+                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                  {strings.exampleCaptionTail}
+                </p>
+              </div>
             </section>
           </div>
 
           {/* —— 八字合婚 —— */}
-          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="group" aria-labelledby={tabIds.hehun}>
+          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="group" aria-labelledby={tabIds.hehun} hidden={mode !== "hehun"}>
             <section className="capability" data-capability="hehun-paipan" data-operation="tool-spec" data-state={hehunState}>
-              <form noValidate onSubmit={runHehun}>
+              <form id="hehun-form" noValidate onSubmit={runHehun}>
                 <fieldset className="group-pair">
                   <div>
                     <span className="group-title">{strings.groupA}</span>
@@ -716,20 +725,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </fieldset>
                 <div className="capability-actions">
-                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
-                    onClick={(e) => {
-                      const form = (e.currentTarget as HTMLElement).closest("form");
-                      setPair({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "13", bt: "14:00" });
-                      requestAnimationFrame(() => form?.requestSubmit());
-                    }}>
-                    {strings.exampleLoad}
-                  </button>
-                  <p className="example-credit" data-shipsite-example-credit>
-                    {strings.exampleCaptionHehun}
-                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
-                    {strings.exampleCaptionTail}
-                  </p>
-
                   <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runHehun}
                   </button>
@@ -744,6 +739,20 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 ) : null}
                 {hehunState === "idle" ? <p className="result-hint">{strings.beforeRunHehun}</p> : null}
+              </div>
+              <div className="example-row">
+                <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                  onClick={() => {
+                    setPair({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "13", bt: "14:00" });
+                    requestAnimationFrame(() => (document.getElementById("hehun-form") as HTMLFormElement | null)?.requestSubmit());
+                  }}>
+                  {strings.exampleLoad}
+                </button>
+                <p className="example-credit" data-shipsite-example-credit>
+                  {strings.exampleCaptionHehun}
+                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                  {strings.exampleCaptionTail}
+                </p>
               </div>
             </section>
           </div>

@@ -16,6 +16,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <AnalyticsTags />
+      {/* 字体加载标记：仅在两个中文 webfont 真正载入后置为 ok，供验收复查 */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            'document.fonts&&document.fonts.ready.then(function(){try{var ok=document.fonts.check("16px \'Noto Sans SC\'","字")&&document.fonts.check("16px \'Noto Serif SC\'","字");document.documentElement.dataset.fontsLoaded=ok?"ok":"no"}catch(e){document.documentElement.dataset.fontsLoaded="no"}});',
+        }}
+      />
     </>
   );
 }
