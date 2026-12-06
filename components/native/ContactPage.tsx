@@ -95,13 +95,6 @@ export default function ContactPage({
           </div>
         </section>
       </main>
-      {/* 记录小标题实际渲染字号，供验证层级（正文 17px，小标题 ≥24px） */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html:
-            "try{var f=function(){var h=document.querySelector('.contact-topic h2');if(h){document.documentElement.dataset.contactH2Px=String(Math.round(parseFloat(getComputedStyle(h).fontSize)));}};if(document.readyState==='complete')f();else window.addEventListener('load',f);}catch(e){}",
-        }}
-      />
       <SiteFooter config={config} strings={strings} />
     </>
   );
