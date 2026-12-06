@@ -203,6 +203,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .topic-card { background: var(--card); border-radius: var(--radius-card); padding: 22px 18px; display: grid; gap: 8px; align-content: start; }
 .topic-card h3 { font-size: 18px; color: var(--background); margin: 0; }
 .topic-card p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+.topic-card-link { margin-top: auto; font-size: 14px; font-weight: 600; color: var(--background); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.topic-card-link:hover { color: var(--accent); }
 .dianba-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 48px); margin-top: 32px; align-items: start; }
 .figure-caption { margin-top: 10px; font-size: 13px; color: var(--ink-quiet); }
 .gallery-band { padding-block: 0; }

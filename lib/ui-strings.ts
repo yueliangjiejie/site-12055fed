@@ -136,9 +136,13 @@ const zhCN: UiStrings = {
   quotaExhausted: "本月 60 份报告额度已用完，次月自动恢复。",
   dianbaFailed: "报告生成失败，请稍后再试。",
   quotaNote: "报告逐段对得回你的盘面结构，当场生成，不需要注册。",
+  topicCatalogLink: "五题目录：一个烦恼一份报告，逐题看这份报告答什么",
   reportReady: "报告已生成",
   dianbaOutputLabel: "点题报告",
-  downloadReport: "下载报告",
+  downloadReport: "下载 PDF 报告",
+  pdfPreparing: "正在生成 PDF…",
+  pdfSaved: "PDF 已保存到你的设备。",
+  pdfFailed: "PDF 生成失败，请重试。",
 
   // —— 联系表单 ——
   contactTitle: "联系我们",

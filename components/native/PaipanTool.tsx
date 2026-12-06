@@ -10,6 +10,7 @@ import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from 
 import { computeZiwei, type ZiweiResult } from "@/lib/ziwei";
 import { computeHehun, type HehunResult } from "@/lib/hehun";
 import { buildLocalReport, isFreeTopic, type PartnerContext } from "@/lib/dianba-report";
+import { downloadReportPdf } from "@/lib/pdf-report";
 import type { UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/track";
 import SaveChart from "./SaveChart";
@@ -391,6 +392,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const [dianbaBlocker, setDianbaBlocker] = useState<string | null>(null);
   const [report, setReport] = useState<{ topic: string; title: string; paragraphs: string[]; sourceNote: string } | null>(null);
   const [stage, setStage] = useState(0);
+  // PDF 下载：报告渲染完成后出现；下载在浏览器本地拼出 application/pdf 文件。
+  const [pdfState, setPdfState] = useState<"idle" | "working" | "done" | "error">("idle");
 
   // 合婚页已排过对方盘时，把对方要点带进本地合婚/复合报告（全部本机 state，不发请求）。
   const partnerFromHehun = (): PartnerContext | null =>
@@ -401,6 +404,17 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           relationText: hehunResult.elementRelationText,
         }
       : null;
+
+  async function handleDownloadPdf() {
+    if (!report || pdfState === "working") return;
+    setPdfState("working");
+    try {
+      await downloadReportPdf(report);
+      setPdfState("done");
+    } catch {
+      setPdfState("error");
+    }
+  }
 
   async function runDianba() {
     trackEvent("task_start", { tool: "dianba-report" });
@@ -415,6 +429,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     }
     setDianbaBlocker(null);
     setReport(null);
+    setPdfState("idle");
     if (isFreeTopic(topic)) {
       // 免费题目：本地解读版直接在浏览器生成——零网络请求、不计次数（免费档零成本）。
       const local = buildLocalReport(topic, chart.result, partnerFromHehun());
@@ -739,7 +754,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
       {middleHead}
 
-      <section className="container" aria-label={strings.dianbaTitle} style={{ paddingBottom: "clamp(44px, 6vw, 84px)" }}>
+      <section id="dianba" className="container" aria-label={strings.dianbaTitle} style={{ paddingBottom: "clamp(44px, 6vw, 84px)" }}>
         <div data-instrument="dianba-report">
           <section className="capability dianba-card" data-capability="dianba-report" data-operation="tool-spec" data-state={dianbaState}>
             <div className="tool-card-top">
@@ -763,7 +778,10 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 </button>
               </div>
             </div>
-            <p className="hint" style={{ marginTop: 12 }}>{strings.quotaNote}</p>
+            <p className="hint" style={{ marginTop: 12 }}>
+              {strings.quotaNote}{" "}
+              <a href="#topic-reports">{strings.topicCatalogLink}</a>
+            </p>
             {dianbaState === "working" ? (
               <div className="progress-row">
                 <progress max={100} value={stage === 0 ? 25 : stage === 1 ? 60 : 85} aria-label={strings.workingDianba} />
@@ -785,6 +803,23 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     <p key={i}>{paragraph}</p>
                   ))}
                   {report.sourceNote ? <p className="report-source">{report.sourceNote}</p> : null}
+                  <div className="capability-actions report-actions">
+                    <button
+                      type="button"
+                      className="btn-primary primary"
+                      onClick={handleDownloadPdf}
+                      disabled={pdfState === "working"}
+                      data-tool-download="pdf"
+                      data-download-format="pdf"
+                    >
+                      {pdfState === "working" ? strings.pdfPreparing : strings.downloadReport}
+                    </button>
+                    {pdfState === "done" || pdfState === "error" ? (
+                      <p className="hint report-pdf-status" role="status" style={{ margin: 0 }}>
+                        {pdfState === "done" ? strings.pdfSaved : strings.pdfFailed}
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
               ) : null}
               {dianbaState === "idle" ? (

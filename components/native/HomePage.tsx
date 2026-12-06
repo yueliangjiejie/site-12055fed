@@ -231,6 +231,11 @@ function TopicsSection({ section }: { section: PageSection }) {
             <article className="topic-card" key={item.title}>
               <h3>{item.title}</h3>
               <p><RichText text={item.body} /></p>
+              {item.href ? (
+                <a className="topic-card-link" href={item.href}>
+                  {item.href.startsWith("#") ? `在本页点题卡选「${item.title}」` : `打开「${item.title}」题页`}
+                </a>
+              ) : null}
             </article>
           ))}
           <figure className="topic-photo">
