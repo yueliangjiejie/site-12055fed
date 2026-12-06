@@ -560,7 +560,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                     {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
                   </div>
                   <div className="span-6">
-                    <details className="tool-more" open>
+                    <details className="tool-more">
                       <summary>{strings.moreOptions}</summary>
                       <div className="field-grid tool-more-grid">
                         <div className="field span-3">
