@@ -1,17 +1,28 @@
 // /api/_site/*：联系表单（D1 存储 + 频控）与站点行为事件（owner-accounts.md 要求的
 // 数据线：QA 读 shipsite_events 表）。事件只收白名单名称，属性限 2KB。
+// 联系表单写的是站长收件箱读的那张表：shipsite_contact_messages
+// (id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT)。
 import { json, readJson, sha256Hex, visitorHash } from "./util.mjs";
+import { ensureSchema } from "./schema.mjs";
 
 const EVENT_NAMES = new Set([
   "page_view",
   "task_start",
   "task_complete",
+  "result_download",
+  "contact_submit",
   "checkout",
   "purchase",
   "refund",
   "upgrade_click",
-  "contact_submit",
+  "task_error",
+  "tool_job",
 ]);
+
+function hex16() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 export async function handleSite(request, env, path) {
   if (path === "/api/_site/contact") return contact(request, env);
@@ -22,29 +33,64 @@ export async function handleSite(request, env, path) {
 async function contact(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const body = await readJson(request);
-  const email = typeof body?.email === "string" ? body.email.trim() : "";
-  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const email = typeof body?.email === "string" ? body.email.trim().slice(0, 200) : "";
+  const name = typeof body?.name === "string" ? body.name.trim().slice(0, 80) : "";
+  const message = typeof body?.message === "string" ? body.message.trim().slice(0, 4000) : "";
+  const path = typeof body?.path === "string" && body.path.startsWith("/") ? body.path.slice(0, 200) : "/contact/";
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2) {
-    return json({ error: "invalid_input" }, 400);
+    return json({ ok: false, error: "invalid_input" }, 400);
   }
   const ipHash = await visitorHash(request);
+  try {
+    // 新库（本地预览、重建的库）也能写入：表不存在时按 migrations 的形状补上。
+    await ensureSchema(env);
+  } catch (error) {
+    console.error(`contact-schema-failed:${error?.message ?? error}`);
+    return json({ ok: false, error: "store_failed" }, 500);
+  }
   const oneHourAgo = Date.now() - 60 * 60 * 1000;
   const row = await env.DB
-    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > ? AND ip_hash = ?")
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_rate WHERE created_at > ? AND ip_hash = ?")
     .bind(oneHourAgo, ipHash)
     .first();
-  if ((row?.n ?? 0) >= 3) return json({ error: "rate_limited", retry_after_seconds: 3600 }, 429);
+  if ((row?.n ?? 0) >= 5) return json({ ok: false, error: "rate_limited", retry_after_seconds: 3600 }, 429);
+
+  const id = `msg_${hex16()}`;
+  const payload = JSON.stringify({ name, email, message });
+  const createdAt = new Date().toISOString();
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(id, path, payload, createdAt)
+      .run();
+  } catch (error) {
+    console.error(`contact-store-failed:${error?.message ?? error}`);
+    return json({ ok: false, error: "store_failed" }, 500);
+  }
   await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (email, message, ip_hash, created_at) VALUES (?, ?, ?, ?)")
-    .bind(email, message.slice(0, 4000), ipHash, Date.now())
+    .prepare("INSERT INTO shipsite_contact_rate (ip_hash, created_at) VALUES (?, ?)")
+    .bind(ipHash, Date.now())
     .run();
-  return json({ ok: true, stored: true });
+  return json({ ok: true, stored: true, id });
 }
 
 async function events(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const body = await readJson(request);
-  const list = Array.isArray(body?.events) ? body.events.slice(0, 20) : [];
+  // 客户端按 owner-accounts.md 的契约每事件 POST 一个对象 {name, path, props, sid}；
+  // 批量 {events:[...]} 也接受，便于重试批次。
+  const list = Array.isArray(body?.events)
+    ? body.events.slice(0, 20)
+    : body && typeof body === "object" && typeof body.name === "string"
+      ? [body]
+      : [];
+  try {
+    // 部署时会应用 migrations；这里兜底，让全新的库也能把事件落下来。
+    await ensureSchema(env);
+  } catch (error) {
+    console.error(`events-schema-failed:${error?.message ?? error}`);
+    return json({ ok: false, error: "store_failed" }, 500);
+  }
   let stored = 0;
   for (const event of list) {
     const name = typeof event?.name === "string" ? event.name : "";

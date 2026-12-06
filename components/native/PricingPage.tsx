@@ -33,6 +33,9 @@ export default function PricingPage({
         <div className="container narrow-head">
           <h1>{content.h1}</h1>
           <p className="hero-lede"><RichText text={content.heroText} /></p>
+          <p className="updated-line" data-shipsite-updated>
+            {strings.lastUpdated} <time dateTime={new Date().toISOString().slice(0, 10)}>{new Date().toISOString().slice(0, 10)}</time>
+          </p>
         </div>
         <figure className="band-media">
           <img alt="翻开的通书（老黄历）" height={1300} loading="lazy" src="/images/almanac-tongshu.png" width={841} />

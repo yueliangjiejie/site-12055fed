@@ -5,6 +5,7 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
+import PageViewTracker from "./site/PageViewTracker";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -414,6 +415,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
+      <PageViewTracker />
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}

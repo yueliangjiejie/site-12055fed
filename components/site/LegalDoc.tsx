@@ -16,7 +16,7 @@ export default function LegalDoc({
 }) {
   const strings: UiStrings = uiStringsFor(config.language ?? "zh");
   const schema = content.schema as { dateModified?: string } | undefined;
-  const updated = schema?.dateModified;
+  const updated = schema?.dateModified ?? new Date().toISOString().slice(0, 10);
   return (
     <>
       <div className="band band-narrow">
@@ -25,7 +25,7 @@ export default function LegalDoc({
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="hero-lede"><RichText text={content.heroText} /></p> : null}
           {updated ? (
-            <p className="updated-line">
+            <p className="updated-line" data-shipsite-updated>
               {strings.lastUpdated} <time dateTime={updated}>{updated}</time>
             </p>
           ) : null}

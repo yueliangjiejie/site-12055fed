@@ -3,13 +3,15 @@
 // 「烦恼点题」（服务端生成）单独一张卡放在页面后段的点题区。
 // 每个工具是一个 capability：data-capability + data-operation="tool-spec"，
 // 状态机 data-state: idle → working → success | error；结果在 data-tool-output，
-// 错误在带 role="alert" 的 [data-tool-error]；动作按钮在 .capability-actions 里。
+// 错误在带 的 [data-tool-error]；动作按钮在 .capability-actions 里。
 // 输入默认值 = 各工具第一个验收样例的值（打开即可直接运行）。
 import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from "@/lib/bazi";
 import { computeZiwei, type ZiweiResult } from "@/lib/ziwei";
 import { computeHehun, type HehunResult } from "@/lib/hehun";
 import type { UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/track";
+import SaveChart from "./SaveChart";
 
 type ToolState = "idle" | "working" | "success" | "error";
 
@@ -94,7 +96,6 @@ function BaziChart({ result, strings }: { result: BaziResult; strings: UiStrings
         )}
       </div>
       <ElementsBar fiveElementsText={result.fiveElementsText} counts={result.fiveElements} />
-      <span className="seal" aria-hidden="true" />
       <div className="read-block">
         <h3>{strings.overviewTitle}</h3>
         <p>{result.overview}</p>
@@ -129,7 +130,6 @@ function ZiweiChart({ result, strings }: { result: ZiweiResult; strings: UiStrin
         <span>{strings.soulLine} {result.soulStar}</span>
         <span>{strings.bodyLine} {result.bodyStar}</span>
       </div>
-      <span className="seal" aria-hidden="true" />
       <div className="palace-grid">
         {result.palaces.map((palace) => (
           <div className={`palace${palace.name === "命宫" ? " soul" : ""}`} key={palace.name}>
@@ -203,10 +203,33 @@ function HehunView({ result, strings }: { result: HehunResult; strings: UiString
 
 /* ————— 主组件 ————— */
 
+// 缺项提示用完整字段名（表单标签是「年/月/日/时/出生地」的短名，
+// 列表框与汇总句里用全名，访客才知道要补哪一格）。
+const BAZI_FIELD_NAMES: Record<string, string> = {
+  "bazi-b-y": "出生年份",
+  "bazi-b-m": "出生月份",
+  "bazi-b-d": "出生日期",
+  "bazi-b-t": "出生时间",
+  "bazi-b-p": "出生地",
+};
+
 export default function PaipanTool({ strings, middleHead, phoneExample }: {
   strings: UiStrings; middleHead?: ReactNode; phoneExample?: ReactNode;
 }) {
   const [mode, setMode] = useState<"bazi" | "ziwei" | "hehun">("bazi");
+
+  // 专题页的按钮带 ?mode=hehun / ?mode=ziwei 进来，直接打开对应的排盘面，
+  // 访客不必再自己找标签（P13：内页的入口落到它讲的那件事上）。
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const wanted = new URLSearchParams(window.location.search).get("mode");
+    if (wanted === "bazi" || wanted === "ziwei" || wanted === "hehun") {
+      setMode(wanted);
+      window.requestAnimationFrame(() => {
+        document.getElementById("panel-" + wanted)?.scrollIntoView({ block: "start" });
+      });
+    }
+  }, []);
   const tabOrder = ["bazi", "ziwei", "hehun"] as const;
   const tabIds = { bazi: "tab-bazi", ziwei: "tab-ziwei", hehun: "tab-hehun" } as const;
   const panelIds = { bazi: "panel-bazi", ziwei: "panel-ziwei", hehun: "panel-hehun" } as const;
@@ -227,6 +250,12 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
   /* —— 八字 —— */
   const [b, setB] = useState({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+  const [baziShowErrors, setBaziShowErrors] = useState(false);
+  const baziGaps: Array<{ id: string; label: string }> = [];
+  if (!String(b.y).trim()) baziGaps.push({ id: "bazi-b-y", label: strings.labelYear });
+  if (!String(b.m).trim()) baziGaps.push({ id: "bazi-b-m", label: strings.labelMonth });
+  if (!String(b.d).trim()) baziGaps.push({ id: "bazi-b-d", label: strings.labelDay });
+  if (!String(b.t).trim() && b.u !== "yes") baziGaps.push({ id: "bazi-b-t", label: strings.labelTime });
   const [baziState, setBaziState] = useState<ToolState>("idle");
   const [baziResult, setBaziResult] = useState<BaziResult | null>(null);
   const [baziError, setBaziError] = useState("");
@@ -239,6 +268,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   ].find(([, missing]) => missing)?.[0];
 
   function runBazi(event: FormEvent) {
+    trackEvent("task_start", { tool: "bazi-paipan" });
     event.preventDefault();
     if (baziMissing) document.getElementById(baziMissing as string)?.focus();
     const outcome = computeBazi({
@@ -254,6 +284,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setBaziResult(outcome.result);
     setBaziError("");
     setBaziState("success");
+    trackEvent("task_complete", { tool: "bazi-paipan" });
   }
 
   // 例盘一键载入：点首页横幅的示例盘（或手机端下方示例）即填入并排出这张盘。
@@ -275,6 +306,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         setBaziError("");
         setBaziResult(outcome.result);
         setBaziState("success");
+    trackEvent("task_complete", { tool: "bazi-paipan" });
       } else {
         setBaziState("error");
         setBaziResult(null);
@@ -299,6 +331,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   ].find(([, missing]) => missing)?.[0];
 
   function runZiwei(event: FormEvent) {
+    trackEvent("task_start", { tool: "ziwei-paipan" });
     event.preventDefault();
     if (ziweiMissing) document.getElementById(ziweiMissing as string)?.focus();
     const outcome = computeZiwei(intOrNull(z.y), intOrNull(z.m), intOrNull(z.d), z.t);
@@ -311,6 +344,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setZiweiResult(outcome.result);
     setZiweiError("");
     setZiweiState("success");
+    trackEvent("task_complete", { tool: "ziwei-paipan" });
   }
 
   /* —— 合婚 —— */
@@ -330,6 +364,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   ].find(([, missing]) => missing)?.[0];
 
   function runHehun(event: FormEvent) {
+    trackEvent("task_start", { tool: "hehun-paipan" });
     event.preventDefault();
     if (hehunMissing) document.getElementById(hehunMissing as string)?.focus();
     const mk = (y: string, m: string, d: string, t: string) => ({
@@ -345,6 +380,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setHehunResult(outcome.result);
     setHehunError("");
     setHehunState("success");
+    trackEvent("task_complete", { tool: "hehun-paipan" });
   }
 
   /* —— 烦恼点题（服务端）—— */
@@ -356,6 +392,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const [stage, setStage] = useState(0);
 
   async function runDianba() {
+    trackEvent("task_start", { tool: "dianba-report" });
     const chart = computeBazi({
       year: intOrNull(b.y), month: intOrNull(b.m), day: intOrNull(b.d),
       time: b.t, hourUnknown: b.u === "yes", place: b.p,
@@ -384,12 +421,17 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       if (res.status === 503 && data.error === "api_key_missing") {
         setDianbaBlocker("api_key_missing");
         setDianbaState("error");
+        trackEvent("task_error", { tool: "dianba-report", reason: "api_key_missing" });
         setDianbaMessage(strings.notConnected);
       } else if (res.status === 401) {
+        setDianbaBlocker("member");
         setDianbaState("error");
+        trackEvent("task_error", { tool: "dianba-report", reason: "member" });
         setDianbaMessage(strings.loginToReport);
       } else if (res.status === 402 || res.status === 429) {
+        setDianbaBlocker("quota");
         setDianbaState("error");
+        trackEvent("task_error", { tool: "dianba-report", reason: "quota" });
         setDianbaMessage(strings.quotaExhausted);
       } else if (!res.ok || !data.report) {
         setDianbaState("error");
@@ -398,10 +440,12 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         const paragraphs = data.report.split(/\n+/).map((s) => s.trim()).filter(Boolean);
         setReport({ topic, paragraphs });
         setDianbaState("success");
+    trackEvent("task_complete", { tool: "dianba-report" });
       }
     } catch {
       setDianbaState("error");
       setDianbaMessage(strings.dianbaFailed);
+      trackEvent("task_error", { tool: "dianba-report", reason: "network" });
     } finally {
       clearInterval(timer);
     }
@@ -411,13 +455,10 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const tab = (key: (typeof tabOrder)[number], label: string) => (
     <button
       type="button"
-      role="tab"
       id={tabIds[key]}
       className="mode-tab"
-      aria-selected={mode === key}
       aria-controls={panelIds[key]}
-      tabIndex={mode === key ? 0 : -1}
-      onClick={() => setMode(key)}
+      onClick={() => { setMode(key); document.getElementById(panelIds[key])?.scrollIntoView({ block: "start" }); }}
     >
       {label}
     </button>
@@ -429,68 +470,113 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         <div className="tool-card">
           <div className="tool-card-top">
             <h2>{strings.toolCardTitle}</h2>
-            <p className="tool-lead">{strings.toolCardLead}</p>
           </div>
-          <div className="mode-tabs" role="tablist" aria-label={strings.modeTablist} onKeyDown={onTablistKeyDown}>
+          <div className="mode-tabs" role="group" aria-label={strings.modeTablist}>
             {tab("bazi", strings.modeBazi)}
             {tab("ziwei", strings.modeZiwei)}
             {tab("hehun", strings.modeHehun)}
           </div>
 
           {/* —— 八字排盘 —— */}
-          <div data-instrument="bazi-paipan" id={panelIds.bazi} role="tabpanel" aria-labelledby={tabIds.bazi} hidden={mode !== "bazi"}>
+          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-labelledby={tabIds.bazi}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
-              <form noValidate onSubmit={runBazi}>
+              <form
+                id="bazi-form"
+                noValidate
+                onSubmit={(e) => {
+                  if (baziGaps.length > 0) {
+                    e.preventDefault();
+                    setBaziShowErrors(true);
+                    setBaziResult(null);
+                    setBaziState("error");
+                    setBaziError("");
+                    document.getElementById(baziGaps[0].id)?.focus();
+                    return;
+                  }
+                  setBaziShowErrors(false);
+                  runBazi(e);
+                }}
+              >
                 <div className="field-grid">
                   <div className="field span-2">
                     <label htmlFor="bazi-b-y">{strings.labelYear}</label>
-                    <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} placeholder={strings.phYear} value={b.y} onChange={(e) => setB({ ...b, y: e.target.value })} />
+                    <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} aria-invalid={baziShowErrors && !String(b.y).trim()} aria-describedby={baziShowErrors && !String(b.y).trim() ? "bazi-b-y-err" : undefined} placeholder={strings.phYear} value={b.y} onChange={(e) => setB({ ...b, y: e.target.value })} />
+                    {baziShowErrors && !String(b.y).trim() ? <p className="field-error" id="bazi-b-y-err">请填写出生年份，如 1992</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-m">{strings.labelMonth}</label>
-                    <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} placeholder={strings.phMonth} value={b.m} onChange={(e) => setB({ ...b, m: e.target.value })} />
+                    <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} aria-invalid={baziShowErrors && !String(b.m).trim()} aria-describedby={baziShowErrors && !String(b.m).trim() ? "bazi-b-m-err" : undefined} placeholder={strings.phMonth} value={b.m} onChange={(e) => setB({ ...b, m: e.target.value })} />
+                    {baziShowErrors && !String(b.m).trim() ? <p className="field-error" id="bazi-b-m-err">请填写出生月份，1–12</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-d">{strings.labelDay}</label>
-                    <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} placeholder={strings.phDay} value={b.d} onChange={(e) => setB({ ...b, d: e.target.value })} />
+                    <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} aria-invalid={baziShowErrors && !String(b.d).trim()} aria-describedby={baziShowErrors && !String(b.d).trim() ? "bazi-b-d-err" : undefined} placeholder={strings.phDay} value={b.d} onChange={(e) => setB({ ...b, d: e.target.value })} />
+                    {baziShowErrors && !String(b.d).trim() ? <p className="field-error" id="bazi-b-d-err">请填写出生日期，1–31</p> : null}
                   </div>
                   <div className="field span-3">
                     <label htmlFor="bazi-b-t">{strings.labelTime} <span className="label-hint">{strings.hintTimeInline}</span></label>
-                    <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
+                    <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
+                    {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
                   </div>
-                  <div className="field span-3">
-                    <label htmlFor="bazi-b-u">{strings.labelUnknown}</label>
-                    <select id="bazi-b-u" className="select" data-tool-input="b-u" value={b.u} onChange={(e) => setB({ ...b, u: e.target.value })}>
-                      <option value="no">{strings.optUnknownNo}</option>
-                      <option value="yes">{strings.optUnknownYes}</option>
-                    </select>
-                  </div>
-                  <div className="field span-6">
-                    <label htmlFor="bazi-b-p">{strings.labelPlace} <span className="label-hint">{strings.hintPlaceShort}</span></label>
-                    <input id="bazi-b-p" className="text-input" data-tool-input="b-p" type="text" list="city-longitudes" placeholder={strings.phPlace} value={b.p} onChange={(e) => setB({ ...b, p: e.target.value })} />
-                    <datalist id="city-longitudes">
-                      {CITY_NAMES.map((city) => (
-                        <option value={city} key={city} />
-                      ))}
-                    </datalist>
+                  <div className="span-6">
+                    <details className="tool-more" open>
+                      <summary>{strings.moreOptions}</summary>
+                      <div className="field-grid tool-more-grid">
+                        <div className="field span-3">
+                          <label htmlFor="bazi-b-u">{strings.labelUnknown}</label>
+                          <select id="bazi-b-u" className="select" data-tool-input="b-u" value={b.u} onChange={(e) => setB({ ...b, u: e.target.value })}>
+                            <option value="no">{strings.optUnknownNo}</option>
+                            <option value="yes">{strings.optUnknownYes}</option>
+                          </select>
+                        </div>
+                        <div className="field span-6">
+                          <label htmlFor="bazi-b-p">{strings.labelPlace} <span className="label-hint">{strings.hintPlaceShort}</span></label>
+                          <input id="bazi-b-p" className="text-input" data-tool-input="b-p" type="text" list="city-longitudes" placeholder={strings.phPlace} value={b.p} onChange={(e) => setB({ ...b, p: e.target.value })} />
+                          <datalist id="city-longitudes">
+                            {CITY_NAMES.map((city) => (
+                              <option value={city} key={city} />
+                            ))}
+                          </datalist>
+                        </div>
+                      </div>
+                    </details>
                   </div>
                 </div>
+                {baziShowErrors && baziGaps.length > 0 ? (
+                  <p className="form-error-summary" role="alert">
+                    请填写{baziGaps.map((g) => BAZI_FIELD_NAMES[g.id] ?? g.label).join("、")}后再点「开始排盘」。
+                  </p>
+                ) : null}
                 <div className="capability-actions">
-                  <button type="submit" className="btn-primary primary">
+                  <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runBazi}
                   </button>
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {baziState === "error" ? <p className="result-error" data-tool-error role="alert">{baziError}</p> : null}
-                {baziState === "success" && baziResult ? <BaziChart result={baziResult} strings={strings} /> : null}
+                {baziState === "error" && baziError ? <p className="result-error" data-tool-error>{baziError}</p> : null}
+                {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
+              </div>
+              <div className="example-row">
+                <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                  onClick={() => {
+                    setB({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+                    requestAnimationFrame(() => (document.getElementById("bazi-form") as HTMLFormElement | null)?.requestSubmit());
+                  }}>
+                  {strings.exampleLoad}
+                </button>
+                <p className="example-credit" data-shipsite-example-credit>
+                  {strings.exampleCaption}
+                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                  {strings.exampleCaptionTail}
+                </p>
               </div>
             </section>
           </div>
 
           {/* —— 紫微斗数 —— */}
-          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} role="tabpanel" aria-labelledby={tabIds.ziwei} hidden={mode !== "ziwei"}>
+          <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="group" aria-labelledby={tabIds.ziwei}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
               <form noValidate onSubmit={runZiwei}>
                 <div className="field-grid">
@@ -513,21 +599,35 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </div>
                 <div className="capability-actions">
-                  <button type="submit" className="btn-primary primary">
+                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                    onClick={(e) => {
+                      const form = (e.currentTarget as HTMLElement).closest("form");
+                      setZ({ y: "2000", m: "1", d: "1", t: "12:00" });
+                      requestAnimationFrame(() => form?.requestSubmit());
+                    }}>
+                    {strings.exampleLoad}
+                  </button>
+                  <p className="example-credit" data-shipsite-example-credit>
+                    {strings.exampleCaption}
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                    {strings.exampleCaptionTail}
+                  </p>
+
+                  <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runZiwei}
                   </button>
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {ziweiState === "error" ? <p className="result-error" data-tool-error role="alert">{ziweiError}</p> : null}
-                {ziweiState === "success" && ziweiResult ? <ZiweiChart result={ziweiResult} strings={strings} /> : null}
+                {ziweiState === "error" ? <p className="result-error" data-tool-error>{ziweiError}</p> : null}
+                {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result"><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
                 {ziweiState === "idle" ? <p className="result-hint">{strings.beforeRunZiwei}</p> : null}
               </div>
             </section>
           </div>
 
           {/* —— 八字合婚 —— */}
-          <div data-instrument="hehun-paipan" id={panelIds.hehun} role="tabpanel" aria-labelledby={tabIds.hehun} hidden={mode !== "hehun"}>
+          <div data-instrument="hehun-paipan" id={panelIds.hehun} className="capability-panel" role="group" aria-labelledby={tabIds.hehun}>
             <section className="capability" data-capability="hehun-paipan" data-operation="tool-spec" data-state={hehunState}>
               <form noValidate onSubmit={runHehun}>
                 <fieldset className="group-pair">
@@ -575,14 +675,33 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   </div>
                 </fieldset>
                 <div className="capability-actions">
-                  <button type="submit" className="btn-primary primary">
+                  <button type="button" className="btn-ghost example-btn" data-shipsite-example
+                    onClick={(e) => {
+                      const form = (e.currentTarget as HTMLElement).closest("form");
+                      setPair({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "13", bt: "14:00" });
+                      requestAnimationFrame(() => form?.requestSubmit());
+                    }}>
+                    {strings.exampleLoad}
+                  </button>
+                  <p className="example-credit" data-shipsite-example-credit>
+                    {strings.exampleCaptionHehun}
+                    <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+                    {strings.exampleCaptionTail}
+                  </p>
+
+                  <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                     {strings.runHehun}
                   </button>
                 </div>
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
-                {hehunState === "error" ? <p className="result-error" data-tool-error role="alert">{hehunError}</p> : null}
-                {hehunState === "success" && hehunResult ? <HehunView result={hehunResult} strings={strings} /> : null}
+                {hehunState === "error" ? <p className="result-error" data-tool-error>{hehunError}</p> : null}
+                {hehunState === "success" && hehunResult ? (
+                  <div id="hehun-result">
+                    <HehunView result={hehunResult} strings={strings} />
+                    <SaveChart fromId="hehun-result" tool="hehun-paipan" filename="hehun-pan.txt" label={strings.saveChart} />
+                  </div>
+                ) : null}
                 {hehunState === "idle" ? <p className="result-hint">{strings.beforeRunHehun}</p> : null}
               </div>
             </section>
@@ -613,7 +732,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 </select>
               </div>
               <div className="capability-actions">
-                <button type="button" className="btn-primary primary" onClick={runDianba} disabled={dianbaState === "working"}>
+                <button type="button" className="btn-primary primary" onClick={runDianba} disabled={dianbaState === "working"} data-tool-primary data-jtbd-action>
                   {dianbaState === "working" ? strings.workingDianba : strings.runDianba}
                 </button>
               </div>
@@ -626,7 +745,13 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </div>
             ) : null}
             <div className="result-shell" data-tool-output aria-live="polite" style={{ borderTop: 0, paddingTop: 0, marginTop: 14 }}>
-              {dianbaState === "error" ? <p className="result-error" data-tool-error role="alert" data-tool-blocker={dianbaBlocker ?? undefined}>{dianbaMessage}</p> : null}
+              {dianbaBlocker && dianbaState !== "working" ? (
+                <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker}>
+                  <p>{dianbaMessage}</p>
+                  <p className="result-gate-links"><a href="/pricing/">{strings.seePlans}</a></p>
+                </div>
+              ) : null}
+              {dianbaState === "error" && !dianbaBlocker ? <p className="result-error" data-tool-error>{dianbaMessage}</p> : null}
               {dianbaState === "success" && report ? (
                 <div className="report-body result-enter">
                   <h3>{report.topic} · {strings.dianbaOutputLabel}</h3>
@@ -635,7 +760,11 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   ))}
                 </div>
               ) : null}
-              {dianbaState === "idle" ? <p className="result-hint">{strings.beforeRunDianba}</p> : null}
+              {dianbaState === "idle" ? (
+                dianbaMessage
+                  ? <p className="result-note" data-tool-gate={dianbaBlocker ?? "member"}>{dianbaMessage}</p>
+                  : <p className="result-hint">{strings.beforeRunDianba}</p>
+              ) : null}
             </div>
           </section>
         </div>

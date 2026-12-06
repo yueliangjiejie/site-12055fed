@@ -30,13 +30,14 @@ async function reportsLeft(env, userId) {
 
 // GET /api/pay/plan：匿名 200 返回 free 档限额与价格；会员会话返回 member 档与本月剩余次数。
 async function payPlan(request, env) {
-  const session = await readSession(env, request);
+  // readSession 总是返回 { user, tier }：未登录时 user 为 null，这里据此按免费档回答。
+  const { user } = await readSession(env, request);
   const plan = await env.DB.prepare("SELECT price_first_month_usd, price_monthly_usd, monthly_reports FROM plans WHERE plan_id = 'member'").first();
-  const member = Boolean(session && (await isMember(env, session.id)));
+  const member = Boolean(user && (await isMember(env, user.id)));
   return json({
     tier: member ? "member" : "free",
     monthly_reports: member ? plan?.monthly_reports ?? 0 : 0,
-    reports_remaining: member ? await reportsLeft(env, session.id) : 0,
+    reports_remaining: member ? await reportsLeft(env, user.id) : 0,
     price: {
       first_month_usd: plan?.price_first_month_usd ?? 4.9,
       recurring_monthly_usd: plan?.price_monthly_usd ?? 8.9,
@@ -48,9 +49,9 @@ async function payPlan(request, env) {
 async function payCheckout(request, env, url) {
   if (!paymentReady(env)) return json({ error: "payment_not_connected" }, 503);
   if (url.searchParams.get("plan") !== "member") return json({ error: "unknown_plan" }, 404);
-  const session = await readSession(env, request);
+  const { user } = await readSession(env, request);
   const successUrl = `${url.origin}/api/pay/return`;
-  if (!session) {
+  if (!user) {
     if (env.GOOGLE_CLIENT_ID) {
       return redirect(`${url.origin}/api/auth/google/start?to=${encodeURIComponent("/api/pay/checkout?plan=member")}`);
     }
@@ -65,8 +66,8 @@ async function payCheckout(request, env, url) {
   const made = await waffo(env).checkout.createSession({
     productId: env.WAFFO_PRODUCT_ID_MEMBER,
     currency: "USD",
-    buyerIdentity: session.id,
-    buyerEmail: session.email,
+    buyerIdentity: user.id,
+    buyerEmail: user.email,
     successUrl,
   });
   return redirect(made.checkoutUrl);
@@ -142,9 +143,9 @@ async function payPortal(request, env, url) {
   if (!env.PAYMENT_MERCHANT_ID || !env.PAYMENT_PRIVATE_KEY || !env.WAFFO_STORE_ID) {
     return json({ error: "payment_not_connected" }, 503);
   }
-  const session = await readSession(env, request);
-  if (!session) return json({ error: "no_buyer_session" }, 404);
-  const made = await waffo(env).auth.createCustomerPortalLink({ storeId: env.WAFFO_STORE_ID, buyerIdentity: session.id });
+  const { user } = await readSession(env, request);
+  if (!user) return json({ error: "no_buyer_session" }, 404);
+  const made = await waffo(env).auth.createCustomerPortalLink({ storeId: env.WAFFO_STORE_ID, buyerIdentity: user.id });
   return redirect(made.portalUrl ?? made.url);
 }
 

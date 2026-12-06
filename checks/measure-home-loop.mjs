@@ -47,10 +47,11 @@ async function fillAndRun(page, capability, values, resultSel) {
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
     [...form.querySelectorAll("input[type='number']")].forEach((el, i) => set(el, String(vals.numbers[i])));
-    [...form.querySelectorAll("input[type='time']")].forEach((el, i) => set(el, vals.times[i]));
-    if (vals.text) {
-      const t = form.querySelector("input[type='text']");
-      if (t) set(t, vals.text);
+    // 时辰输入是 type="text"、data-tool-input 以 "-t" 结尾；出生地以 "-p" 结尾。
+    [...form.querySelectorAll("input[data-tool-input$='-t']")].forEach((el, i) => set(el, vals.times[i]));
+    if (vals.place) {
+      const p = form.querySelector("input[data-tool-input$='-p']");
+      if (p) set(p, vals.place);
     }
   }, [capability, values]);
   await page.click(`[data-capability='${capability}'] form button[type='submit'], [data-capability='${capability}'] form button`);
@@ -83,7 +84,7 @@ const errors = [];
   line("example one-press loads bazi", exTiles.includes("戊午"), 1, "bool", "2000-1-1 午时 → 日柱应含 戊午");
 
   // 清空输入：直接重填
-  await fillAndRun(page, "bazi-paipan", { numbers: [1988, 8, 8], times: ["13:30"], text: "北京" }, ".result-enter--bazi");
+  await fillAndRun(page, "bazi-paipan", { numbers: [1988, 8, 8], times: ["13:30"], place: "北京" }, ".result-enter--bazi");
   await page.waitForTimeout(250);
   const r1 = await rect(await page.$("[data-capability='bazi-paipan'] .result-enter"));
   const tiles = await page.$eval("[data-capability='bazi-paipan'] .result-enter", (el) => el.textContent);
@@ -126,10 +127,10 @@ const errors = [];
   line("phone first action in upper half", tab.top <= 422, Math.round(tab.top), "px", "≤422");
   console.log("DEBUG phone tab top", Math.round(tab.top));
   await page.screenshot({ path: "shots/home-390.jpg", type: "jpeg", quality: 70 });
-  await fillAndRun(page, "bazi-paipan", { numbers: [1988, 8, 8], times: ["13:30"], text: "北京" }, "[data-capability='bazi-paipan'] .result-enter");
+  await fillAndRun(page, "bazi-paipan", { numbers: [1988, 8, 8], times: ["13:30"], place: "北京" }, "[data-capability='bazi-paipan'] .result-enter");
   const res = await rect(await page.$("[data-capability='bazi-paipan'] .result-enter"));
   const btnP = await rect(await page.$("[data-capability='bazi-paipan'] form button"));
-  line("phone result starts on first screen", Math.min(res.top, btnP.bottom) <= 844, Math.round(Math.min(res.top, btnP.bottom)), "px", "≤844");
+  line("phone result starts on first screen", res.top <= 844, Math.round(res.top), "px", "≤844");
   console.log("DEBUG phone button bottom", Math.round(btnP.bottom), "result top", Math.round(res.top));
   await page.screenshot({ path: "shots/home-390-run.jpg", type: "jpeg", quality: 70 });
   await page.close();

@@ -44,8 +44,9 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
         </nav>
         <button
           type="button"
-          className="menu-btn"
+          className="menu-btn mobile-nav-btn"
           aria-expanded={open}
+          aria-controls="mobile-nav"
           aria-label={open ? strings.closeMenu : strings.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
@@ -58,11 +59,9 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
           </svg>
         </button>
       </div>
-      {open ? (
-        <nav className="menu-panel" aria-label="手机导航">
-          {nav.map((item) => link(item, undefined))}
-        </nav>
-      ) : null}
+      <nav id="mobile-nav" className="menu-panel mobile-nav-panel" hidden={!open} aria-label="手机导航">
+        {nav.map((item) => link(item, undefined))}
+      </nav>
     </header>
   );
 }
@@ -95,6 +94,7 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; path?: str
         <div className="footer-small">
           <span>© {year} {config.brandName}</span>
           <span>{config.footerNote || strings.footerRights}</span>
+          <a className="footer-credit" href="https://shipsite.ai" rel="noopener">由 ShipSite 构建</a>
         </div>
       </div>
     </footer>
