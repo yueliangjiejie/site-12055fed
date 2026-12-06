@@ -215,6 +215,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .faq-list dt { font-family: var(--font-serif, "Noto Serif SC", serif); font-weight: 700; font-size: 18px; margin-bottom: 8px; }
 .faq-list dd { margin: 0; color: var(--ink-soft); line-height: 1.85; }
 .faq-list a, .prose a { color: var(--background); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.faq-source { margin: 0 0 26px; max-width: 760px; font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); }
+.faq-source a { color: var(--background); font-weight: 600; }
 
 /* —— pricing —— */
 .pricing-band { padding-block: clamp(36px, 5vw, 64px) 72px; }
@@ -670,12 +672,11 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 /* 未选中的面板按钮：有底色有边框，看着就是控件 */
 .mode-tab { background: #ffffff; border: 1.5px solid #a08a72; color: var(--ink); }
 .mode-tab[aria-current="true"], .mode-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-/* 聚焦 = 深墨边 + 金环；出错 = 朱红边 + 朱红环，两种状态一眼分得开 */
+/* 聚焦 = 深墨边 + 金环；出错 = 深朱边 + 浅朱底，两种状态一眼分得开。
+   出错的格子只由 aria-invalid 标出（逐格），不用整卡 data-state 一刀切：
+   修好的格子立刻恢复普通样子，正在输入的格子永远是聚焦的墨边金环。 */
 .capability .text-input:focus-visible, .capability .select:focus-visible {
   border-color: #2b1a12; border-width: 2px; box-shadow: 0 0 0 3px rgba(196, 150, 50, 0.55); outline: none;
-}
-.capability[data-state="error"] .text-input, .capability[data-state="error"] .select {
-  border-color: #a32c22; border-width: 2px; box-shadow: 0 0 0 3px rgba(163, 44, 34, 0.16);
 }
 /* 页脚链接：手机上给足触达高度 */
 .footer-links a, .footer-nav a, .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -717,14 +718,6 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
   text-decoration-thickness: 2px;
 }
 .example-credit { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #6b5b4d; }
-/* 报错态即使正在输入也保持深红边，和聚焦态的墨色/金晕区分开 */
-.capability .text-input[aria-invalid="true"],
-.capability .select[aria-invalid="true"],
-.capability[data-state="error"] .text-input:focus-visible,
-.capability[data-state="error"] .select:focus-visible {
-  border-color: #8a1f12;
-  box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
-}
 
 /* —— 登录未开通的说明（/?signin=not_configured）———————————————
    这是一句正常说明，不是错误：深色横幅上留一层浅底，文字仍用米白。 */
@@ -775,11 +768,10 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .topic-aside-card .quiet-link { font-size: 15px; }
 .topic-closing { text-align: center; }
 
-/* —— B9：聚焦与报错必须两种样子（后加，覆盖上面的旧规则）———————————
+/* —— B9：聚焦与报错必须两种样子 ——————————————————————————————
    聚焦 = 深墨 2px 边 + 金色光环 + 纸白底；报错 = 深朱边 + 浅朱底 + 朱红光环。
-   报错态卡片里正在输入的那一格显示聚焦的样子，只有没在输入且标了错误的格子才是朱红。 */
-.capability[data-state="error"] .text-input,
-.capability[data-state="error"] .select,
+   报错只按格标（aria-invalid），聚焦规则写在后面：正在输入的格子
+   即便带错也显示聚焦的样子，点走之后才是朱红。 */
 .capability .text-input[aria-invalid="true"],
 .capability .select[aria-invalid="true"] {
   border-color: #8a1f12; border-width: 2px;
@@ -832,7 +824,7 @@ button, .btn-ghost, .btn-primary, .example-btn { cursor: pointer; }
 /* form errors sit beside their field */
 .field-error { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: #a11b1b; font-weight: 600; }
 .form-error-summary { margin: 12px 0 0; padding: 8px 12px; background: #fdf1ef; border-left: 3px solid #a11b1b; color: #7a1a12; font-size: 14px; border-radius: 6px; }
-.field .text-input[aria-invalid="true"], .field .select[aria-invalid="true"] { border-color: #a11b1b; background: #fff7f5; }
+.field .text-input[aria-invalid="true"]:not(:focus):not(:focus-visible), .field .select[aria-invalid="true"]:not(:focus):not(:focus-visible) { border-color: #8a1f12; background: #fff7f5; }
 .example-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .example-row .example-credit { margin: 0; font-size: 12px; }
 

@@ -157,6 +157,26 @@ export default function HomePage({ content, config }: PageProps) {
                   </div>
                 ))}
               </dl>
+              <div className="table-scroll" role="region" aria-label="干支五行生肖速查表" tabIndex={0}>
+                <table className="mini-table">
+                  <caption>干支速查：天干配五行、地支配生肖，天干地支按序两两相配，六十组一轮，即「六十甲子」。</caption>
+                  <tbody>
+                    <tr>
+                      <th scope="row">天干·五行</th>
+                      <td>甲·木</td><td>乙·木</td><td>丙·火</td><td>丁·火</td><td>戊·土</td><td>己·土</td><td>庚·金</td><td>辛·金</td><td>壬·水</td><td>癸·水</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">地支·生肖</th>
+                      <td>子·鼠</td><td>丑·牛</td><td>寅·虎</td><td>卯·兔</td><td>辰·龙</td><td>巳·蛇</td><td>午·马</td><td>未·羊</td><td>申·猴</td><td>酉·鸡</td><td>戌·狗</td><td>亥·猪</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="faq-source">
+                干支与生肖对照释义另可核对：
+                <a href="https://zh.wikipedia.org/wiki/%E5%B9%B2%E6%94%AF" target="_blank" rel="noopener noreferrer">维基百科「干支」条目</a>
+                （公开编纂，条目附历代历书出处）。
+              </p>
             </div>
           </section>
         ) : null}
