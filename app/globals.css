@@ -215,6 +215,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .faq-list dt { font-family: var(--font-serif, "Noto Serif SC", serif); font-weight: 700; font-size: 18px; margin-bottom: 8px; }
 .faq-list dd { margin: 0; color: var(--ink-soft); line-height: 1.85; }
 .faq-list a, .prose a { color: var(--background); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.faq-source { margin: 0 0 26px; max-width: 760px; font-size: 13.5px; line-height: 1.7; color: var(--ink-soft); }
+.faq-source a { color: var(--background); font-weight: 600; }
 
 /* —— pricing —— */
 .pricing-band { padding-block: clamp(36px, 5vw, 64px) 72px; }
@@ -600,7 +602,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .contact-status.bad { color: #8a1f12; }
 
 /* page's own last-updated stamp */
-.updated-line { margin: var(--space-4) 0 0; font-size: 13.5px; color: var(--ink-quiet); letter-spacing: 0.01em; }
+.updated-line { margin: 0 0 var(--section-pad); font-size: 13.5px; color: var(--ink-quiet); letter-spacing: 0.01em; }
 .updated-line time { font-variant-numeric: tabular-nums; }
 
 /* —— 输入框：聚焦与留空报错一眼可分 ———————————————————————————————
@@ -637,6 +639,13 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 }
 .text-input[aria-invalid="true"], .select[aria-invalid="true"] { border-color: #8a1f12; box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22); }
 
+/* 占位提示必须一眼看出「还没填」：淡色 + 斜体，且文案自带「例如」前缀 */
+.text-input::placeholder, .field input::placeholder, .field textarea::placeholder {
+  color: #6f5f52;
+  font-style: italic;
+  opacity: 1;
+}
+.text-input:user-invalid::placeholder, .field input:user-invalid::placeholder { color: #8a5148; }
 /* 结果保存（导出）按钮：安静的次要按钮，不抢主动作 */
 .btn-ghost { background: transparent; color: var(--background); border: 1.5px solid var(--background); border-radius: var(--radius-control); min-height: 40px; padding: 8px 16px; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-ghost:hover { background: rgba(163, 44, 34, 0.07); }
@@ -663,18 +672,17 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 /* 未选中的面板按钮：有底色有边框，看着就是控件 */
 .mode-tab { background: #ffffff; border: 1.5px solid #a08a72; color: var(--ink); }
 .mode-tab[aria-current="true"], .mode-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-/* 聚焦 = 深墨边 + 金环；出错 = 朱红边 + 朱红环，两种状态一眼分得开 */
+/* 聚焦 = 深墨边 + 金环；出错 = 深朱边 + 浅朱底，两种状态一眼分得开。
+   出错的格子只由 aria-invalid 标出（逐格），不用整卡 data-state 一刀切：
+   修好的格子立刻恢复普通样子，正在输入的格子永远是聚焦的墨边金环。 */
 .capability .text-input:focus-visible, .capability .select:focus-visible {
   border-color: #2b1a12; border-width: 2px; box-shadow: 0 0 0 3px rgba(196, 150, 50, 0.55); outline: none;
-}
-.capability[data-state="error"] .text-input, .capability[data-state="error"] .select {
-  border-color: #a32c22; border-width: 2px; box-shadow: 0 0 0 3px rgba(163, 44, 34, 0.16);
 }
 /* 页脚链接：手机上给足触达高度 */
 .footer-links a, .footer-nav a, .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 首页收尾：回到工具的入口 */
-.closing-entry { text-align: center; padding: var(--space-6) var(--space-5); margin-top: var(--space-6); background: var(--paper); border: 1px solid var(--gold-line); border-radius: var(--radius-card); }
+.closing-entry { text-align: center; padding: var(--space-6) 32px; margin-top: 0; background: var(--paper); border: 1px solid var(--gold-line); border-radius: var(--radius-card); }
 .closing-entry h2 { font-size: var(--type-h3); margin-bottom: var(--space-2); }
 .closing-entry p { color: var(--ink-quiet); margin: 0 auto var(--space-4); max-width: 34em; }
 .closing-action { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: var(--radius-control); background: var(--background); color: var(--paper); font-weight: 700; text-decoration: none; }
@@ -710,14 +718,6 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
   text-decoration-thickness: 2px;
 }
 .example-credit { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: #6b5b4d; }
-/* 报错态即使正在输入也保持深红边，和聚焦态的墨色/金晕区分开 */
-.capability .text-input[aria-invalid="true"],
-.capability .select[aria-invalid="true"],
-.capability[data-state="error"] .text-input:focus-visible,
-.capability[data-state="error"] .select:focus-visible {
-  border-color: #8a1f12;
-  box-shadow: 0 0 0 3px rgba(138, 31, 18, 0.22);
-}
 
 /* —— 登录未开通的说明（/?signin=not_configured）———————————————
    这是一句正常说明，不是错误：深色横幅上留一层浅底，文字仍用米白。 */
@@ -768,11 +768,10 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .topic-aside-card .quiet-link { font-size: 15px; }
 .topic-closing { text-align: center; }
 
-/* —— B9：聚焦与报错必须两种样子（后加，覆盖上面的旧规则）———————————
+/* —— B9：聚焦与报错必须两种样子 ——————————————————————————————
    聚焦 = 深墨 2px 边 + 金色光环 + 纸白底；报错 = 深朱边 + 浅朱底 + 朱红光环。
-   报错态卡片里正在输入的那一格显示聚焦的样子，只有没在输入且标了错误的格子才是朱红。 */
-.capability[data-state="error"] .text-input,
-.capability[data-state="error"] .select,
+   报错只按格标（aria-invalid），聚焦规则写在后面：正在输入的格子
+   即便带错也显示聚焦的样子，点走之后才是朱红。 */
 .capability .text-input[aria-invalid="true"],
 .capability .select[aria-invalid="true"] {
   border-color: #8a1f12; border-width: 2px;
@@ -782,11 +781,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .capability .text-input:focus,
 .capability .text-input:focus-visible,
 .capability .select:focus,
-.capability .select:focus-visible,
-.capability[data-state="error"] .text-input:focus,
-.capability[data-state="error"] .text-input:focus-visible,
-.capability[data-state="error"] .select:focus,
-.capability[data-state="error"] .select:focus-visible {
+.capability .select:focus-visible {
   border-color: #2b1a12; border-width: 2px;
   background: #fffdf8;
   box-shadow: 0 0 0 3px rgba(196, 150, 50, 0.55);
@@ -829,7 +824,7 @@ button, .btn-ghost, .btn-primary, .example-btn { cursor: pointer; }
 /* form errors sit beside their field */
 .field-error { margin: 6px 0 0; font-size: 13.5px; line-height: 1.4; color: #a11b1b; font-weight: 600; }
 .form-error-summary { margin: 12px 0 0; padding: 8px 12px; background: #fdf1ef; border-left: 3px solid #a11b1b; color: #7a1a12; font-size: 14px; border-radius: 6px; }
-.field .text-input[aria-invalid="true"], .field .select[aria-invalid="true"] { border-color: #a11b1b; background: #fff7f5; }
+.field .text-input[aria-invalid="true"]:not(:focus):not(:focus-visible), .field .select[aria-invalid="true"]:not(:focus):not(:focus-visible) { border-color: #8a1f12; background: #fff7f5; }
 .example-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .example-row .example-credit { margin: 0; font-size: 12px; }
 
@@ -959,6 +954,8 @@ button.primary:hover,
 .topic-photo img { max-height: 200px; object-fit: cover; }
 
 .tool-more { margin-top: 8px; }
+/* 收起状态下让内容真正退出布局：老 Chromium 对关闭的 details 保留布局盒子 */
+.tool-more:not([open]) > .field-grid { display: none; }
 .tool-more > summary {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   min-height: 44px; padding: 8px 14px; cursor: pointer; list-style: none;
@@ -1023,13 +1020,13 @@ button.primary:hover,
 .topic-photo, .topic-grid figure { aspect-ratio: 3 / 2 !important; max-height: 300px; }
 .topic-photo img, .topic-grid figure img { width: 100%; height: 100%; object-fit: cover; }
 .site-footer { padding-block: 40px 26px !important; }
-.footer-group a { min-height: 38px; }
+.footer-group a { min-height: 44px; }
 .footer-small { margin-top: 22px !important; padding-top: 14px !important; }
 .gallery-band figure img { max-height: 250px; object-fit: cover; }
 .legal-section h2, .contact-topic h2 { font-size: clamp(24px, 2.1vw, 28px); }
 /* —— repair: home density trims —— */
 .site-footer { padding-block: 34px 22px !important; }
-.footer-group a { min-height: 38px; }
+.footer-group a { min-height: 44px; }
 .footer-small { margin-top: 20px !important; padding-top: 14px !important; }
 .gallery-band { gap: 16px; }
 .gallery-band figure { aspect-ratio: 16 / 7; max-height: 240px; overflow: hidden; }
@@ -1137,4 +1134,25 @@ button.primary:hover,
   .plain-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .plain-steps > li { margin: 0; }
 }
-.report-source { font-size: 13px; line-height: 1.6; color: var(--ink-quiet); margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.report-source { font-size: 13px; color: rgba(59,36,24,.78); margin-top: 8px; }
+/* —— repair 2026-12：法律/条款页正文行宽收紧到 45–90 字符/行 —— */
+.legal-section p { max-width: 640px; }
+
+/* —— 修复轮（页面几何，QA route-1 命名两处 + 业主 B26 页长）——
+   1) privacy-strip：上方 .container > p 的 64em（14px 字号下=896px）把它压成半宽盒子，
+      text-align:center 后文字落在轴外；恢复全宽，居中行回到容器中轴。
+   2) 工具卡文本左缘：卡片水平内边距把首行文字推到 x=178，与容器内容边 152 不齐；
+      桌面端用负外边距把卡片两侧各拉出一个内边距宽度，首行文字落回 152。
+   3) 首页页长：题目卡照片高度与 aspect-ratio 是题目区 1239px 的主因，桌面端压小。 */
+.tool-section .privacy-strip { max-width: 100% !important; }
+@media (min-width: 901px) {
+  .tool-card {
+    margin-left: calc(clamp(16px, 2vw, 26px) * -1);
+    margin-right: calc(clamp(16px, 2vw, 26px) * -1);
+  }
+}
+@media (min-width: 1024px) {
+  .topic-photo { min-height: 0 !important; }
+  .topic-photo img { max-height: 168px !important; }
+  .topic-card { aspect-ratio: auto !important; }
+}

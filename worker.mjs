@@ -111,6 +111,10 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { handleApi } from "./backend/router.mjs";
+// 标准 Shipsite 事件上报片段（owner-accounts.md 数据线）：服务端注入每个 HTML
+// 页面的 </head> 前。站点 JSX 不允许写 <script>（js_admission: inline_embed），
+// 所以文档级片段在 Worker 注入，而不是渲染进静态导出的页面。
+import { TRACKING_SNIPPET_JS } from "./backend/tracking-snippet.mjs";
 
 export default {
   async fetch(request, env) {
@@ -150,6 +154,19 @@ export default {
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
+    // 站点自己的事件上报（owner-accounts.md 数据线）：每个 HTML 页面（含 404
+    // 文档、直接请求的 .html）的 </head> 前注入标准 Shipsite 片段 —— GET 请求
+    // 才注（访客浏览是 GET；HEAD 不带正文），非 HTML 资产（脚本、图片、JSON）
+    // 一律不动。改写正文后 content-length 由运行时按新长度重算，须先删旧值。
+    let body = response.body;
+    if (request.method === "GET" && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      const html = await response.text();
+      const closeHead = html.match(/<\/head>/i);
+      body = closeHead
+        ? `${html.slice(0, closeHead.index)}<script>${TRACKING_SNIPPET_JS}</script>${html.slice(closeHead.index)}`
+        : html;
+      headers.delete("Content-Length");
+    }
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as `blocked due to MIME type ("")
@@ -184,6 +201,6 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
-    return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+    return new Response(body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

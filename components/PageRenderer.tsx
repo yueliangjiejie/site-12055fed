@@ -413,6 +413,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* 站点自己的事件上报（owner-accounts.md 数据线）不在这棵 JSX 树里：
+            站点代码不允许写 <script>（js_admission: inline_embed），标准
+            Shipsite 片段由 worker.mjs 在服务端注入每个 HTML 页面的 </head> 前
+            （backend/tracking-snippet.mjs，哈希进 CSP 白名单）。 */}
       </head>
       <body data-composition="native-authored">
       <PageViewTracker />

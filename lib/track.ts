@@ -29,7 +29,7 @@ function pushObserved(name: SiteEventName, path: string) {
 
 export function trackEvent(name: SiteEventName, props?: EventProps) {
   if (typeof window === "undefined") return;
-  const path = window.location.pathname;
+  const path = new URL(document.URL).pathname;
   pushObserved(name, path);
   const payload = JSON.stringify({ name, path, props: props ?? {} });
   try {

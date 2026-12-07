@@ -146,6 +146,16 @@ export type SiteConfig = {
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
    * single-language site with no alternate markup at all. */
   locales?: SiteLocale[];
+  /** 站长的分析标签（Shipsite 保持最新）：GA4 / Clarity / GTM /
+   * Cloudflare Web Analytics / Plausible。仅生产构建由
+   * components/site/AnalyticsTags.tsx 安装，预览构建一律不注入。 */
+  analyticsTags?: {
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    cloudflare?: string;
+    plausible?: { src?: string; domain?: string };
+  };
   routes: Route[];
   nav: { label: string; href: string }[];
   /** Real parent → children dropdowns. Never a More dump. */
