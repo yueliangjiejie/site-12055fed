@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-06 · Never re-add `.capability[data-state="error"] .text-input/.select` (or `.field …` without a :not(:focus) guard) in app/globals.css: error styling lives only on `[aria-invalid="true"]:not(:focus):not(:focus-visible)` (#8a — why: The old card-wide data-state rules overrode the focus rules (same specificity, earlier-then-later order), making "typing" and "error" look identical deep-red; QA/owner flagged it and a re-add would bring the finding straight back. (from run_64dc327c-59c)
 
 ## Product decisions
 - 2026-12-06 · Maker chose build: 点题报告流程的真实收尾是可下载的 PDF 文件，两引擎都过 real-use-download：1) 免费题目（合婚/复合/子女缘/流年，lib/dianba-report.ts 本地引擎出的报告）在报告渲染完成（data-state="success"、.report-body 在）后，给出一个真实可点的下载控件，点 — why: QA 两引擎同判一处真实缺陷：点题报告跑完却只描述「PDF」而从不提供下载，D04/D14 的「可下载 PDF」是计划与身份的核心付费承诺，属于前端流程收尾缺失，不是计划错、不是密钥缺失（免费题目走本地引擎，不依赖 LLM_API_KEY）。同时差异化核查判 diff-1 题目目录缺失，归 build。diff-2 的「按题标价、字数写清」表述已被定价合同（一价会员、不标字数）取代，不照做；diff-3 是文案裁决，留待后续轮次。 (from run_d3100b67-be7-infra-qa)
