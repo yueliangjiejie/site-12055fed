@@ -12,7 +12,7 @@ const zhCN: UiStrings = {
   openMenu: "打开菜单",
   closeMenu: "关闭菜单",
   footerHeading: "八字算命在线排盘",
-  footerBlurb: "排盘在你自己的设备上完成、生辰不上传；只有生成点题报告时，服务器再把这盘的结构化数据交给云端模型撰写解读。免注册、不计次数。",
+  footerBlurb: "排盘在你自己的设备上用历法算出，不用联网；只有你主动点「生成点题报告」时，服务器再把这张盘的结构化数据交给云端模型撰写解读，写完的报告只回到你自己的页面，不用于训练。免注册、不计次数。",
   footerRights: "独立运营的排盘工具站，与任何命理机构或大师无关。",
   scrollTop: "回到顶部",
 
@@ -24,7 +24,7 @@ const zhCN: UiStrings = {
   modeZiwei: "紫微斗数",
   modeHehun: "八字合婚",
   modeDianba: "烦恼点题",
-  privacyNote: "排盘在你自己的设备上完成、生辰不上传；只有生成点题报告时，服务器再把这盘的结构化数据交给云端模型撰写解读。免注册、不计次数。",
+  privacyNote: "排盘在你自己的设备上用历法算出，不用联网；只有你主动点「生成点题报告」时，服务器再把这张盘的结构化数据交给云端模型撰写解读，写完的报告只回到你自己的页面，不用于训练。免注册、不计次数。",
 
   // —— 八字排盘 ——
   baziTitle: "八字排盘",
@@ -189,7 +189,7 @@ const zhCN: UiStrings = {
   contactReturnLink: "回首页免费排盘",
   lastUpdated: "最后更新",
   topicAsideTitle: "在这条页里能得到什么",
-  topicAsidePoint1: "排盘在你自己的设备上完成、生辰不上传，免注册、不计次数",
+  topicAsidePoint1: "排盘在你自己的设备上用历法算出，不用联网，免注册、不计次数",
   topicAsidePoint2: "四柱、十神、五行与紫微十二宫当场排出，附一句话简读",
   topicAsidePoint3: "完整点题报告是会员项目（即将开通）：$8.9/月含 60 次云端点题解读，新客首月 $4.9",
   saveChart: "保存盘面",
