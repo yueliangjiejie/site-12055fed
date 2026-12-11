@@ -197,7 +197,7 @@ const zhCN: UiStrings = {
   exampleCaptionZiwei: "例盘与八字示例同一生辰：公历生日先自动换算农历，再定五行局、安十二宫主星。数据以 ",
   exampleCaptionHehun: "例盘把两人各排一张四柱：对照区直接印出年差、日支冲合与五行生克，附本地合婚简读。数据以 ",
   exampleCaptionTail: "贡献，可商用、可改编",
-  seePlans: "看会员方案与价格",
+  seePlans: "会员首月 $4.9，次月起 $8.9/月 · 看会员方案",
   signinNotConfigured: "登录尚未开通：站长还没有配置登录服务，免费排盘与简读照常可用。",
 };
 
