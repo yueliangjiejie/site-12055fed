@@ -30,6 +30,8 @@ export default function SaveChart({
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    // export 是漏斗的规范下载事件名，result_download 是站内沿用名，两条都记。
+    trackEvent("export", { tool, format: "txt" });
     trackEvent("result_download", { tool, format: "txt" });
   }
 

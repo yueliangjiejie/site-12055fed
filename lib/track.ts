@@ -10,6 +10,7 @@ export type SiteEventName =
   | "task_start"
   | "task_complete"
   | "result_download"
+  | "export"
   | "contact_submit"
   | "task_error"
   | "tool_job";

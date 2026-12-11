@@ -17,6 +17,7 @@ const EVENT_NAMES = new Set([
   "upgrade_click",
   "task_error",
   "tool_job",
+  "export",
 ]);
 
 function hex16() {
@@ -27,6 +28,7 @@ function hex16() {
 export async function handleSite(request, env, path) {
   if (path === "/api/_site/contact") return contact(request, env);
   if (path === "/api/_site/events") return events(request, env);
+  if (path === "/api/_site/stats") return stats(request, env);
   return json({ error: "not_found" }, 404);
 }
 
@@ -106,4 +108,28 @@ async function events(request, env) {
     stored += 1;
   }
   return json({ ok: true, stored });
+}
+
+// 近 7 天真实结果数：从 shipsite_events 统计 task_complete（工具真实跑到出结果才记），
+// 给价格页报价旁「近 7 天真实完成的排盘」那一行用。只报真实发生的数字；
+// 库不可达或表缺失时答 503，页面宁可空着这一行，也不显示占位或编造的数字。
+async function stats(request, env) {
+  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    await ensureSchema(env);
+  } catch (error) {
+    console.error(`stats-schema-failed:${error?.message ?? error}`);
+    return json({ ok: false, error: "store_failed" }, 503);
+  }
+  try {
+    const row = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?")
+      .bind(since)
+      .first();
+    return json({ ok: true, results_7d: row?.n ?? 0, since });
+  } catch (error) {
+    console.error(`stats-failed:${error?.message ?? error}`);
+    return json({ ok: false, error: "store_failed" }, 503);
+  }
 }
