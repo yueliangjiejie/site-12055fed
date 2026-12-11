@@ -12,6 +12,7 @@ const RATE_LIMITS = {
   "/api/pay/webhook": 240,
   "/api/_site/contact": 10,
   "/api/_site/events": 240,
+  "/api/_site/stats": 60,
 };
 const WINDOW_MS = 60_000;
 const buckets = new Map();

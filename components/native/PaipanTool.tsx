@@ -411,6 +411,9 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     try {
       await downloadReportPdf(report);
       setPdfState("done");
+      // 文件真实落盘后才记：export 是漏斗的规范下载事件名，result_download 是站内沿用名。
+      trackEvent("export", { tool: "dianba-report", format: "pdf" });
+      trackEvent("result_download", { tool: "dianba-report", format: "pdf" });
     } catch {
       setPdfState("error");
     }

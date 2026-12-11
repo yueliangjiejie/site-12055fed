@@ -6,6 +6,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText, splitSentences } from "@/components/site/rich";
+import ResultsCount from "@/components/native/ResultsCount";
 
 export default function PricingPage({
   content,
@@ -76,6 +77,8 @@ export default function PricingPage({
               <p className="plan-soon">{strings.comingSoon}</p>
             </article>
           </div>
+          {/* 报价旁的真实证明：近 7 天结果数从本站事件记录实时读出，接口不可用就整行不渲染。 */}
+          <p className="trust-line"><ResultsCount /></p>
           <p className="trust-line">{strings.trustLine}</p>
         </section>
         {comparison ? (
