@@ -97,13 +97,17 @@ async function events(request, env) {
   for (const event of list) {
     const name = typeof event?.name === "string" ? event.name : "";
     if (!EVENT_NAMES.has(name)) continue;
-    const id = typeof event?.id === "string" && event.id.length <= 64 ? event.id : await sha256Hex(`${name}:${Date.now()}:${crypto.randomUUID()}`);
+    // owner-accounts.md 的事件契约：id 是 "evt_" + 16 位小写十六进制；sid 是页面
+    // 发来的本次访问 id（session 模式且同意后才有值，aggregate 模式发空），照收落库，
+    // 不在服务端另造。
+    const id = typeof event?.id === "string" && /^evt_[0-9a-f]{16}$/.test(event.id) ? event.id : `evt_${hex16()}`;
     const propsText = event?.props && typeof event.props === "object" ? JSON.stringify(event.props).slice(0, 2048) : null;
     const path = typeof event?.path === "string" ? event.path.slice(0, 256) : null;
     const occurredAt = typeof event?.occurred_at === "string" ? event.occurred_at.slice(0, 40) : new Date().toISOString();
+    const sid = typeof event?.sid === "string" && /^[0-9a-zA-Z_-]{1,64}$/.test(event.sid) ? event.sid : "";
     await env.DB
-      .prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(id, name, path, propsText, occurredAt)
+      .prepare("INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(id, name, path, propsText, occurredAt, sid)
       .run();
     stored += 1;
   }
