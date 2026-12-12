@@ -265,9 +265,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .reading p { color: var(--ink-soft); line-height: 1.9; }
 .legal-ctas { margin-top: 30px; }
 
-/* —— 桌面端左缘对齐：卡片内的正文与页面主导读线（x=152）对齐，卡片框向外借容器留白 —— */
+/* —— 桌面端左缘对齐：卡片内的正文与页面主导读线（x=152）对齐 —— */
 @media (min-width: 1024px) {
-  .dianba-card { margin-left: -18px; }
   /* plan-card 的内边距把首行文字推到主导栏线右侧 40px，把卡片框向左借回，让首行文字落在页面公共左缘 */
   .plan-card { padding-inline: clamp(14px, 1.4vw, 20px); margin-left: calc(-1 * clamp(14px, 1.4vw, 20px) - 20px); }
 }

@@ -611,20 +611,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
               </div>
-              <div className="example-row">
-                <button type="button" className="btn-ghost example-btn" data-shipsite-example
-                  onClick={() => {
-                    setB({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
-                    requestAnimationFrame(() => (document.getElementById("bazi-form") as HTMLFormElement | null)?.requestSubmit());
-                  }}>
-                  {strings.exampleLoad}
-                </button>
-                <p className="example-credit" data-shipsite-example-credit>
-                  {strings.exampleCaption}
-                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
-                  {strings.exampleCaptionTail}
-                </p>
-              </div>
             </section>
           </div>
 
@@ -661,20 +647,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 {ziweiState === "error" ? <p className="result-error" data-tool-error>{ziweiError}</p> : null}
                 {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result"><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
                 {ziweiState === "idle" ? <p className="result-hint">{strings.beforeRunZiwei}</p> : null}
-              </div>
-              <div className="example-row">
-                <button type="button" className="btn-ghost example-btn" data-shipsite-example
-                  onClick={() => {
-                    setZ({ y: "2000", m: "1", d: "1", t: "12:00" });
-                    requestAnimationFrame(() => (document.getElementById("ziwei-form") as HTMLFormElement | null)?.requestSubmit());
-                  }}>
-                  {strings.exampleLoad}
-                </button>
-                <p className="example-credit" data-shipsite-example-credit>
-                  {strings.exampleCaptionZiwei}
-                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
-                  {strings.exampleCaptionTail}
-                </p>
               </div>
             </section>
           </div>
@@ -743,24 +715,49 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 ) : null}
                 {hehunState === "idle" ? <p className="result-hint">{strings.beforeRunHehun}</p> : null}
               </div>
-              <div className="example-row">
-                <button type="button" className="btn-ghost example-btn" data-shipsite-example
-                  onClick={() => {
-                    setPair({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "13", bt: "14:00" });
-                    requestAnimationFrame(() => (document.getElementById("hehun-form") as HTMLFormElement | null)?.requestSubmit());
-                  }}>
-                  {strings.exampleLoad}
-                </button>
-                <p className="example-credit" data-shipsite-example-credit>
-                  {strings.exampleCaptionHehun}
-                  <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
-                  {strings.exampleCaptionTail}
-                </p>
-              </div>
             </section>
           </div>
         </div>
         <p className="privacy-strip">{strings.privacyNote}</p>
+        {/* 示例与授权说明移到排盘卡下方：首屏只留输入、开始与「更多选项」。 */}
+        {mode === "bazi" ? (
+          <div className="example-row">
+            <button type="button" className="btn-ghost example-btn" data-shipsite-example
+              onClick={() => {
+                setB({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+                requestAnimationFrame(() => (document.getElementById("bazi-form") as HTMLFormElement | null)?.requestSubmit());
+              }}>
+              {strings.exampleLoad}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit>
+              {strings.exampleCaption}
+              <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+              {strings.exampleCaptionTail}
+            </p>
+          </div>
+        ) : mode === "ziwei" ? (
+          <div className="example-row">
+            <button type="button" className="btn-ghost example-btn" data-shipsite-example
+              onClick={() => {
+                setZ({ y: "2000", m: "1", d: "1", t: "12:00" });
+                requestAnimationFrame(() => (document.getElementById("ziwei-form") as HTMLFormElement | null)?.requestSubmit());
+              }}>
+              {strings.exampleLoad}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit>{strings.exampleCaptionZiwei}</p>
+          </div>
+        ) : (
+          <div className="example-row">
+            <button type="button" className="btn-ghost example-btn" data-shipsite-example
+              onClick={() => {
+                setPair({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "13", bt: "14:00" });
+                requestAnimationFrame(() => (document.getElementById("hehun-form") as HTMLFormElement | null)?.requestSubmit());
+              }}>
+              {strings.exampleLoad}
+            </button>
+            <p className="example-credit" data-shipsite-example-credit>{strings.exampleCaptionHehun}</p>
+          </div>
+        )}
         {phoneExample}
       </section>
 

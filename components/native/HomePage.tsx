@@ -7,7 +7,6 @@ import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import PaipanTool from "./PaipanTool";
-import ExampleLoadButton from "./ExampleLoadButton";
 import SigninNotice from "./SigninNotice";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/rich";
@@ -55,9 +54,7 @@ export default function HomePage({ content, config }: PageProps) {
     <figure className="example-figure">
       {example.ok ? <ExamplePillars result={example.result} strings={strings} /> : null}
       <figcaption>
-        例盘样张（手机）：与本页示例盘同一张盘，以
-        <a rel="license noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank">CC0 1.0 公有领域</a>
-        {strings.exampleCaptionTail}
+        例盘样张（手机）：与上面示例同一张盘的窄屏排布——年、月、日、时四柱自上而下排开，长按或截图即可留存对照。
       </figcaption>
     </figure>
   );
@@ -70,7 +67,6 @@ export default function HomePage({ content, config }: PageProps) {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{content.h1}</h1>
-            <p className="hero-lede"><RichText text={content.heroText} /></p>
             <div className="hero-actions">
               {primaryCta ? (
                 <a className="quiet-link" href={primaryCta.href}>
@@ -84,22 +80,15 @@ export default function HomePage({ content, config }: PageProps) {
               ) : null}
             </div>
           </div>
-          <div className="hero-side">
-            {example.ok ? (
-              <ExampleLoadButton
-                caption={strings.exampleLoad}
-                detail={{ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" }}
-              >
-                <ExamplePillars result={example.result} strings={strings} />
-              </ExampleLoadButton>
-            ) : null}
-          </div>
         </div>
       </div>
       <main id="main" className="page-ground">
         <PaipanTool
           middleHead={
             <>
+              <div className="container">
+                <p className="section-body"><RichText text={content.heroText} /></p>
+              </div>
               {how ? <HowSection section={how} example={stepsFigure} /> : null}
               {topics ? <TopicsSection section={topics} /> : null}
             </>
@@ -107,30 +96,6 @@ export default function HomePage({ content, config }: PageProps) {
           phoneExample={<div className="only-phone">{exampleFigure}</div>}
           strings={strings}
         />
-        <section className="gallery-band band-deep">
-          <div className="container">
-            <div className="gallery-grid">
-              <figure className="gallery-figure">
-                <img
-                  alt="庙里求签用的竹签筒与签支"
-                  height={1300}
-                  loading="lazy"
-                  src="/images/qiantong.png"
-                  width={867}
-                />
-              </figure>
-              <figure className="gallery-figure">
-                <img
-                  alt="红案上点燃的三炷线香"
-                  height={1253}
-                  loading="lazy"
-                  src="/images/hero-xiang.png"
-                  width={1880}
-                />
-              </figure>
-            </div>
-          </div>
-        </section>
         {content.faq?.length ? (
           <section className="section faq-section">
             <div className="container faq-col">
@@ -196,12 +161,7 @@ export default function HomePage({ content, config }: PageProps) {
             </time>
           </p>
         </div>
-            <section className="container closing-entry" aria-labelledby="closing-head">
-        <h2 id="closing-head">看完介绍，直接排你自己的盘</h2>
-        <p>输入出生年月日、时辰与出生地，当场看到四柱与十二宫，再决定要不要点题。</p>
-        <a className="closing-action" href="#panel-bazi">开始排盘</a>
-      </section>
-    </main>
+      </main>
       <SiteFooter config={config} strings={strings} />
     </>
   );
