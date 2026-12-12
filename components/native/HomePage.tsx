@@ -40,8 +40,6 @@ export default function HomePage({ content, config }: PageProps) {
   const example = computeBazi({ year: 2000, month: 1, day: 1, time: "12:00", hourUnknown: false, place: "北京" });
   const how = content.sections?.[0];
   const topics = content.sections?.[1];
-  const primaryCta = content.ctas[0];
-  const secondaryCta = content.ctas[1];
   const stepsFigure = example.ok ? (
     <figure className="steps-example">
       <ExamplePillars result={example.result} strings={strings} />
@@ -67,18 +65,6 @@ export default function HomePage({ content, config }: PageProps) {
         <div className="container hero-grid">
           <div className="hero-copy">
             <h1>{content.h1}</h1>
-            <div className="hero-actions">
-              {primaryCta ? (
-                <a className="quiet-link" href={primaryCta.href}>
-                  {primaryCta.label}
-                </a>
-              ) : null}
-              {secondaryCta ? (
-                <a className="quiet-link" href={secondaryCta.href}>
-                  {secondaryCta.label}
-                </a>
-              ) : null}
-            </div>
           </div>
         </div>
       </div>
@@ -96,6 +82,17 @@ export default function HomePage({ content, config }: PageProps) {
           phoneExample={<div className="only-phone">{exampleFigure}</div>}
           strings={strings}
         />
+        {content.ctas?.length ? (
+          <div className="container">
+            <div className="hero-actions tool-follow-links">
+              {content.ctas.map((cta) => (
+                <a className="quiet-link" key={cta.href} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : null}
         {content.faq?.length ? (
           <section className="section faq-section">
             <div className="container faq-col">

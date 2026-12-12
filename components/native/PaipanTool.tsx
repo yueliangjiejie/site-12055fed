@@ -521,9 +521,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     <>
       <section className="container tool-section" id="paipan" aria-label={strings.toolCardTitle}>
         <div className="tool-card">
-          <div className="tool-card-top">
-            <h2>{strings.toolCardTitle}</h2>
-          </div>
           <div className="mode-tabs" role="group" aria-label={strings.modeTablist}>
             {tab("bazi", strings.modeBazi)}
             {tab("ziwei", strings.modeZiwei)}
