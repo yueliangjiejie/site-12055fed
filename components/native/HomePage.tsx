@@ -1,6 +1,7 @@
 // 首页 —— 朱砂横幅（题图 + 例盘小样）+ 白色排盘卡（八字 / 紫微 / 合婚，
 // PaipanTool 内含第四个工具「按烦恼点题」的服务器报告卡）+ 步骤 + 题目卡
 // + 签筒宽幅 + 常见问答 + 页脚。例盘是构建期用本站同一套历法代码算出的真盘。
+import type { ReactNode } from "react";
 import { computeBazi, type BaziResult } from "@/lib/bazi";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -42,6 +43,14 @@ export default function HomePage({ content, config }: PageProps) {
   const topics = content.sections?.[1];
   const primaryCta = content.ctas[0];
   const secondaryCta = content.ctas[1];
+  const stepsFigure = example.ok ? (
+    <figure className="steps-example">
+      <ExamplePillars result={example.result} strings={strings} />
+      <figcaption>
+        例盘：2000 年 1 月 1 日 12 时生人（北京）。你的盘按下面同样的三步算出，边填边出四柱。
+      </figcaption>
+    </figure>
+  ) : null;
   const exampleFigure = (
     <figure className="example-figure">
       {example.ok ? <ExamplePillars result={example.result} strings={strings} /> : null}
@@ -91,7 +100,7 @@ export default function HomePage({ content, config }: PageProps) {
         <PaipanTool
           middleHead={
             <>
-              {how ? <HowSection section={how} /> : null}
+              {how ? <HowSection section={how} example={stepsFigure} /> : null}
               {topics ? <TopicsSection section={topics} /> : null}
             </>
           }
@@ -198,7 +207,7 @@ export default function HomePage({ content, config }: PageProps) {
   );
 }
 
-function HowSection({ section }: { section: PageSection }) {
+function HowSection({ section, example }: { section: PageSection; example?: ReactNode }) {
   return (
     <section className="section steps-section">
       <div className="container">
@@ -207,6 +216,7 @@ function HowSection({ section }: { section: PageSection }) {
           <RichText text={section.body} />
         </p>
         </div>
+        {example}
         <ol className="plain-steps">
           {section.steps?.map((step, index) => (
             <li key={index}>
@@ -220,9 +230,17 @@ function HowSection({ section }: { section: PageSection }) {
                     .filter(Boolean);
                   return points.length > 1 ? (
                     <ul className="step-points">
-                      {points.map((point, i) => (
-                        <li key={i}>{point}。</li>
-                      ))}
+                      {points.map((point, i) => {
+                        const colon = point.indexOf("：");
+                        return colon > 0 && colon <= 10 ? (
+                          <li key={i}>
+                            <strong>{point.slice(0, colon)}：</strong>
+                            {point.slice(colon + 1)}。
+                          </li>
+                        ) : (
+                          <li key={i}>{point}。</li>
+                        );
+                      })}
                     </ul>
                   ) : (
                     <p><RichText text={step.body} /></p>

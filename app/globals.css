@@ -281,7 +281,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .footer-group a { display: flex; align-items: center; min-height: 44px; color: var(--paper-soft); text-decoration: none; padding: 2px 0; font-size: 15px; }
 .footer-group a:hover { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
 .footer-group a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.footer-small { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(248, 241, 228, 0.16); color: var(--paper-faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+.footer-small { margin-top: 44px; padding-top: 22px; color: var(--paper-faint); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
 
 /* —— responsive —— */
 @media (max-width: 960px) {
@@ -342,8 +342,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .example-role { font-size: 13px; color: var(--paper-on-dark-soft); }
 .example-gan,
 .example-zhi { width: 46px; height: 46px; display: grid; place-items: center; font-family: var(--font-serif); font-size: 24px; color: var(--paper); border-radius: var(--radius-control); }
-.example-gan { background: var(--gold-soft); border: 1px solid var(--gold-line); }
-.example-zhi { background: rgba(248, 241, 228, 0.12); border: 1px solid rgba(248, 241, 228, 0.28); }
+.example-gan { background: var(--gold-soft); }
+.example-zhi { background: rgba(248, 241, 228, 0.12); }
 .page-ground .example-figure figcaption { color: var(--ink-soft); }
 
 .section { padding-block: var(--space-7); }
@@ -389,7 +389,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .plan-card .btn-primary,
 .plan-card .btn-secondary { margin-top: auto; justify-content: center; }
 /* 支付未接入时的会员卡占位：虚线框、中性色，明确不是可点的按钮 */
-.plan-soon { margin: var(--space-3) 0 0; align-self: stretch; margin-top: auto; text-align: center; padding: 13px 20px; border: 1.5px dashed var(--line-strong); border-radius: var(--radius-control); color: var(--ink-quiet); font-size: 16px; font-weight: 600; }
+.plan-soon { margin: var(--space-3) 0 0; align-self: stretch; margin-top: auto; text-align: center; color: var(--ink-quiet); font-size: 16px; font-weight: 600; }
 .trust-line { color: var(--ink-quiet); font-size: 14px; text-align: center; margin-top: var(--space-5); }
 
 .table-wrap { overflow-x: auto; margin-top: var(--space-5); background: var(--card); border-radius: var(--radius-card); }
@@ -659,13 +659,13 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .band .updated-line time { color: var(--paper); }
 
 /* —— 修复轮：三张排盘面板常驻、干支色块、聚焦与报错区分、触达尺寸 —— */
-.capability-panel { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; scroll-margin-top: 24px; }
+.capability-panel { margin-top: 28px; padding-top: 0; scroll-margin-top: 24px; }
 .capability-panel:first-of-type { border-top: 0; margin-top: 4px; padding-top: 0; }
 .capability-title { font-family: var(--font-serif); font-size: 18px; margin: 0 0 10px; color: var(--ink); }
 .capability-title .capability-sub { font-family: var(--font-body); font-size: 13px; font-weight: 400; color: var(--ink-soft); margin-left: 8px; }
 /* 干支格子：无论浅底还是深底，字都读得出来 */
 .example-gan, .example-zhi, .pillar-tile {
-  background: #fdf8ee; color: #2b1a12; border: 1px solid #cbb08a; line-height: 1.15;
+  background: #fdf8ee; color: #2b1a12; line-height: 1.15;
 }
 .example-gan { background: #f7e2ae; }
 .band .example-gan, .band .example-zhi, .band .pillar-tile { color: #2b1a12; }
@@ -682,7 +682,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .footer-links a, .footer-nav a, .footer-col a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 首页收尾：回到工具的入口 */
-.closing-entry { text-align: center; padding: var(--space-6) 32px; margin-top: 0; background: var(--paper); border: 1px solid var(--gold-line); border-radius: var(--radius-card); }
+.closing-entry { text-align: center; padding: var(--space-6) 32px; margin-top: 0; background: var(--paper); border-radius: var(--radius-card); }
 .closing-entry h2 { font-size: var(--type-h3); margin-bottom: var(--space-2); }
 .closing-entry p { color: var(--ink-quiet); margin: 0 auto var(--space-4); max-width: 34em; }
 .closing-action { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: var(--radius-control); background: var(--background); color: var(--paper); font-weight: 700; text-decoration: none; }
@@ -751,14 +751,14 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 @media (max-width: 960px) { .topic-layout { grid-template-columns: minmax(0, 1fr); } .topic-aside-card { position: static; } }
 .topic-prose { max-width: 52em; min-width: 0; }
 .topic-prose .topic-section + .topic-section { margin-top: clamp(26px, 3vw, 42px); }
-.topic-prose h2 { font-family: var(--font-display); font-size: var(--type-h3, 26px); margin-bottom: 10px; }
+.topic-prose h2 { font-family: var(--font-display); font-size: clamp(24px, 2.1vw, 30px); margin-bottom: 10px; }
 .topic-prose p { color: var(--ink-soft); font-size: 17px; line-height: 1.8; margin: 0 0 12px; }
 .topic-list { margin: 8px 0 0; padding-left: 1.2em; }
 .topic-list li { color: var(--ink-soft); font-size: 17px; line-height: 1.75; margin-bottom: 10px; }
 .topic-list li strong { color: var(--ink); }
 .topic-prose .table-wrap { margin-top: 14px; }
 .topic-faq dl { margin: 0; }
-.topic-faq .faq-item { padding: 14px 0; border-bottom: 1px solid rgba(160, 138, 114, 0.35); }
+.topic-faq .faq-item { padding: 16px 0; }
 .topic-faq dt { font-weight: 700; color: var(--ink); margin-bottom: 6px; }
 .topic-faq dd { margin: 0; color: var(--ink-soft); font-size: 17px; line-height: 1.8; }
 .topic-aside-card { position: sticky; top: 90px; background: var(--card); border: 1px solid rgba(160, 138, 114, 0.4); border-radius: var(--radius-card, 16px); padding: 20px; box-shadow: 0 10px 30px rgba(43, 26, 18, 0.06); display: grid; gap: 12px; }
@@ -857,7 +857,10 @@ button, .btn-ghost, .btn-primary, .example-btn { cursor: pointer; }
 }
 /* reading pages: 45-75 CJK characters per line on a desktop */
 .reading-col { max-width: 52em; margin-inline: auto; }
-.reading-col p, .reading-col li { max-width: none; }
+
+/* 例盘小样：步骤区里的本站真实输出（A1：每个屏幕给一件看得到的东西） */
+.steps-example { margin: 16px 0 4px; }
+.steps-example figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink-quiet); }
 /* faq: two columns of questions, one anchor table at the top of the section */
 .faq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
 .faq-item { break-inside: avoid; }
@@ -1012,7 +1015,7 @@ button.primary:hover,
 .mode-tabs { margin-bottom: 10px; }
 .capability-panel + .capability-panel { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(43, 26, 18, 0.12); }
 .plain-steps { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 18px !important; }
-.plain-steps > li { margin: 0 !important; padding: 16px 18px; border: 1px solid rgba(43, 26, 18, 0.12); border-radius: 14px; background: #fffdf7; }
+.plain-steps > li { margin: 0 !important; padding: 16px 18px; border-radius: 14px; background: #fffdf7; }
 .plain-steps > li p { font-size: 15px; line-height: 1.55; }
 @media (max-width: 900px) { .plain-steps { grid-template-columns: minmax(0, 1fr) !important; gap: 12px !important; } }
 .topic-grid { align-items: start !important; }
@@ -1116,7 +1119,7 @@ button.primary:hover,
 /* —— 修复轮 2：统一按钮语法、工具卡整体感、手机导航、窄屏定义列表 —— */
 @media (max-width: 1023px) { .nav-group { display: none !important; } .menu-btn { display: inline-flex !important; } }
 @media (min-width: 1024px) { .nav-group { display: flex !important; } .menu-btn { display: none !important; } }
-.capability { background: #fffdf7; border: 1px solid rgba(43,26,18,.14); border-radius: 14px; padding: 18px 18px 16px; }
+.capability { background: transparent; border: 0; border-radius: 0; padding: 0 0 8px; }
 .capability-actions { align-items: center; }
 .capability-actions button, .capability-actions .example-btn, .capability-actions .btn-primary, .capability-actions .btn-gold, .example-btn { height: 52px; min-height: 52px; padding-block: 0; display: inline-flex; align-items: center; justify-content: center; }
 .tool-more > summary { background: transparent !important; border: 1.5px solid rgba(43,26,18,.4) !important; color: #3b2418 !important; font-weight: 600; }
