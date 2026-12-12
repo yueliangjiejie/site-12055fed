@@ -320,6 +320,24 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 打开工具即按已填好的默认值排出第一张盘，首屏就有真实结果；
+  // 自动运行不是访客操作，不记埋点、不聚焦输入框、不显示错误态。
+  useEffect(() => {
+    const outcome = computeBazi({
+      year: intOrNull(b.y),
+      month: intOrNull(b.m),
+      day: intOrNull(b.d),
+      time: b.t,
+      hourUnknown: b.u === "yes",
+      place: b.p,
+    });
+    if (outcome.ok) {
+      setBaziResult(outcome.result);
+      setBaziState("success");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   /* —— 紫微 —— */
   const [z, setZ] = useState({ y: "2000", m: "1", d: "1", t: "12:00" });
   const [ziweiState, setZiweiState] = useState<ToolState>("idle");

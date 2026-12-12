@@ -158,6 +158,13 @@ export default function HomePage({ content, config }: PageProps) {
             </time>
           </p>
         </div>
+        <section className="section closing-entry" aria-labelledby="home-closing-title">
+          <div className="container">
+            <h2 id="home-closing-title">想现在就排一张自己的盘？</h2>
+            <p>填好出生年月日与时辰，当场排出四柱、五行与每柱简读，免注册、不计次数。</p>
+            <a className="btn-gold" href="#panel-bazi">开始排盘</a>
+          </div>
+        </section>
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

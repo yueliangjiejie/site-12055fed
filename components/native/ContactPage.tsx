@@ -87,6 +87,8 @@ export default function ContactPage({
               ))}
             </div>
           </article>
+        </section>
+        <section className="section contact-return-section">
           <div className="contact-return">
             <p>
               {strings.contactReturnText}{" "}
