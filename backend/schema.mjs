@@ -10,7 +10,8 @@ const DDL = [
      name TEXT NOT NULL,
      path TEXT,
      props TEXT,
-     occurred_at TEXT NOT NULL
+     occurred_at TEXT NOT NULL,
+     sid TEXT
    )`,
   `CREATE INDEX IF NOT EXISTS shipsite_events_name_idx ON shipsite_events (name, occurred_at)`,
   `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (

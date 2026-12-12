@@ -671,7 +671,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   {strings.exampleLoad}
                 </button>
                 <p className="example-credit" data-shipsite-example-credit>
-                  {strings.exampleCaption}
+                  {strings.exampleCaptionZiwei}
                   <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
                   {strings.exampleCaptionTail}
                 </p>
