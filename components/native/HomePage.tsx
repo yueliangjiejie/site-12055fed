@@ -161,7 +161,7 @@ export default function HomePage({ content, config }: PageProps) {
         <section className="section closing-entry" aria-labelledby="home-closing-title">
           <div className="container">
             <h2 id="home-closing-title">想现在就排一张自己的盘？</h2>
-            <p>填好出生年月日与时辰，当场排出四柱、五行与每柱简读，免注册、不计次数。</p>
+            <p>填好出生年月日与时辰，当场排出四柱、五行与每柱简读；排好的盘面可一键保存成文本文件，随时回看。</p>
             <a className="btn-gold" href="#panel-bazi">开始排盘</a>
           </div>
         </section>
