@@ -44,9 +44,14 @@ export default function TopicPage({
               <section className="topic-section" id={section.id} key={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? (
-                  <p>
-                    <RichText text={section.body} />
-                  </p>
+                  section.body
+                    .split("\n\n")
+                    .filter(Boolean)
+                    .map((para) => (
+                      <p key={para.slice(0, 16)}>
+                        <RichText text={para} />
+                      </p>
+                    ))
                 ) : null}
                 {section.items?.length ? (
                   <ul className="topic-list">
