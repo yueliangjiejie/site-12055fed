@@ -474,7 +474,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .result-chart .pillar-tile { width: 42px; height: 42px; font-size: 21px; }
 .read-block h3 { font-size: 16px; margin: 10px 0 5px; }
 .read-block > p { margin: 0; font-size: 14px; line-height: 1.6; }
-.read-list { gap: 3px; font-size: 13.5px; line-height: 1.55; margin: 5px 0 0; }
+.read-list { gap: 7px; font-size: 13.5px; line-height: 1.55; margin: 5px 0 0; }
 .note-list { margin-top: 6px; gap: 2px; font-size: 13px; line-height: 1.5; }
 .upsell-line { margin: 8px 0 0; font-size: 14px; }
 .result-enter--hehun { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 8px 30px; }
@@ -904,7 +904,7 @@ button, .btn-ghost, .btn-primary, .example-btn { cursor: pointer; }
   border-radius: 4px;
 }
 .plain-steps .step-points { margin: 4px 0 0; padding-left: 18px; }
-.plain-steps .step-points li { margin: 2px 0; }
+.plain-steps .step-points li { margin: 8px 0; }
 
 /* 内页小标题层级：明显大于正文 */
 .legal-doc h2,
@@ -1086,7 +1086,7 @@ button.primary:hover,
 }
 .gallery-band img { height: clamp(120px, 12vw, 170px) !important; }
 .gallery-band { padding-block: 22px !important; }
-.plain-steps li { padding-block: 12px !important; }
+.plain-steps > li { padding-block: 12px !important; }
 
 /* —— repair: 阅读栏统一 64em（约 50–64 字/行） —— */
 .section-body, .section-head, .section-head p, .section-head > p,
@@ -1115,7 +1115,7 @@ button.primary:hover,
 .faq-list { gap: 14px !important; margin-top: 16px !important; }
 .faq-list dt { font-size: 17px !important; margin-bottom: 4px !important; }
 .faq-list dd { line-height: 1.55 !important; }
-.plain-steps li { padding-block: 10px !important; }
+.plain-steps > li { padding-block: 10px !important; }
 .plain-steps ul { margin: 6px 0 0 !important; gap: 4px !important; }
 .gallery-band img { height: 150px !important; }
 .capability-panel { padding-block: 4px !important; }
