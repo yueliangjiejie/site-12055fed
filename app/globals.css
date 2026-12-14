@@ -397,7 +397,7 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .table-wrap th,
 .table-wrap td { text-align: left; padding: 14px var(--space-5); border-bottom: 1px solid var(--line); vertical-align: top; }
 .table-wrap thead th { font-family: var(--font-serif); color: var(--background); border-bottom: 2px solid var(--line-strong); }
-.table-wrap tbody th { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.table-wrap tbody th { font-weight: 600; color: var(--ink); min-width: 7.5em; }
 .table-note { color: var(--ink-quiet); font-size: 13px; margin-top: var(--space-3); }
 
 .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-6); align-items: start; }
@@ -1157,6 +1157,12 @@ button.primary:hover,
   .topic-photo { min-height: 0 !important; }
   .topic-photo img { max-height: 168px !important; }
   .topic-card { aspect-ratio: auto !important; }
+}
+
+/* —— 窄屏表格：内边距收窄，行首标签列放宽到一行放得下（post-launch 修复）—— */
+@media (max-width: 640px) {
+  .table-wrap th, .table-wrap td { padding-inline: 14px; }
+  .table-wrap tbody th { min-width: 11em; }
 }
 
 /* —— 板块间距统一：所有相邻同级板块的间距由一个 token 控制（post-launch 修复）—— */
