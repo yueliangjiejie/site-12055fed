@@ -1047,7 +1047,7 @@ button.primary:hover,
   .plain-steps > li { grid-template-columns: minmax(0, 1fr) !important; }
   .plain-steps > li > *:not(strong) { grid-column: 1 !important; }
 }
-.band { padding-block: 30px 34px !important; }
+.band { padding-block: 12px 14px !important; }
 .band-media { min-height: 300px !important; }
 .faq-section { padding-block: 34px !important; }
 .site-footer { padding-block: 28px 18px !important; }
@@ -1091,10 +1091,10 @@ button.primary:hover,
 .section-body, .section-head, .section-head p, .section-head > p,
 .reading-col, .reading-col p, .prose p, .faq-list, .faq-list dd, dd,
 .topic-body, .legal-section p, .legal-doc p, .contact-topic p,
-.band p, .container > p, .steps-section p, article p { max-width: 64em !important; }
+.band p, .container > p, .steps-section p, article p { max-width: 52em !important; }
 
 /* —— repair: 窄栏放宽到 45 字以上 —— */
-.faq-col { max-width: 60em !important; }
+.faq-col { max-width: 52em !important; }
 .faq-item, .faq-list { max-width: 100% !important; }
 @media (min-width: 901px) {
   .topic-layout { grid-template-columns: minmax(0, 1fr) !important; }

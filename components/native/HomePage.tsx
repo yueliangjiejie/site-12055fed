@@ -83,7 +83,7 @@ export default function HomePage({ content, config }: PageProps) {
           strings={strings}
         />
         {content.ctas?.length ? (
-          <div className="container">
+          <section className="container tool-follow-section" aria-label="更多排盘页面">
             <div className="hero-actions tool-follow-links">
               {content.ctas.map((cta) => (
                 <a className="quiet-link" key={cta.href} href={cta.href}>
@@ -91,8 +91,15 @@ export default function HomePage({ content, config }: PageProps) {
                 </a>
               ))}
             </div>
-          </div>
+          </section>
         ) : null}
+        <section className="container updated-section">
+          <p className="updated-line" data-shipsite-updated>
+            {strings.lastUpdated}：<time dateTime={new Date().toISOString().slice(0, 10)}>
+              {new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Shanghai" })}
+            </time>
+          </p>
+        </section>
         {content.faq?.length ? (
           <section className="section faq-section">
             <div className="container faq-col">
@@ -151,13 +158,7 @@ export default function HomePage({ content, config }: PageProps) {
             </div>
           </section>
         ) : null}
-        <div className="container">
-          <p className="updated-line" data-shipsite-updated>
-            {strings.lastUpdated}：<time dateTime={new Date().toISOString().slice(0, 10)}>
-              {new Date().toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Shanghai" })}
-            </time>
-          </p>
-        </div>
+        {content.faq?.length ? null : null}
         <section className="section closing-entry" aria-labelledby="home-closing-title">
           <div className="container">
             <h2 id="home-closing-title">想现在就排一张自己的盘？</h2>
