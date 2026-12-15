@@ -110,6 +110,34 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// 保留的公共哈希样式表（production 404 恢复）。一次部署换掉 CSS 哈希后，旧哈希
+// 的样式表 404，而缓存里还留着它：对恰好是公共哈希 CSS 的 GET 请求（无查询串、
+// 无 Authorization、无 Range），404 时先查缓存，命中且确为 text/css 才原样返回；
+// 200 的 CSS 则写入缓存（waitUntil，不阻塞交付）。预览环境、非 GET、带查询串或
+// 请求头的请求一律原样放行；缓存读写失败也绝不阻塞资产交付。
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 import { handleApi } from "./backend/router.mjs";
 // 标准 Shipsite 事件上报片段（owner-accounts.md 数据线）：服务端注入每个 HTML
 // 页面的 </head> 前。站点 JSX 不允许写 <script>（js_admission: inline_embed），
@@ -117,7 +145,7 @@ import { handleApi } from "./backend/router.mjs";
 import { TRACKING_SNIPPET_JS } from "./backend/tracking-snippet.mjs";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
@@ -150,7 +178,11 @@ export default {
         }
       } catch {}
     }
-    const response = await env.ASSETS.fetch(request);
+    let response = await env.ASSETS.fetch(request);
+    // 公共资产响应先过 retainedStyle（production 404 时从缓存恢复旧哈希样式表、
+    // 200 的 CSS 顺手留档），await 之后才计算下方任何响应头，保证恢复出来的
+    // 响应的 Content-Type / 状态码被如实沿用。
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
