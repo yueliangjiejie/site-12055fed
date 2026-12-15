@@ -1175,3 +1175,17 @@ button.primary:hover,
 main.page-ground { --space-section: 32px; }
 main.page-ground > * { padding-block: var(--space-section) !important; margin-block: 0 !important; }
 @media (max-width: 600px) { main.page-ground { --space-section: 22px; } }
+
+/* ===== 首页讲解段（新增八字算命讲解部分）：例盘一键载入的浅底变体、对照表左对齐 ===== */
+/* example-load 原样式为朱砂横带（纸色字）设；讲解段在 page-ground 浅底上，换回墨字与金框。 */
+.guide-section .example-load { color: var(--ink); background: var(--gold-soft); border-color: var(--gold-line); }
+.guide-section .example-load:hover { background: rgba(246, 203, 90, 0.32); border-color: var(--gold-deep); }
+.guide-section .example-load .example-role,
+.guide-section .example-load .example-caption { color: var(--ink-quiet); }
+.guide-section .table-scroll { margin: 14px 0 4px; }
+.compare-table td { text-align: left; vertical-align: top; }
+.compare-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 14px 0 4px; }
+.compare-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 18px; }
+.compare-card h3 { margin: 0 0 8px; font-size: 16px; }
+.compare-card p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
+
