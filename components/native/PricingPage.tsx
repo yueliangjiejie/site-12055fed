@@ -16,9 +16,14 @@ export default function PricingPage({
   config: SiteConfig;
 }) {
   const strings = uiStringsFor(config.language ?? "zh");
-  const plans = content.sections?.[0];
-  const comparison = content.sections?.[1];
-  const billing = content.sections?.[2];
+  // Sections are looked up by id, not by position, so the content file can grow
+  // (行情怎么看 / 本站的收法) without re-numbering this page's blocks.
+  const sections = content.sections ?? [];
+  const plans = sections.find((s) => s.id === "plans");
+  const marketPrice = sections.find((s) => s.id === "market-price");
+  const ourPrice = sections.find((s) => s.id === "our-price");
+  const comparison = sections.find((s) => s.id === "comparison");
+  const billing = sections.find((s) => s.id === "faq");
   const free = plans?.items?.[0];
   const member = plans?.items?.[1];
   const freeCta = content.ctas[0];
@@ -81,6 +86,36 @@ export default function PricingPage({
           <p className="trust-line"><ResultsCount /></p>
           <p className="trust-line">{strings.trustLine}</p>
         </section>
+        {marketPrice ? (
+          <section className="section topics-section">
+            <div className="container">
+              <h2 id={marketPrice.id}>{marketPrice.title}</h2>
+              <p className="section-body"><RichText text={marketPrice.body} /></p>
+              <ul className="topic-list">
+                {marketPrice.items?.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong> <RichText text={item.body} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
+        {ourPrice ? (
+          <section className="section topics-section">
+            <div className="container">
+              <h2 id={ourPrice.id}>{ourPrice.title}</h2>
+              <p className="section-body"><RichText text={ourPrice.body} /></p>
+              <ul className="topic-list">
+                {ourPrice.items?.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong> <RichText text={item.body} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
         {comparison ? (
           <section className="section">
             <div className="container">
