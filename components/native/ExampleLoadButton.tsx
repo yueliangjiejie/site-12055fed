@@ -16,7 +16,13 @@ export default function ExampleLoadButton({
     <button
       type="button"
       className="example-load"
-      onClick={() => window.dispatchEvent(new CustomEvent("paipan:load-example", { detail }))}
+      onClick={() => {
+        window.dispatchEvent(new CustomEvent("paipan:load-example", { detail }));
+        // 载入即滚回排盘工具，让读者把文中规则与刚排出的盘面逐条对照。
+        window.setTimeout(() => {
+          document.getElementById("panel-bazi")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 150);
+      }}
     >
       {children}
       <span className="example-caption">{caption}</span>
