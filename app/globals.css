@@ -1094,9 +1094,11 @@ button.primary:hover,
 .topic-body, .legal-section p, .legal-doc p, .contact-topic p,
 .band p, .container > p, .steps-section p, article p { max-width: 75em !important; }
 
-/* —— repair: 条款/隐私正文行宽 45–75 字（.reading-col 对称越过 zh 36em 网格轨，内容宽 1224px ≈ 72 字/行） —— */
+/* —— repair: 条款/隐私正文行宽 45–75 字（桌面端把阅读栏定宽 1288px（含左右 32px 内边距）居中，
+   正文 1224px ≈ 72 字/行。旧写法 margin-inline:-83px 是给窄栏外扩用的；栏已全宽时它把正文推出屏幕左缘
+   51px（padding 32px − 83px），1440×900 起每页都裁字，改为定宽居中，行宽不变。） —— */
 @media (min-width: 1290px) {
-  .reading-col { margin-inline: -83px; }
+  .reading-col { max-width: 1288px; }
 }
 
 /* —— repair: 窄栏放宽到 45 字以上 —— */
