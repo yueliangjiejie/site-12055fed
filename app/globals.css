@@ -102,7 +102,7 @@ a { color: inherit; }
 .tool-card-top h2 { font-size: 22px; }
 .tool-card-top .tool-lead { color: var(--ink-quiet); font-size: 15px; margin: 0; }
 .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-.mode-tab { min-height: 44px; padding: 9px 20px; border-radius: 999px; border: 1.5px solid transparent; background: transparent; color: var(--ink-soft); font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.mode-tab { min-height: 44px; padding: 9px 20px; border-radius: var(--radius-control); border: 1.5px solid transparent; background: transparent; color: var(--ink-soft); font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
 .mode-tab:hover { border-color: var(--line-strong); color: var(--ink); }
 .mode-tab[aria-selected="true"] { background: var(--background); border-color: var(--background); color: var(--paper); }
 .mode-tab:active { background: var(--cinnabar-soft); }
@@ -440,8 +440,8 @@ progress::-webkit-progress-value { background: var(--background); border-radius:
 .hero-grid { align-items: center; gap: clamp(20px, 3vw, 48px); }
 .hero-actions { margin-top: 12px; gap: 6px 20px; }
 .hero-side { display: grid; justify-items: center; }
-.example-load { position: relative; appearance: none; background: rgba(248, 241, 228, 0.08); border: 1px solid rgba(248, 241, 228, 0.22); border-radius: var(--radius-card); padding: 12px 18px 10px; cursor: pointer; display: grid; justify-items: center; gap: 8px; color: var(--paper); transition: border-color 140ms ease, background 140ms ease; font: inherit; }
-.example-load:hover { background: rgba(248, 241, 228, 0.15); border-color: rgba(248, 241, 228, 0.45); }
+.example-load { position: relative; appearance: none; background: transparent; border: 1px solid rgba(248, 241, 228, 0.45); border-radius: var(--radius-control); padding: 12px 18px 10px; cursor: pointer; display: grid; justify-items: center; gap: 8px; color: var(--paper); transition: border-color 140ms ease, background 140ms ease; font: inherit; }
+.example-load:hover { background: rgba(248, 241, 228, 0.12); border-color: rgba(248, 241, 228, 0.7); }
 .example-load:active { transform: translateY(1px); }
 .example-load:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .example-load .example-pillars { gap: 10px; }
@@ -669,8 +669,8 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .example-gan { background: #f7e2ae; }
 .band .example-gan, .band .example-zhi, .band .pillar-tile { color: #2b1a12; }
 /* 未选中的面板按钮：有底色有边框，看着就是控件 */
-.mode-tab { background: #ffffff; border: 1.5px solid #a08a72; color: var(--ink); }
-.mode-tab[aria-current="true"], .mode-tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.mode-tab { background: transparent; border: 1.5px solid #a08a72; color: var(--ink); }
+.mode-tab[aria-current="true"], .mode-tab[aria-selected="true"] { background: var(--background); border-color: var(--background-deep, #7e1b12); color: var(--paper); }
 /* 聚焦 = 深墨边 + 金环；出错 = 深朱边 + 浅朱底，两种状态一眼分得开。
    出错的格子只由 aria-invalid 标出（逐格），不用整卡 data-state 一刀切：
    修好的格子立刻恢复普通样子，正在输入的格子永远是聚焦的墨边金环。 */
@@ -1178,7 +1178,7 @@ main.page-ground > * { padding-block: var(--space-section) !important; margin-bl
 
 /* ===== 首页讲解段（新增八字算命讲解部分）：例盘一键载入的浅底变体、对照表左对齐 ===== */
 /* example-load 原样式为朱砂横带（纸色字）设；讲解段在 page-ground 浅底上，换回墨字与金框。 */
-.guide-section .example-load { color: var(--ink); background: var(--gold-soft); border-color: var(--gold-line); }
+.guide-section .example-load { color: var(--ink); background: transparent; border: 1.5px solid #a67c14; }
 .guide-section .example-load:hover { background: rgba(246, 203, 90, 0.32); border-color: var(--gold-deep); }
 .guide-section .example-load .example-role,
 .guide-section .example-load .example-caption { color: var(--ink-quiet); }
