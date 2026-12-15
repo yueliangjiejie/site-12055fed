@@ -623,7 +623,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
                 {baziState === "error" && baziError ? <p className="result-error" data-tool-error>{baziError}</p> : null}
-                {baziState === "success" && baziResult ? (<div id="bazi-result"><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
+                {baziState === "success" && baziResult ? (<div id="bazi-result" data-shipsite-task-complete><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
               </div>
             </section>
@@ -660,7 +660,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
                 {ziweiState === "error" ? <p className="result-error" data-tool-error>{ziweiError}</p> : null}
-                {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result"><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
+                {ziweiState === "success" && ziweiResult ? (<div id="ziwei-result" data-shipsite-task-complete><ZiweiChart result={ziweiResult} strings={strings} /><SaveChart fromId="ziwei-result" tool="ziwei-paipan" filename="ziwei-pan.txt" label={strings.saveChart} /></div>) : null}
                 {ziweiState === "idle" ? <p className="result-hint">{strings.beforeRunZiwei}</p> : null}
               </div>
             </section>
@@ -723,7 +723,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               <div className="result-shell" data-tool-output aria-live="polite">
                 {hehunState === "error" ? <p className="result-error" data-tool-error>{hehunError}</p> : null}
                 {hehunState === "success" && hehunResult ? (
-                  <div id="hehun-result">
+                  <div id="hehun-result" data-shipsite-task-complete>
                     <HehunView result={hehunResult} strings={strings} />
                     <SaveChart fromId="hehun-result" tool="hehun-paipan" filename="hehun-pan.txt" label={strings.saveChart} />
                   </div>
@@ -814,14 +814,14 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
             ) : null}
             <div className="result-shell" data-tool-output aria-live="polite" style={{ borderTop: 0, paddingTop: 0, marginTop: 14 }}>
               {dianbaBlocker && dianbaState !== "working" ? (
-                <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker}>
+                <div className="result-note result-gate" data-tool-gate={dianbaBlocker} data-tool-blocker={dianbaBlocker} data-shipsite-paywall data-shipsite-moment="limit" data-shipsite-offer="membership-monthly">
                   <p>{dianbaMessage}</p>
-                  <p className="result-gate-links"><a href="/pricing/">{strings.seePlans}</a></p>
+                  <p className="result-gate-links"><a href="/pricing/" data-shipsite-cta data-shipsite-moment="limit" data-shipsite-offer="membership-monthly">{strings.seePlans}</a></p>
                 </div>
               ) : null}
               {dianbaState === "error" && !dianbaBlocker ? <p className="result-error" data-tool-error>{dianbaMessage}</p> : null}
               {dianbaState === "success" && report ? (
-                <div className="report-body result-enter">
+                <div className="report-body result-enter" data-shipsite-task-complete>
                   <h3>{report.title}</h3>
                   {report.paragraphs.map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>
