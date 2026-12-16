@@ -74,6 +74,9 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** Topic-page overrides: FAQ heading and the sidebar card, per page. */
+  faqTitle?: string;
+  topicAside?: { title?: string; points?: string[]; showPricingLink?: boolean };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

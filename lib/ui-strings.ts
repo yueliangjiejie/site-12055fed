@@ -198,6 +198,8 @@ const zhCN: UiStrings = {
   exampleCaptionHehun: "例盘把两人各排一张四柱：对照区直接印出年差、日支冲合与五行生克，附本地合婚简读。",
   exampleCaptionTail: "贡献，可商用、可改编",
   seePlans: "看会员方案与价格 — 首月 $4.9，次月起 $8.9/月",
+  topicClosingTitle: "先把盘排出来，再谈结论",
+  topicClosingBody: "免费排盘免注册、不计次数，盘在你自己的设备上用历法算出，不用联网，结果当场显示；想看按题目组织的完整解读，在首页「烦恼点题」里选一个题目生成报告。",
   signinNotConfigured: "登录尚未开通：站长还没有配置登录服务，免费排盘与简读照常可用。",
 };
 
