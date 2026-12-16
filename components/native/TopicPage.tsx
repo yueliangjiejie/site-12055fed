@@ -18,6 +18,12 @@ export default function TopicPage({
   const cta = content.ctas[0];
   const sections = content.sections ?? [];
   const faq = content.faq ?? [];
+  const asidePoints = content.topicAside?.points ?? [
+    strings.topicAsidePoint1,
+    strings.topicAsidePoint2,
+    strings.topicAsidePoint3,
+  ];
+  const showPricingLink = content.topicAside?.showPricingLink ?? true;
 
   return (
     <>
@@ -99,7 +105,7 @@ export default function TopicPage({
             ))}
             {faq.length ? (
               <section className="topic-section topic-faq" id="faq">
-                <h2>常见问题</h2>
+                <h2>{content.faqTitle ?? strings.faqTitle}</h2>
                 <dl>
                   {faq.map((entry) => (
                     <div className="faq-item" key={entry.question}>
@@ -115,20 +121,24 @@ export default function TopicPage({
           </div>
           <aside className="topic-aside">
             <div className="topic-aside-card">
-              <p className="topic-aside-title">{strings.topicAsideTitle}</p>
+              <p className="topic-aside-title">
+                {content.topicAside?.title ?? strings.topicAsideTitle}
+              </p>
               <ul>
-                <li>{strings.topicAsidePoint1}</li>
-                <li>{strings.topicAsidePoint2}</li>
-                <li>{strings.topicAsidePoint3}</li>
+                {asidePoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
               </ul>
               {cta ? (
                 <a className="btn-gold topic-aside-cta" href={cta.href}>
                   {cta.label}
                 </a>
               ) : null}
-              <a className="quiet-link" href="/pricing/">
-                {strings.seePlans}
-              </a>
+              {showPricingLink && cta ? (
+                <a className="quiet-link" href="/pricing/">
+                  {strings.seePlans}
+                </a>
+              ) : null}
             </div>
           </aside>
         </article>
