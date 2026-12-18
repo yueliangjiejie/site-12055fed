@@ -1,9 +1,9 @@
 {
-  "title": "八字算命線上排盤｜免費八字與紫微命盤，按煩惱出報告",
-  "description": "免費線上八字排盤與紫微斗數排盤：免註冊、排盤在你自己的裝置上用曆法算出，不用聯網、同一生辰同一張盤；按合婚、複合、子女緣、流年、財運點題生成可下載的個人報告。",
-  "brandName": "八字算命",
+  "title": "命盤轉角 BaZiTurn｜免費八字排盤與雙人合盤",
+  "description": "免費免登入的八字排盤與雙人合盤：四柱、五行與六沖對照排在你自己的裝置上，看懂兩個人的相處方式，想清楚下一步。",
+  "brandName": "命盤轉角 BaZiTurn",
   "domain": "site-12055fed.shipsite-preview.dev",
-  "language": "zh",
+  "language": "zh-TW",
   "locales": [],
   "routes": [
     {
@@ -320,7 +320,7 @@
       "path": "/hehun/",
       "contentKey": "hehun",
       "title": "八字合婚排盤｜兩人命盤免費對照",
-      "description": "輸入兩人的出生年月日與時辰，當場並排排出兩副四柱：日支關係、五行互補、年差一眼看得到，完整合婚解讀在點題報告裡。",
+      "description": "看懂日支衝合、五行互補與年柱差在傳統合婚裡怎麼讀；雙人合盤工具請到 /hepan/ 免費排出兩張四柱盤。",
       "index": true,
       "canonical": "/hehun/",
       "navLabel": "合婚排盤",
@@ -369,6 +369,64 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/bazi/",
+      "contentKey": "bazi",
+      "title": "八字排盤｜免費四柱命盤線上排盤 — 命盤轉角 BaZiTurn",
+      "description": "輸入出生年月日與時辰（可標記時辰不詳），免費排出年、月、日、時四柱干支與五行，出生地可留空，按台灣 UTC+8 排盤。",
+      "index": true,
+      "canonical": "/bazi/",
+      "navLabel": "八字排盤",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hehun/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be0d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07",
+      "h1": "八字排盤",
+      "heroText": "免費排出你的四柱命盤：年、月、日、時四柱干支與五行分佈，當場顯示，可存檔核對。"
+    },
+    {
+      "path": "/hepan/",
+      "contentKey": "hepan",
+      "title": "八字合盤｜雙人命盤免費對照 — 命盤轉角 BaZiTurn",
+      "description": "兩個人的生辰分開輸入，免費排出兩張四柱盤，對照年支與日支六沖、五行互補與年差，並依你選的情境給討論卡與今晚可問的一句話。",
+      "index": true,
+      "canonical": "/hepan/",
+      "navLabel": "八字合盤",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hehun/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7086be0d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07",
+      "h1": "八字合盤",
+      "heroText": "把兩個人的生辰並排排出兩張四柱盤：年支與日支的六沖、五行互補與年差一目了然，再依情境給你可討論的話題。"
     }
   ],
   "nav": [
@@ -377,12 +435,12 @@
       "href": "/"
     },
     {
-      "label": "價格",
-      "href": "/pricing/"
+      "label": "八字排盤",
+      "href": "/bazi/"
     },
     {
-      "label": "聯絡我們",
-      "href": "/contact/"
+      "label": "八字合盤",
+      "href": "/hepan/"
     }
   ],
   "navGroups": [],
@@ -1577,7 +1635,11 @@
           "href": "/liunian/"
         },
         {
-          "label": "合婚排盤",
+          "label": "八字合盤",
+          "href": "/hepan/"
+        },
+        {
+          "label": "八字合婚（舊址，自動轉新址）",
           "href": "/hehun/"
         },
         {

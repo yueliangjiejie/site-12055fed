@@ -941,6 +941,12 @@ button.primary:hover,
   transform: translateY(-1px);
   cursor: pointer;
 }
+/* 朱红带（.band）上的次要按钮：底就是朱红，描边与文字必须用纸色，
+   不然 var(--background) 的红字落在红底上完全看不见；
+   悬停沿用上面的金色浅底（!important 规则），文字换墨色才读得出。 */
+.band .btn-ghost { color: var(--paper); border-color: var(--paper); }
+.band .btn-ghost:hover,
+.band .btn-ghost:focus-visible { color: #5a3b12; }
 .example-btn { min-height: 44px; }
 
 /* —— 2026-12 修复轮：内页标题层级、页长与留白、更多选项 —— */

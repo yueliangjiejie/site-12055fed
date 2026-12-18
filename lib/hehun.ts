@@ -11,6 +11,10 @@ import {
   type Wuxing,
 } from "./bazi";
 
+// Re-exported so consumers of this module (components/native/HepanTool.tsx)
+// can import the chart type beside computeHehun without reaching into ./bazi.
+export type { BaziResult };
+
 export type HehunErrorKey =
   | "baziErrYear" | "baziErrMonth" | "baziErrDay" | "baziErrDate"
   | "baziErrTime" | "baziErrTimeFormat";

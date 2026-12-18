@@ -251,7 +251,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   }
 
   /* —— 八字 —— */
-  const [b, setB] = useState({ y: "2000", m: "1", d: "1", t: "12:00", u: "no", p: "北京" });
+  const [b, setB] = useState({ y: "", m: "", d: "", t: "", u: "no", p: "" });
   const [baziShowErrors, setBaziShowErrors] = useState(false);
   const baziGaps: Array<{ id: string; label: string }> = [];
   if (!String(b.y).trim()) baziGaps.push({ id: "bazi-b-y", label: strings.labelYear });
@@ -289,6 +289,15 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     trackEvent("task_complete", { tool: "bazi-paipan" });
   }
 
+  // 結果核對後自願把這張盤帶入雙人合盤當第一人：只寫本機 sessionStorage，生辰不進網址。
+  const [carriedToHepan, setCarriedToHepan] = useState(false);
+  function carryToHepan() {
+    try {
+      window.sessionStorage.setItem("hepan-first-person", JSON.stringify({ y: b.y, m: b.m, d: b.d, t: b.u === "yes" ? "" : b.t }));
+      setCarriedToHepan(true);
+    } catch { /* 隱私模式等：靜默略過 */ }
+  }
+
   // 例盤一鍵載入：點首頁橫幅的示例盤（或手機端下方示例）即填入並排出這張盤。
   useEffect(() => {
     function loadExample(event: Event) {
@@ -320,26 +329,10 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 開啟工具即按已填好的預設值排出第一張盤，首屏就有真實結果；
-  // 自動執行不是訪客操作，不記埋點、不聚焦輸入框、不顯示錯誤態。
-  useEffect(() => {
-    const outcome = computeBazi({
-      year: intOrNull(b.y),
-      month: intOrNull(b.m),
-      day: intOrNull(b.d),
-      time: b.t,
-      hourUnknown: b.u === "yes",
-      place: b.p,
-    });
-    if (outcome.ok) {
-      setBaziResult(outcome.result);
-      setBaziState("success");
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+
 
   /* —— 紫微 —— */
-  const [z, setZ] = useState({ y: "2000", m: "1", d: "1", t: "12:00" });
+  const [z, setZ] = useState({ y: "", m: "", d: "", t: "" });
   const [ziweiState, setZiweiState] = useState<ToolState>("idle");
   const [ziweiResult, setZiweiResult] = useState<ZiweiResult | null>(null);
   const [ziweiError, setZiweiError] = useState("");
@@ -368,7 +361,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   }
 
   /* —— 合婚 —— */
-  const [pair, setPair] = useState({ ay: "2000", am: "1", ad: "1", at: "12:00", by: "1988", bm: "8", bd: "8", bt: "14:00" });
+  const [pair, setPair] = useState({ ay: "", am: "", ad: "", at: "", by: "", bm: "", bd: "", bt: "" });
   const [hehunState, setHehunState] = useState<ToolState>("idle");
   const [hehunResult, setHehunResult] = useState<HehunResult | null>(null);
   const [hehunError, setHehunError] = useState("");
@@ -623,7 +616,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </form>
               <div className="result-shell" data-tool-output aria-live="polite">
                 {baziState === "error" && baziError ? <p className="result-error" data-tool-error>{baziError}</p> : null}
-                {baziState === "success" && baziResult ? (<div id="bazi-result" data-shipsite-task-complete><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} /></div>) : null}
+                {baziState === "success" && baziResult ? (<div id="bazi-result" data-shipsite-task-complete><BaziChart result={baziResult} strings={strings} /><SaveChart fromId="bazi-result" tool="bazi-paipan" filename="bazi-pan.txt" label={strings.saveChart} />{carriedToHepan ? <p className="result-hint">已帶入為第一人——<a className="quiet-link" href="/hepan/">到雙人合盤核對</a>；生辰只存在這台裝置，不進網址。</p> : <button type="button" className="btn-ghost" onClick={carryToHepan}>自願帶入雙人合盤（第一人）</button>}</div>) : null}
                 {baziState === "idle" ? <p className="result-hint">{strings.beforeRunBazi}</p> : null}
               </div>
             </section>
