@@ -244,6 +244,8 @@ function validate(req: BaziRequest, requirePlace: boolean): BaziErrorKey | null 
   if (req.year < 1901 || req.year > 2050) return "baziErrRange";
   if (req.month < 1 || req.month > 12) return "baziErrMonth";
   if (req.day < 1 || req.day > 31) return "baziErrDay";
+  // 日溢出判定：大小月與平年閏日一律報錯，不得默算到另一日（如 02-30 → 03-02）。
+  if (req.day > new Date(Date.UTC(req.year, req.month, 0)).getUTCDate()) return "baziErrDate";
   if (!req.hourUnknown) {
     if (!parseClock(req.time)) {
       return req.time.trim() === "" ? "baziErrTime" : "baziErrTimeFormat";

@@ -2,7 +2,7 @@
   "title": "命盤轉角 BaZiTurn｜免費八字排盤與雙人合盤",
   "description": "免費免登入的八字排盤與雙人合盤：四柱、五行與六沖對照排在你自己的裝置上，看懂兩個人的相處方式，想清楚下一步。",
   "brandName": "命盤轉角 BaZiTurn",
-  "domain": "site-12055fed.shipsite-preview.dev",
+  "domain": "baziturn.com",
   "language": "zh-TW",
   "locales": [],
   "routes": [
@@ -441,6 +441,34 @@
     {
       "label": "八字合盤",
       "href": "/hepan/"
+    },
+    {
+      "label": "價格",
+      "href": "/pricing/"
+    },
+    {
+      "label": "子女緣",
+      "href": "/zinv-yuan/"
+    },
+    {
+      "label": "看複合",
+      "href": "/fuhe/"
+    },
+    {
+      "label": "排盤原理",
+      "href": "/methodology/"
+    },
+    {
+      "label": "犯太歲",
+      "href": "/taisui/"
+    },
+    {
+      "label": "流年運勢",
+      "href": "/liunian/"
+    },
+    {
+      "label": "紫微排盤",
+      "href": "/ziwei-paipan/"
     }
   ],
   "navGroups": [],
@@ -1602,49 +1630,16 @@
       "title": "排盤",
       "links": [
         {
-          "label": "首頁排盤",
+          "label": "首頁",
           "href": "/"
         },
         {
-          "label": "會員方案與價格",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "專題",
-      "links": [
-        {
-          "label": "子女緣",
-          "href": "/zinv-yuan/"
+          "label": "八字排盤",
+          "href": "/bazi/"
         },
         {
-          "label": "看複合",
-          "href": "/fuhe/"
-        },
-        {
-          "label": "排盤原理",
-          "href": "/methodology/"
-        },
-        {
-          "label": "犯太歲",
-          "href": "/taisui/"
-        },
-        {
-          "label": "流年運勢",
-          "href": "/liunian/"
-        },
-        {
-          "label": "八字合盤",
+          "label": "雙人合盤",
           "href": "/hepan/"
-        },
-        {
-          "label": "八字合婚（舊址，自動轉新址）",
-          "href": "/hehun/"
-        },
-        {
-          "label": "紫微排盤",
-          "href": "/ziwei-paipan/"
         }
       ]
     },
@@ -1678,15 +1673,17 @@
   "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站為獨立運營的排盤工具站，與任何命理機構或大師無關。",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },
   "analyticsTags": {
     "ga4": "G-5RHPMJFDHZ",
-    "plausible": { "src": "https://plausible.shipsolo.io/js/script.js", "domain": "baziturn.com" }
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "baziturn.com"
+    }
   },
   "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
 }

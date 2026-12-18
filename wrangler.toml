@@ -68,7 +68,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-784abaf6-6a6-site-12055fed.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://baziturn.com"
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_PROVIDER = "waffo"
 WAFFO_STORE_ID = "STO_6PMcrVSMOUSHOryGmtpYUg"

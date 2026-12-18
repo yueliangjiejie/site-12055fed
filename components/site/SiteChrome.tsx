@@ -17,6 +17,7 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
   const pathname = usePathname();
   const path = currentPath ?? (pathname || "/");
   const nav = config.nav ?? [];
+  const more = config.navMore ?? [];
   const link = (item: { label: string; href: string }, extra?: string) => (
     <a
       key={item.href + (extra ?? "")}
@@ -41,6 +42,14 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
         </a>
         <nav className="nav-group" aria-label="主導航">
           {nav.map((item) => link(item))}
+          {more.length > 0 && (
+            <details className="nav-more">
+              <summary>更多主題</summary>
+              <div className="menu-panel nav-more-panel">
+                {more.map((item) => link(item))}
+              </div>
+            </details>
+          )}
         </nav>
         <button
           type="button"
@@ -61,6 +70,7 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
       </div>
       <nav id="mobile-nav" className="menu-panel mobile-nav-panel" hidden={!open} aria-label="手機導航">
         {nav.map((item) => link(item, undefined))}
+        {more.map((item) => link(item, undefined))}
       </nav>
     </header>
   );

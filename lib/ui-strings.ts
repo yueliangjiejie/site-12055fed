@@ -12,7 +12,7 @@ const zhCN: UiStrings = {
   openMenu: "開啟選單",
   closeMenu: "關閉選單",
   footerHeading: "八字算命線上排盤",
-  footerBlurb: "排盤在你自己的裝置上用曆法算出，不用聯網；只有你主動點「生成點題報告」時，伺服器再把這張盤的結構化資料交給雲端模型撰寫解讀，寫完的報告只回到你自己的頁面，不用於訓練。免註冊、不計次數。",
+  footerBlurb: "免費排盤與合盤，生辰在你的裝置上計算。",
   footerRights: "獨立運營的排盤工具站，與任何命理機構或大師無關。",
   scrollTop: "回到頂部",
 
