@@ -127,10 +127,10 @@ export function computeHehun(a: BaziRequest, b: BaziRequest): HehunOutcome {
   const ageSentence = ageGap === 0
     ? "兩人同年出生，年柱相同，成長年代一致，話題與回憶容易對上。"
     : ageGap % 12 === 0
-      ? `兩人相差 ${ageGap} 歲、同生肖（年支相同）：命理上不算沖，成長年代不同但年柱呼應。`
+      ? `兩人相差${ageGap}歲、同生肖（年支相同）：命理上不算沖，成長年代不同但年柱呼應。`
       : ageGap % 12 === 6
-        ? `兩人相差 ${ageGap} 歲、生肖相對（年支六沖）：命理上主家庭背景差異較大，屬實際相處要留意的範圍。`
-        : `兩人相差 ${ageGap} 歲，年支${aYearZhi === bYearZhi ? "相同" : "非對沖"}，成長背景差異屬一般範圍。`;
+        ? `兩人相差${ageGap}歲、生肖相對（年支六沖）：命理上主家庭背景差異較大，屬實際相處要留意的範圍。`
+        : `兩人相差${ageGap}歲，年支${aYearZhi === bYearZhi ? "相同" : "非對沖"}，成長背景差異屬一般範圍。`;
 
   const aDay = aChart.chart.pillars.day.label;
   const bDay = bChart.chart.pillars.day.label;
@@ -149,7 +149,7 @@ export function computeHehun(a: BaziRequest, b: BaziRequest): HehunOutcome {
       a: { label: "第一人", chart: aChart.chart },
       b: { label: "第二人", chart: bChart.chart },
       ageGap,
-      ageGapText: `兩人相差 ${ageGap} 歲`,
+      ageGapText: `兩人相差${ageGap}歲`,
       yearClashText,
       yearClashFound: yearClash != null,
       dayClashText,

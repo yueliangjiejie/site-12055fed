@@ -1,6 +1,6 @@
 // The site's measurement (platform-owned, the measurement kit: the builder rewrites this file, lib/shipsite-steps.ts,
 // lib/shipsite-funnel.js and components/SiteEvents.tsx on every build, so an edit here never ships). Owner 2026-12-10:
-// 「所有的資料上報有效性和準確性，看看是否需要最佳化成機制」: every site re-wrote this helper from prose, and each drifted (a
+// 「所有的数据上报有效性和准确性，看看是否需要优化成机制」: every site re-wrote this helper from prose, and each drifted (a
 // wrong body, no page_view, task_start on load, aliases, double fires, no paywall event). The kit reports what the
 // platform can see itself, so a site cannot forget it:
 //   - page_view on every page (entrance, referrer host and utm_source on a visit's first page);

@@ -1,14 +1,14 @@
 // The page's layout kit (platform-owned: the builder rewrites this file and app/frame.css from the template on every
-// build, so an edit here never ships). Owner, 2026-12-10: "把UI和排版做的歸整一點…設計可以看看開源方案是怎麼做的，既不要模板感，
-// 又不要亂排版…把基建打好。尤其是pc端". The geometry is the platform's: widths, the page's lines, the spacing and type scale,
+// build, so an edit here never ships). Owner, 2026-12-10: "把UI和排版做的归整一点…设计可以看看开源方案是怎么做的，既不要模板感，
+// 又不要乱排版…把基建打好。尤其是pc端". The geometry is the platform's: widths, the page's lines, the spacing and type scale,
 // breakpoints and control sizes live in app/frame.css, and these components render its classes and nothing else. The
 // look is the site's: colour, fonts, radius, imagery, motion and every page's composition (which sections, in what
 // order, which get a band, Sidebar or Switcher or Grid) come from its own stylesheet and markup.
 //
 //   - HeroTool: the home's and a tool page's first screen and the first block under the header. It takes two things:
 //     the H1, one compact line that reads as the tool's title, and the tool, large and centred on the feature line,
-//     filling the first screen at 1440 and on a phone. Owner, 2026-12-11, on BPM Finder: 「工具要保持極致的簡潔，極致的大，
-//     上面不要放亂七八糟的文字，首屏應該儘快出現，SEO文字放在工具下方做好排版」 (and 12-10: 「工具要簡單、大方、專注、聚焦」,
+//     filling the first screen at 1440 and on a phone. Owner, 2026-12-11, on BPM Finder: 「工具要保持极致的简洁，极致的大，
+//     上面不要放乱七八糟的文字，首屏应该尽快出现，SEO文字放在工具下方做好排版」 (and 12-10: 「工具要简单、大方、专注、聚焦」,
 //     Pomofocus ~8M visits, the plainest first screen of three timers). Nothing else sits above the tool: the short
 //     answer or intro is `intro`, rendered right under the tool on the content line, and explanation, FAQ, links and
 //     the rest of the SEO copy are Sections below it. A sentence, eyebrow, badge or picture written into the head
@@ -112,7 +112,7 @@ export type ToolFrameProps = ToolFrameBase & (
   | {
       /** The settings most visitors leave alone: folded in one closed <details> after the tool's content. */
       options: ReactNode;
-      /** The fold's label in the page's language ("More options", "Plus d'options", "更多選項"): required, the kit has no default. */
+      /** The fold's label in the page's language ("More options", "Plus d'options", "更多选项"): required, the kit has no default. */
       optionsLabel: string;
     }
 );
