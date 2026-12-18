@@ -27,7 +27,7 @@ export default function BaziPage({ content, config }: { content: PageContent; co
         </div>
       </div>
       <main id="main" className="page-ground">
-        <PaipanTool strings={strings} />
+        <PaipanTool strings={strings} only />
         <article className="container topic-layout">
           <div className="topic-prose">
             {sections.map((section) => (

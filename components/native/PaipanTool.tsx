@@ -215,8 +215,8 @@ const BAZI_FIELD_NAMES: Record<string, string> = {
   "bazi-b-p": "出生地",
 };
 
-export default function PaipanTool({ strings, middleHead, phoneExample }: {
-  strings: UiStrings; middleHead?: ReactNode; phoneExample?: ReactNode;
+export default function PaipanTool({ strings, middleHead, phoneExample, only = false }: {
+  strings: UiStrings; middleHead?: ReactNode; phoneExample?: ReactNode; only?: boolean;
 }) {
   const [mode, setMode] = useState<"bazi" | "ziwei" | "hehun">("bazi");
 
@@ -266,7 +266,6 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     ["bazi-b-m", b.m.trim() === ""],
     ["bazi-b-d", b.d.trim() === ""],
     ["bazi-b-t", b.u !== "yes" && b.t.trim() === ""],
-    ["bazi-b-p", b.p.trim() === ""],
   ].find(([, missing]) => missing)?.[0];
 
   function runBazi(event: FormEvent) {
@@ -276,7 +275,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     const outcome = computeBazi({
       year: intOrNull(b.y), month: intOrNull(b.m), day: intOrNull(b.d),
       time: b.t, hourUnknown: b.u === "yes", place: b.p,
-    });
+    }, { requirePlace: false });
     if (!outcome.ok) {
       setBaziState("error");
       setBaziResult(null);
@@ -293,7 +292,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   const [carriedToHepan, setCarriedToHepan] = useState(false);
   function carryToHepan() {
     try {
-      window.sessionStorage.setItem("hepan-first-person", JSON.stringify({ y: b.y, m: b.m, d: b.d, t: b.u === "yes" ? "" : b.t }));
+      window.sessionStorage.setItem("hepan-first-person", JSON.stringify({ y: b.y, m: b.m, d: b.d, t: b.u === "yes" ? "" : b.t, p: b.p }));
       setCarriedToHepan(true);
     } catch { /* 隱私模式等：靜默略過 */ }
   }
@@ -435,7 +434,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     const chart = computeBazi({
       year: intOrNull(b.y), month: intOrNull(b.m), day: intOrNull(b.d),
       time: b.t, hourUnknown: b.u === "yes", place: b.p,
-    });
+    }, { requirePlace: false });
     if (!chart.ok) {
       setDianbaState("error");
       setDianbaMessage(strings[ERR_TEXT[chart.error]] ?? strings.dianbaFailed);
@@ -532,14 +531,16 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     <>
       <section className="container tool-section" id="paipan" aria-label={strings.toolCardTitle}>
         <div className="tool-card">
-          <div className="mode-tabs" role="group" aria-label={strings.modeTablist}>
-            {tab("bazi", strings.modeBazi)}
-            {tab("ziwei", strings.modeZiwei)}
-            {tab("hehun", strings.modeHehun)}
-          </div>
+          {only ? null : (
+            <div className="mode-tabs" role="group" aria-label={strings.modeTablist}>
+              {tab("bazi", strings.modeBazi)}
+              {tab("ziwei", strings.modeZiwei)}
+              {tab("hehun", strings.modeHehun)}
+            </div>
+          )}
 
           {/* —— 八字排盤 —— */}
-          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-labelledby={tabIds.bazi} hidden={mode !== "bazi"}>
+          <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-label={strings.modeBazi} hidden={only ? false : mode !== "bazi"}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
               <form
                 id="bazi-form"
@@ -622,6 +623,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
             </section>
           </div>
 
+          {only ? null : (
+          <>
           {/* —— 紫微斗數 —— */}
           <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="group" aria-labelledby={tabIds.ziwei} hidden={mode !== "ziwei"}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
@@ -725,10 +728,12 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
               </div>
             </section>
           </div>
+          </>
+          )}
         </div>
         <p className="privacy-strip">{strings.privacyNote}</p>
         {/* 示例與授權說明移到排盤卡下方：首屏只留輸入、開始與「更多選項」。 */}
-        {mode === "bazi" ? (
+        {only ? null : mode === "bazi" ? (
           <div className="example-row">
             <button type="button" className="btn-ghost example-btn" data-shipsite-example
               onClick={() => {
@@ -771,6 +776,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 
       {middleHead}
 
+      {only ? null : (
       <section id="dianba" className="container" aria-label={strings.dianbaTitle} style={{ paddingBottom: "clamp(44px, 6vw, 84px)" }}>
         <div data-instrument="dianba-report">
           <section className="capability dianba-card" data-capability="dianba-report" data-operation="tool-spec" data-state={dianbaState}>
@@ -848,6 +854,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </section>
         </div>
       </section>
+      )}
     </>
   );
 }

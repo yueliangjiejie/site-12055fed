@@ -5,7 +5,8 @@
 // 討論卡可一鍵複製，內容只有盤面對照與提問，不含任何個資。
 // 分清命理參考與現實提問：不用分數、不判斷要不要結婚或分手。
 import { useEffect, useState, type FormEvent } from "react";
-import { computeHehun, type BaziResult, type HehunErrorKey, type HehunResult } from "@/lib/hehun";
+import { computeHehun, type HehunErrorKey, type HehunResult } from "@/lib/hehun";
+import type { BaziResult } from "@/lib/bazi";
 import type { UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/track";
 
@@ -62,8 +63,8 @@ const SCENARIOS: Record<string, { label: string; card: string[]; question: strin
 };
 
 export default function HepanTool({ strings }: { strings: UiStrings }) {
-  const [a, setA] = useState({ y: "", m: "", d: "", t: "" });
-  const [b, setB] = useState({ y: "", m: "", d: "", t: "" });
+  const [a, setA] = useState({ y: "", m: "", d: "", t: "", p: "" });
+  const [b, setB] = useState({ y: "", m: "", d: "", t: "", p: "" });
   const [scenario, setScenario] = useState<keyof typeof SCENARIOS>("home");
   const [state, setState] = useState<ToolState>("idle");
   const [result, setResult] = useState<HehunResult | null>(null);
@@ -78,9 +79,11 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
     try {
       const raw = window.sessionStorage.getItem("hepan-first-person");
       if (!raw) return;
-      const saved = JSON.parse(raw) as { y?: string; m?: string; d?: string; t?: string };
+      const saved = JSON.parse(raw) as { y?: string; m?: string; d?: string; t?: string; p?: string };
+      // 讀完立即清掉：帶入只發生一次，重新整理回到空白表單（要再帶入就回 /bazi/ 再點）。
+      window.sessionStorage.removeItem("hepan-first-person");
       if (saved && (saved.y || saved.m || saved.d)) {
-        setA({ y: saved.y ?? "", m: saved.m ?? "", d: saved.d ?? "", t: saved.t ?? "" });
+        setA({ y: saved.y ?? "", m: saved.m ?? "", d: saved.d ?? "", t: saved.t ?? "", p: saved.p ?? "" });
         setCarried(true);
       }
     } catch {
@@ -116,11 +119,19 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
             <span className="pillar-tile gan">{chart.pillars.day.gan}</span>
             <span className="pillar-tile zhi">{chart.pillars.day.zhi}</span>
           </div>
-          <div className="pillar">
-            <span className="pillar-role">{strings.pillarHour}</span>
-            <span className="pillar-tile gan">{chart.pillars.hour?.gan ?? "—"}</span>
-            <span className="pillar-tile zhi">{chart.pillars.hour?.zhi ?? "—"}</span>
-          </div>
+          {chart.pillars.hour ? (
+            <div className="pillar">
+              <span className="pillar-role">{strings.pillarHour}</span>
+              <span className="pillar-tile gan">{chart.pillars.hour.gan}</span>
+              <span className="pillar-tile zhi">{chart.pillars.hour.zhi}</span>
+            </div>
+          ) : (
+            <div className="pillar" data-hour-unknown="true">
+              <span className="pillar-role">{strings.pillarHour}</span>
+              <span className="pillar-tile pillar-unknown-note">
+                時辰未填：依命理慣例不列時柱，其餘三柱照常對照。
+              </span>            </div>
+          )}
         </div>
       </div>
     );
@@ -136,8 +147,8 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
       document.getElementById(gaps[0].id)?.focus();
       return;
     }
-    const mk = (v: { y: string; m: string; d: string; t: string }) => ({
-      year: intOrNull(v.y), month: intOrNull(v.m), day: intOrNull(v.d), time: v.t, hourUnknown: false, place: "",
+    const mk = (v: { y: string; m: string; d: string; t: string; p: string }) => ({
+      year: intOrNull(v.y), month: intOrNull(v.m), day: intOrNull(v.d), time: v.t, hourUnknown: !v.t.trim(), place: v.p,
     });
     const outcome = computeHehun(mk(a), mk(b));
     if (!outcome.ok) {
@@ -169,8 +180,8 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
   }
 
   const personFields = (
-    v: { y: string; m: string; d: string; t: string },
-    set: (next: { y: string; m: string; d: string; t: string }) => void,
+    v: { y: string; m: string; d: string; t: string; p: string },
+    set: (next: { y: string; m: string; d: string; t: string; p: string }) => void,
     prefix: string,
     group: string,
   ) => (
@@ -192,6 +203,7 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
         <div className="field">
           <label htmlFor={`${prefix}-t`}>{strings.labelTime}</label>
           <input id={`${prefix}-t`} className="text-input" data-tool-input={`${prefix === "hehun-a" ? "a" : "b"}-t`} type="text" inputMode="numeric" placeholder={strings.phTime} value={v.t} onChange={(e) => set({ ...v, t: e.target.value })} />
+          <span className="hint">可留空：時辰不詳時不列時柱，其餘三柱照常對照。</span>
         </div>
       </div>
     </div>
@@ -206,7 +218,14 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
             排盤在你自己的裝置上用曆法算出，不用聯網；生辰不進網址、不上傳。
           </p>
           {carried ? (
-            <p className="hint">已帶入你在八字排盤頁核對過的生辰（只存在這台裝置），可直接改任一格再算。</p>
+            <div className="dianba-row" data-hepan-carried>
+              <p className="hint">已帶入你在八字排盤頁核對過的生辰（只存在這台裝置），可直接改任一格再算。</p>
+              <div className="capability-actions">
+                <button type="button" className="btn-ghost" onClick={() => { setA({ y: "", m: "", d: "", t: "", p: "" }); setB({ y: "", m: "", d: "", t: "", p: "" }); setCarried(false); }}>
+                  清空帶入
+                </button>
+              </div>
+            </div>
           ) : null}
           <form id="hehun-form" noValidate onSubmit={runHehun}>
             <fieldset className="group-pair">

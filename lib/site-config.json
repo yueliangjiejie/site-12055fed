@@ -321,11 +321,11 @@
       "contentKey": "hehun",
       "title": "八字合婚排盤｜兩人命盤免費對照",
       "description": "看懂日支衝合、五行互補與年柱差在傳統合婚裡怎麼讀；雙人合盤工具請到 /hepan/ 免費排出兩張四柱盤。",
-      "index": true,
+      "index": false,
       "canonical": "/hehun/",
       "navLabel": "合婚排盤",
       "routeArchetype": "article_guide",
-      "indexPolicy": "index",
+      "indexPolicy": "noindex",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/hehun/",
       "coverageMode": "inherited_template",
@@ -1685,11 +1685,7 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-5RHPMJFDHZ",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "baziturn.com"
-    }
+    "ga4": "G-5RHPMJFDHZ"
   },
   "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
 }

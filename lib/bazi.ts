@@ -114,11 +114,12 @@ export function trueSolarMinutes(
 ): CorrectedClock {
     const lonCorr = longitude != null ? (longitude - 120) * 4 : 0;
   const eot = equationOfTimeMinutes(year, month, day);
-  const total = clockMinutes + lonCorr + eot;
+  // 先成整數分鐘：曆法庫只收整數時分，小數分鐘會誤觸發「這個日期不存在」。
+  // 取整後再判跨日（如 23:59:48 → 1440 → 次日 00:00；00:00:12 → 0，不誤跨日）。
+  const total = Math.round(clockMinutes + lonCorr + eot);
   let dayShift = 0;
   let minutes = total;
-  if (total < 0) { minutes = total + 1440; dayShift = -1; }
-  else if (total >= 1440) { minutes = total - 1440; dayShift = 1; }
+  if (total < 0) { minutes = total + 1440; dayShift = -1; } else if (total >= 1440) { minutes = total - 1440; dayShift = 1; }
   return { minutes, dayShift, dstApplied: false };
 }
 
@@ -276,9 +277,14 @@ function rawChart(req: BaziRequest, requirePlace: boolean): { ok: true; chart: C
   const clockMinutes = hour * 60 + minute;
   const corrected = trueSolarMinutes(req.year!, req.month!, req.day!, clockMinutes, place.longitude);
 
-  // 2) 換算日期（跨日時前進/後退一天）。
-  let solar = Solar.fromYmd(req.year!, req.month!, req.day!);
-  if (corrected.dayShift !== 0) solar = solar.nextDay(corrected.dayShift);
+  // 2) 換算日期（跨日時前進/後退一天）。真正的無效日期（如 2 月 30 日）在此擋回 baziErrDate。
+  let solar: Solar;
+  try {
+    solar = Solar.fromYmd(req.year!, req.month!, req.day!);
+    if (corrected.dayShift !== 0) solar = solar.nextDay(corrected.dayShift);
+  } catch {
+    return { ok: false, error: "baziErrDate" };
+  }
   let lunar = solar.getLunar();
 
   try {

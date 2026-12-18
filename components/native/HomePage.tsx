@@ -1,13 +1,12 @@
 // 首頁 —— 感情合盤主題：「看懂兩個人的相處方式」，口號「看懂命盤，想清楚下一步。」
 // 主按鈕「開始雙人合盤」直達 /hepan/，次按鈕「先看自己的命盤」到 /bazi/；
-// 給可讀的婚前對話範例與免費範圍說明；排盤工具（八字／紫微／點題報告）在頁面下方。
+// 給可讀的婚前對話範例與免費範圍說明；排盤工具不在首頁：主入口 /hepan/，單人次入口 /bazi/。
 // 免費免登入：沒有會員、訂閱與收費入口。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/rich";
-import PaipanTool from "./PaipanTool";
 
 export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language ?? "zh");
@@ -36,7 +35,6 @@ export default function HomePage({ content, config }: { content: PageContent; co
         </div>
       </div>
       <main id="main" className="page-ground">
-        <PaipanTool strings={strings} />
         <article className="container topic-layout">
           <div className="topic-prose">
             {sections.map((section) => (

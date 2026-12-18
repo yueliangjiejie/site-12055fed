@@ -82,6 +82,7 @@ a { color: inherit; }
 .example-figure { margin: 0; }
 .example-chart { display: flex; gap: 10px; justify-content: center; }
 .pillar { display: grid; gap: 6px; justify-items: center; min-width: 62px; }
+.pillar-unknown-note { font-size: 12px; color: var(--ink-quiet); line-height: 1.4; max-width: 130px; text-align: center; }
 .pillar-role { font-size: 13px; letter-spacing: 0.02em; }
 .pillar-tile { width: 52px; height: 52px; display: grid; place-items: center; font-family: var(--font-serif, "Noto Serif SC", serif); font-size: 26px; font-weight: 700; border-radius: 10px; }
 .pillar-tile.gan { background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--ink); }
