@@ -59,12 +59,21 @@ export default function TopicPage({
                       </p>
                     ))
                 ) : null}
+                {section.flow?.length ? (
+                  <ol className="flow-diagram">
+                    {section.flow.map((step, index) => (
+                      <li key={step.slice(0, 16)}>
+                        <span className="flow-step-index" aria-hidden="true">{index + 1}</span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
                 {section.items?.length ? (
                   <ul className="topic-list">
                     {section.items.map((item) => (
                       <li key={item.title ?? item.body}>
-                        {item.title ? <strong>{item.title}</strong> : null}
-                        {item.title ? " " : null}
+                        {item.title ? <strong className="topic-item-title">{item.title}</strong> : null}
                         <RichText text={item.body} />
                       </li>
                     ))}

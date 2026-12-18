@@ -91,13 +91,43 @@ export default function PricingPage({
             <div className="container">
               <h2 id={marketPrice.id}>{marketPrice.title}</h2>
               <p className="section-body"><RichText text={marketPrice.body} /></p>
-              <ul className="topic-list">
-                {marketPrice.items?.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong> <RichText text={item.body} />
-                  </li>
-                ))}
-              </ul>
+              {marketPrice.table ? (
+                <div className="table-wrap">
+                  <table>
+                    {marketPrice.table.caption ? (
+                      <caption>{marketPrice.table.caption}</caption>
+                    ) : null}
+                    <thead>
+                      <tr>
+                        {marketPrice.table.columns.map((column) => (
+                          <th key={column} scope="col">{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {marketPrice.table.rows.map((row, index) => (
+                        <tr key={`${marketPrice.id}-${index}`}>
+                          {row.cells.map((cell, cellIndex) =>
+                            cellIndex === 0 ? (
+                              <th key={cellIndex} scope="row">{cell}</th>
+                            ) : (
+                              <td key={cellIndex}><RichText text={cell} /></td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <ul className="topic-list">
+                  {marketPrice.items?.map((item) => (
+                    <li key={item.title}>
+                      <strong className="topic-item-title">{item.title}</strong> <RichText text={item.body} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </section>
         ) : null}
@@ -109,7 +139,7 @@ export default function PricingPage({
               <ul className="topic-list">
                 {ourPrice.items?.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong> <RichText text={item.body} />
+                    <strong className="topic-item-title">{item.title}</strong> <RichText text={item.body} />
                   </li>
                 ))}
               </ul>

@@ -47,8 +47,7 @@ export default function BaziPage({ content, config }: { content: PageContent; co
                   <ul className="topic-list">
                     {section.items.map((item) => (
                       <li key={item.title ?? item.body}>
-                        {item.title ? <strong>{item.title}</strong> : null}
-                        {item.title ? " " : null}
+                        {item.title ? <strong className="topic-item-title">{item.title}</strong> : null}
                         <RichText text={item.body} />
                       </li>
                     ))}

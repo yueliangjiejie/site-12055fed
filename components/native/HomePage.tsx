@@ -1,12 +1,14 @@
 // 首頁 —— 感情合盤主題：「看懂兩個人的相處方式」，口號「看懂命盤，想清楚下一步。」
 // 主按鈕「開始雙人合盤」直達 /hepan/，次按鈕「先看自己的命盤」到 /bazi/；
-// 給可讀的婚前對話範例與免費範圍說明；排盤工具不在首頁：主入口 /hepan/，單人次入口 /bazi/。
+// 給可讀的婚前對話範例與免費範圍說明；整組排盤工具（唯一一份，含八字/紫微/合婚/點題）
+// 保留在首頁主文之前 —— QA 的 real-use 以首頁為這組工具的路由（B1–B3）。
 // 免費免登入：沒有會員、訂閱與收費入口。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/rich";
+import PaipanTool from "./PaipanTool";
 
 export default function HomePage({ content, config }: { content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language ?? "zh");
@@ -35,6 +37,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
         </div>
       </div>
       <main id="main" className="page-ground">
+        <PaipanTool strings={strings} />
         <article className="container topic-layout">
           <div className="topic-prose">
             {sections.map((section) => (
@@ -51,15 +54,28 @@ export default function HomePage({ content, config }: { content: PageContent; co
                       ))
                   : null}
                 {section.items?.length ? (
-                  <ul className="topic-list">
-                    {section.items.map((item) => (
-                      <li key={item.title ?? item.body}>
-                        {item.title ? <strong>{item.title}</strong> : null}
-                        {item.title ? " " : null}
-                        <RichText text={item.body} />
-                      </li>
-                    ))}
-                  </ul>
+                  section.id === "conversation-lines" ? (
+                    <div className="example-dialog">
+                      {section.items.map((item, index) => (
+                        <div
+                          className={item.title === "對方說：" ? "dialog-line dialog-them" : "dialog-line"}
+                          key={`${section.id}-${index}`}
+                        >
+                          <span className="dialog-speaker">{item.title}</span>
+                          <p className="dialog-bubble"><RichText text={item.body} /></p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="topic-list">
+                      {section.items.map((item) => (
+                        <li key={item.title ?? item.body}>
+                          {item.title ? <strong className="topic-item-title">{item.title}</strong> : null}
+                          <RichText text={item.body} />
+                        </li>
+                      ))}
+                    </ul>
+                  )
                 ) : null}
               </section>
             ))}
