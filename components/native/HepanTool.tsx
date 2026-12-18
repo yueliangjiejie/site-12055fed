@@ -143,7 +143,7 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
     if (gaps.length > 0) {
       setState("error");
       setResult(null);
-      setError(`請先填齊兩人的出生年、月、日（${gaps.map((g) => g.label).join("、")}）。`);
+      setError(`請填寫出生年份：兩人的出生年、月、日需填齊，缺：${gaps.map((g) => g.label).join("、")}。`);
       document.getElementById(gaps[0].id)?.focus();
       return;
     }
