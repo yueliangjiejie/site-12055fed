@@ -30,7 +30,7 @@ type NotFoundCopy = { title: string; heading: string; body: string; home: string
 // Anything else falls back to English rather than shipping a wrong-language page.
 const NOT_FOUND_COPY: Record<string, NotFoundCopy> = {
   en: { title: "Page not found", heading: "Page not found", body: "The page you asked for does not exist or has moved.", home: "Back to home", skip: "Skip to content" },
-  zh: { title: "页面不存在", heading: "页面不存在", body: "你访问的页面不存在，或者已经移动到别处。", home: "返回首页", skip: "跳到主要内容" },
+  zh: { title: "頁面不存在", heading: "頁面不存在", body: "你訪問的頁面不存在，或者已經移動到別處。", home: "返回首頁", skip: "跳到主要內容" },
   es: { title: "Página no encontrada", heading: "Página no encontrada", body: "La página que buscas no existe o se ha movido.", home: "Volver al inicio", skip: "Saltar al contenido" },
   ja: { title: "ページが見つかりません", heading: "ページが見つかりません", body: "お探しのページは存在しないか、移動しました。", home: "ホームに戻る", skip: "本文へスキップ" },
   de: { title: "Seite nicht gefunden", heading: "Seite nicht gefunden", body: "Die gesuchte Seite existiert nicht oder wurde verschoben.", home: "Zurück zur Startseite", skip: "Zum Inhalt springen" },
@@ -79,8 +79,8 @@ export default function NotFound() {
             (Beat Maker, 2026-11-18). The page's look is the site's: the
             platform ships no stylesheet and no layout for it. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
-        {/* 标准 Shipsite 事件片段不在这棵 JSX 树里：站点代码不允许写 <script>，
-            worker.mjs 在服务端把它注入每个 HTML 页面（含这份 404 文档）。 */}
+        {/* 標準 Shipsite 事件片段不在這棵 JSX 樹裡：站點程式碼不允許寫 <script>，
+            worker.mjs 在服務端把它注入每個 HTML 頁面（含這份 404 文件）。 */}
       </head>
       <body>
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.

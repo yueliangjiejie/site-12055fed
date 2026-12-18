@@ -1,6 +1,6 @@
 "use client";
-// 全站页眉与页脚：品牌印记 + 导航（含手机菜单）+ 页脚三组链接与小字。
-// 文案全部来自 ui-strings 与 config（作为 props 传入，这里不 import site-config）。
+// 全站頁首與頁尾：品牌印記 + 導航（含手機選單）+ 頁尾三組連結與小字。
+// 文案全部來自 ui-strings 與 config（作為 props 傳入，這裡不 import site-config）。
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
@@ -13,7 +13,7 @@ function samePath(a: string, b: string): boolean {
 
 export function SiteHeader({ config, strings, currentPath }: { config: SiteConfig; strings: UiStrings; currentPath?: string }) {
   const [open, setOpen] = useState(false);
-  // 当前路径由 usePathname 得出；currentPath 仅作可选覆盖（如平台壳组件传入）。
+  // 當前路徑由 usePathname 得出；currentPath 僅作可選覆蓋（如平臺殼元件傳入）。
   const pathname = usePathname();
   const path = currentPath ?? (pathname || "/");
   const nav = config.nav ?? [];
@@ -39,7 +39,7 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
           <img src={config.brandLogo ?? undefined} alt="" width={30} height={30} />
           {config.brandName}
         </a>
-        <nav className="nav-group" aria-label="主导航">
+        <nav className="nav-group" aria-label="主導航">
           {nav.map((item) => link(item))}
         </nav>
         <button
@@ -59,7 +59,7 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
           </svg>
         </button>
       </div>
-      <nav id="mobile-nav" className="menu-panel mobile-nav-panel" hidden={!open} aria-label="手机导航">
+      <nav id="mobile-nav" className="menu-panel mobile-nav-panel" hidden={!open} aria-label="手機導航">
         {nav.map((item) => link(item, undefined))}
       </nav>
     </header>
@@ -94,7 +94,7 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; path?: str
         <div className="footer-small">
           <span>© {year} {config.brandName}</span>
           <span>{config.footerNote || strings.footerRights}</span>
-          <a className="footer-credit" href="https://shipsite.ai" rel="noopener">由 ShipSite 构建</a>
+          <a className="footer-credit" href="https://shipsite.ai" rel="noopener">由 ShipSite 構建</a>
         </div>
       </div>
     </footer>

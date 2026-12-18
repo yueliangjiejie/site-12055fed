@@ -1,8 +1,8 @@
-// 点题报告 PDF 下载：把已生成的报告文本在浏览器本地排版为真正的 application/pdf 文件。
-// 零网络请求：中文字体在构建期从 Noto Sans SC（OFL）子集化后内嵌进包里
+// 點題報告 PDF 下載：把已生成的報告文本在瀏覽器本地排版為真正的 application/pdf 檔案。
+// 零網路請求：中文字型在構建期從 Noto Sans SC（OFL）子集化後內嵌進包裡
 // （scripts/build-pdf-font.mjs 生成的 lib/pdf-font-data.ts），排版用 pdf-lib；
-// 点击「下载 PDF 报告」后拼好 Blob 直接触发浏览器下载，不经过任何服务器。
-// 同一张盘 + 同一题 → 同样的文本 → 字节一致的 PDF（日期元数据固定，不取当前时间）。
+// 點選「下載 PDF 報告」後拼好 Blob 直接觸發瀏覽器下載，不經過任何伺服器。
+// 同一張盤 + 同一題 → 同樣的文本 → 位元組一致的 PDF（日期後設資料固定，不取當前時間）。
 import { PDFDocument, rgb, type PDFPage } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { PDF_FONT_BASE64, PDF_FONT_COVERED_CHARS } from "./pdf-font-data";
@@ -14,7 +14,7 @@ export interface PdfReport {
   sourceNote: string;
 }
 
-// A4 纵向（单位：磅）。
+// A4 縱向（單位：磅）。
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
 const MARGIN_X = 56;
@@ -27,14 +27,14 @@ const NOTE_SIZE = 10;
 const INK = rgb(0.16, 0.14, 0.12);
 const MUTED = rgb(0.45, 0.42, 0.38);
 
-// 行首禁排（标点不落到行首）、行尾禁排（开引号开括号不留在行尾）。
+// 行首禁排（標點不落到行首）、行尾禁排（開引號開括號不留在行尾）。
 const NO_LINE_START = new Set("，。、；：！？」』）〉》】〕”’…%~".split(""));
 const NO_LINE_END = new Set("「『（〈《【〔“‘".split(""));
 
 const COVERED = new Set([...PDF_FONT_COVERED_CHARS]);
 const FALLBACK = COVERED.has("·") ? "·" : "-";
 
-/** PDF 只画内嵌字体里有的字形：字集外的字（例如访客手输的生僻地名）换成「·」，不静默丢字。 */
+/** PDF 只畫內嵌字型裡有的字形：字集外的字（例如訪客手輸的生僻地名）換成「·」，不靜默丟字。 */
 function toDrawable(text: string): string {
   let out = "";
   for (const ch of text.replace(/[\r\n\t]+/g, " ")) {
@@ -56,7 +56,7 @@ function fontBytes(): Uint8Array {
   return fontBytesCache;
 }
 
-/** 逐字排宽换行，带基本的中文避头尾：标点悬挂行尾，开引号带到下一行。 */
+/** 逐字排寬換行，帶基本的中文避頭尾：標點懸掛行尾，開引號帶到下一行。 */
 function wrapText(
   text: string,
   widthOf: (s: string) => number,
@@ -91,13 +91,13 @@ function wrapText(
   return lines;
 }
 
-/** 生成报告 PDF 的字节（application/pdf）。内容 = 报告标题 + 逐段正文 + 来源说明。 */
+/** 生成報告 PDF 的位元組（application/pdf）。內容 = 報告標題 + 逐段正文 + 來源說明。 */
 export async function buildReportPdf(report: PdfReport): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const font = await doc.embedFont(fontBytes(), { subset: false });
 
-  const title = toDrawable(report.title) || "点题报告";
+  const title = toDrawable(report.title) || "點題報告";
   const contentW = PAGE_W - MARGIN_X * 2;
   const widthAt = (s: string, size: number) => font.widthOfTextAtSize(s, size);
 
@@ -143,7 +143,7 @@ export async function buildReportPdf(report: PdfReport): Promise<Uint8Array> {
 
   const total = pages.length;
   for (let i = 0; i < total; i += 1) {
-    const label = toDrawable(`第 ${i + 1} 页 / 共 ${total} 页`);
+    const label = toDrawable(`第 ${i + 1} 頁 / 共 ${total} 頁`);
     const labelW = widthAt(label, 9);
     pages[i].drawText(label, {
       x: (PAGE_W - labelW) / 2,
@@ -154,10 +154,10 @@ export async function buildReportPdf(report: PdfReport): Promise<Uint8Array> {
     });
   }
 
-  // 元数据固定，不取当前时间：同一盘同一题导出的 PDF 字节一致。
+  // 後設資料固定，不取當前時間：同一盤同一題匯出的 PDF 位元組一致。
   doc.setTitle(report.title);
-  doc.setSubject("点题报告");
-  doc.setCreator("八字算命在线排盘");
+  doc.setSubject("點題報告");
+  doc.setCreator("八字算命線上排盤");
   doc.setProducer("pdf-lib");
   const fixed = new Date(Date.UTC(2026, 0, 1, 0, 0, 0));
   doc.setCreationDate(fixed);
@@ -166,7 +166,7 @@ export async function buildReportPdf(report: PdfReport): Promise<Uint8Array> {
   return doc.save();
 }
 
-/** 把报告排版成 PDF 并触发浏览器下载（Blob + <a download>，无服务器参与）。 */
+/** 把報告排版成 PDF 並觸發瀏覽器下載（Blob + <a download>，無伺服器參與）。 */
 export async function downloadReportPdf(report: PdfReport): Promise<void> {
   const bytes = await buildReportPdf(report);
   const copy = new Uint8Array(bytes.byteLength);
@@ -175,7 +175,7 @@ export async function downloadReportPdf(report: PdfReport): Promise<void> {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  const safe = report.title.replace(/[\\/:*?"<>|]+/g, "").trim() || "点题报告";
+  const safe = report.title.replace(/[\\/:*?"<>|]+/g, "").trim() || "點題報告";
   anchor.download = `${safe}.pdf`;
   document.body.appendChild(anchor);
   anchor.click();

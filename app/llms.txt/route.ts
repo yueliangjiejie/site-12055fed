@@ -30,13 +30,13 @@ export async function GET(): Promise<Response> {
     "",
     `> ${inline(siteConfig.description)}`,
     "",
-    zh ? "## 页面" : "## Pages",
+    zh ? "## 頁面" : "## Pages",
     "",
     ...pages,
     "",
-    zh ? "## 可选" : "## Optional",
+    zh ? "## 可選" : "## Optional",
     "",
-    `- [${zh ? "全部页面正文" : "Full text of every page"}](${absoluteSiteUrl("/llms-full.txt")})`,
+    `- [${zh ? "全部頁面正文" : "Full text of every page"}](${absoluteSiteUrl("/llms-full.txt")})`,
     "",
   ].join("\n");
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });

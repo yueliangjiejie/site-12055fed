@@ -1,43 +1,43 @@
-// 八字排盘核心计算 —— 全部在访客浏览器本地完成，排盘结果由本站服务器返回。
+// 八字排盤核心計算 —— 全部在訪客瀏覽器本地完成，不發出網路請求。
 //
-// 职责：公历 → 农历换算、四柱排盘（含晚子时日柱进位）、真太阳时与历史
-// 夏令时校正、五行分布、十神、以及本地简读句库。历法数据来自
-// lunar-typescript（6tail 的 lunar 库，1900–2100 万年历），晚子时按
-// 「日柱进位到次日」的流派（EightChar.setSect(1)）。
-// 一个可验证的锚点：1949-10-01 为甲子日；2000-01-01 12:00（北京）排得
-// 己卯年 丙子月 戊午日 戊午时，五行 木1 火3 土3 金0 水1。
+// 職責：公曆 → 農曆換算、四柱排盤（含晚子時日柱進位）、真太陽時校正、
+// 五行分佈、十神、以及本地簡讀句庫。曆法資料來自
+// lunar-typescript（6tail 的 lunar 庫，1900–2100 萬年曆），晚子時按
+// 「日柱進位到次日」的流派（EightChar.setSect(1)）。
+// 一個可驗證的錨點：1949-10-01 為甲子日；2000-01-01 12:00（北京）排得
+// 己卯年 丙子月 戊午日 戊午時，五行 木1 火3 土3 金0 水1。
 import { Solar } from "lunar-typescript";
 
 export type Wuxing = "木" | "火" | "土" | "金" | "水";
 
 export const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"] as const;
-export const BRANCHES = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
+export const BRANCHES = ["子", "醜", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"] as const;
 
 export const STEM_ELEMENT: Record<string, Wuxing> = {
   甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土", 己: "土",
   庚: "金", 辛: "金", 壬: "水", 癸: "水",
 };
 export const BRANCH_ELEMENT: Record<string, Wuxing> = {
-  子: "水", 丑: "土", 寅: "木", 卯: "木", 辰: "土", 巳: "火",
+  子: "水", 醜: "土", 寅: "木", 卯: "木", 辰: "土", 巳: "火",
   午: "火", 未: "土", 申: "金", 酉: "金", 戌: "土", 亥: "水",
 };
 export const BRANCH_ANIMAL: Record<string, string> = {
-  子: "鼠", 丑: "牛", 寅: "虎", 卯: "兔", 辰: "龙", 巳: "蛇",
-  午: "马", 未: "羊", 申: "猴", 酉: "鸡", 戌: "狗", 亥: "猪",
+  子: "鼠", 醜: "牛", 寅: "虎", 卯: "兔", 辰: "龍", 巳: "蛇",
+  午: "馬", 未: "羊", 申: "猴", 酉: "雞", 戌: "狗", 亥: "豬",
 };
 export const WUXING_ORDER: Wuxing[] = ["木", "火", "土", "金", "水"];
 
-// 地支六冲：子午、丑未、寅申、卯酉、辰戌、巳亥。
-const CLASH_SET = new Set(["子午", "丑未", "寅申", "卯酉", "辰戌", "巳亥"]);
+// 地支六沖：子午、醜未、寅申、卯酉、辰戌、巳亥。
+const CLASH_SET = new Set(["子午", "醜未", "寅申", "卯酉", "辰戌", "巳亥"]);
 
-// 五行相生环：木→火→土→金→水→木。
+// 五行相生環：木→火→土→金→水→木。
 const GENERATES: Record<Wuxing, Wuxing> = { 木: "火", 火: "土", 土: "金", 金: "水", 水: "木" };
-// 五行相克：木克土、土克水、水克火、火克金、金克木。
+// 五行相剋：木克土、土克水、水克火、火克金、金克木。
 const CONQUERS: Record<Wuxing, Wuxing> = { 木: "土", 土: "水", 水: "火", 火: "金", 金: "木" };
 
-// 中国历史夏令时（1986–1991）：钟表时间在夏令时段内比标准时快 1 小时。
+// 中國歷史夏令時（1986–1991）：鐘錶時間在夏令時段內比標準時快 1 小時。
 const DST_WINDOWS: Array<[number, number, number, number, number]> = [
-  // [年, 起始月, 起始日, 结束月, 结束日]
+  // [年, 起始月, 起始日, 結束月, 結束日]
   [1986, 5, 4, 9, 14],
   [1987, 4, 12, 9, 13],
   [1988, 4, 10, 9, 11],
@@ -46,7 +46,7 @@ const DST_WINDOWS: Array<[number, number, number, number, number]> = [
   [1991, 4, 14, 9, 15],
 ];
 
-/** 该日期若处在中国夏令时段内，钟表时间比标准时快 60 分钟。 */
+/** 該日期若處在中國夏令時段內，鐘錶時間比標準時快 60 分鐘。 */
 export function chinaDstOffsetMinutes(year: number, month: number, day: number): number {
   const win = DST_WINDOWS.find(([y]) => y === year);
   if (!win) return 0;
@@ -55,18 +55,24 @@ export function chinaDstOffsetMinutes(year: number, month: number, day: number):
   return key >= sm * 100 + sd && key <= em * 100 + ed ? 60 : 0;
 }
 
-// 常用城市经度（东经）。用于真太阳时的经度改正：每偏东 1° 加 4 分钟。
+// 常用城市經度（東經）。用於真太陽時的經度改正：每偏東 1° 加 4 分鐘。
 export const CITY_LONGITUDE: Record<string, number> = {
-  北京: 116.41, 上海: 121.47, 广州: 113.26, 深圳: 114.06, 成都: 104.07,
-  重庆: 106.55, 杭州: 120.16, 南京: 118.78, 武汉: 114.31, 西安: 108.94,
-  天津: 117.20, 沈阳: 123.43, 哈尔滨: 126.53, 大连: 121.62, 长春: 125.32,
-  乌鲁木齐: 87.62, 拉萨: 91.11, 昆明: 102.71, 贵阳: 106.63, 南宁: 108.37,
-  长沙: 112.94, 郑州: 113.63, 石家庄: 114.51, 太原: 112.55, 济南: 117.12,
-  青岛: 120.38, 合肥: 117.28, 福州: 119.30, 厦门: 118.09, 南昌: 115.86,
-  兰州: 103.83, 西宁: 101.78, 银川: 106.23, 呼和浩特: 111.67, 海口: 110.32,
-  三亚: 109.51, 香港: 114.17, 澳门: 113.55, 台北: 121.56, 高雄: 120.30,
-  苏州: 120.58, 无锡: 120.31, 宁波: 121.55, 温州: 120.70, 佛山: 113.12,
-  东莞: 113.75, 珠海: 113.58, 洛阳: 112.45, 包头: 109.84, 鞍山: 122.99,
+  北京: 116.41, 上海: 121.47, 廣州: 113.26, 深圳: 114.06, 成都: 104.07,
+  重慶: 106.55, 杭州: 120.16, 南京: 118.78, 武漢: 114.31, 西安: 108.94,
+  天津: 117.20, 瀋陽: 123.43, 哈爾濱: 126.53, 大連: 121.62, 長春: 125.32,
+  烏魯木齊: 87.62, 拉薩: 91.11, 昆明: 102.71, 貴陽: 106.63, 南寧: 108.37,
+  長沙: 112.94, 鄭州: 113.63, 石家莊: 114.51, 太原: 112.55, 濟南: 117.12,
+  青島: 120.38, 合肥: 117.28, 福州: 119.30, 廈門: 118.09, 南昌: 115.86,
+  蘭州: 103.83, 西寧: 101.78, 銀川: 106.23, 呼和浩特: 111.67, 海口: 110.32,
+  三亞: 109.51, 香港: 114.17, 澳門: 113.55,
+  // 台灣出生地（站主整版要求：一律 UTC+8，不套用中國夏令時間；繁簡寫法都收）。
+  臺北: 121.56, 新北: 121.67, 桃園: 121.22, 臺中: 120.68, 台中: 120.68,
+  臺南: 120.21, 台南: 120.21, 高雄: 120.30, 基隆: 121.75, 新竹: 120.98,
+  嘉義: 120.45, 宜蘭: 121.75, 花蓮: 121.60, 臺東: 121.15, 台東: 121.15,
+  屏東: 120.49, 苗栗: 120.82, 彰化: 120.54, 南投: 120.68, 雲林: 120.54,
+  澎湖: 119.58, 金門: 118.32, 馬祖: 119.94,
+  蘇州: 120.58, 無錫: 120.31, 寧波: 121.55, 溫州: 120.70, 佛山: 113.12,
+  東莞: 113.75, 珠海: 113.58, 洛陽: 112.45, 包頭: 109.84, 鞍山: 122.99,
 };
 
 export interface ResolvedPlace {
@@ -75,7 +81,7 @@ export interface ResolvedPlace {
   matched: boolean;
 }
 
-/** 按城市名查经度；未识别时返回 null（按东经 120° 处理并在界面提示）。 */
+/** 按城市名查經度；未識別時返回 null（按東經 120° 處理並在介面提示）。 */
 export function resolvePlace(place: string): ResolvedPlace {
   const name = place.trim().replace(/市$/, "");
   if (!name) return { name: "", longitude: null, matched: false };
@@ -85,7 +91,7 @@ export function resolvePlace(place: string): ResolvedPlace {
   return { name, longitude: null, matched: false };
 }
 
-/** 均时差（equation of time，分钟）：真太阳时 = 平太阳时 + 均时差。 */
+/** 均時差（equation of time，分鐘）：真太陽時 = 平太陽時 + 均時差。 */
 export function equationOfTimeMinutes(year: number, month: number, day: number): number {
   const start = Date.UTC(year, month - 1, day);
   const doy = Math.floor((start - Date.UTC(year, 0, 1)) / 86400000) + 1;
@@ -94,27 +100,26 @@ export function equationOfTimeMinutes(year: number, month: number, day: number):
 }
 
 export interface CorrectedClock {
-  minutes: number; // 校正后的当日分钟数，可能 <0 或 ≥1440（跨日）
+  minutes: number; // 校正後的當日分鐘數，可能 <0 或 ≥1440（跨日）
   dayShift: number; // -1 / 0 / 1
   dstApplied: boolean;
 }
 
 /**
- * 钟表时间 → 真太阳时（分钟）：先减去历史夏令时的 1 小时，再加经度改正
- * ((经度−120°)×4 分钟) 与均时差。跨日时给出 dayShift。
+ * 鐘錶時間 → 真太陽時（分鐘）：時區一律 UTC+8，不套用任何夏令時間；
+ * ((經度−120°)×4 分鐘) 與均時差。跨日時給出 dayShift。
  */
 export function trueSolarMinutes(
   year: number, month: number, day: number, clockMinutes: number, longitude: number | null,
 ): CorrectedClock {
-  const dst = chinaDstOffsetMinutes(year, month, day);
-  const lonCorr = longitude != null ? (longitude - 120) * 4 : 0;
+    const lonCorr = longitude != null ? (longitude - 120) * 4 : 0;
   const eot = equationOfTimeMinutes(year, month, day);
-  const total = clockMinutes - dst + lonCorr + eot;
+  const total = clockMinutes + lonCorr + eot;
   let dayShift = 0;
   let minutes = total;
   if (total < 0) { minutes = total + 1440; dayShift = -1; }
   else if (total >= 1440) { minutes = total - 1440; dayShift = 1; }
-  return { minutes, dayShift, dstApplied: dst > 0 };
+  return { minutes, dayShift, dstApplied: false };
 }
 
 export function formatMinutes(minutes: number): string {
@@ -123,12 +128,12 @@ export function formatMinutes(minutes: number): string {
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
 }
 
-/** 时支序号（子=0）：23:00–01:00 为子，每两小时一辰。 */
+/** 時支序號（子=0）：23:00–01:00 為子，每兩小時一辰。 */
 export function hourBranchIndex(hour: number): number {
   return hour === 23 || hour === 0 ? 0 : Math.floor((hour + 1) / 2);
 }
 
-export const SHICHEN_NAMES = ["子时", "丑时", "寅时", "卯时", "辰时", "巳时", "午时", "未时", "申时", "酉时", "戌时", "亥时"];
+export const SHICHEN_NAMES = ["子時", "丑時", "寅時", "卯時", "辰時", "巳時", "午時", "未時", "申時", "酉時", "戌時", "亥時"];
 
 export type BaziErrorKey =
   | "baziErrYear" | "baziErrMonth" | "baziErrDay" | "baziErrDate"
@@ -147,9 +152,9 @@ export interface PillarInfo {
   gan: string;
   zhi: string;
   label: string; // 己卯
-  display: string; // 己卯年 / 丙子月 / 戊午日 / 戊午时
-  shiShen: string | null; // 十神（相对日主）；日主自身为 null
-  sentence: string; // 本地句库简读
+  display: string; // 己卯年 / 丙子月 / 戊午日 / 戊午時
+  shiShen: string | null; // 十神（相對日主）；日主自身為 null
+  sentence: string; // 本地句庫簡讀
 }
 
 export interface BaziResult {
@@ -157,14 +162,14 @@ export interface BaziResult {
   fiveElements: Record<Wuxing, number>;
   fiveElementsText: string; // 木1 火3 土3 金0 水1
   overview: string;
-  lunarText: string; // 农历一九九九年冬月廿五
+  lunarText: string; // 農曆一九九九年冬月廿五
   lunarMonthDay: string; // 冬月廿五
   animal: string; // 兔
   dayMaster: string; // 戊
-  shiChenText: string; // 午时 / （时辰未知）
-  trueSolarText: string; // 真太阳时 11:42（经度与均时差改正后）
+  shiChenText: string; // 午時 / （時辰未知）
+  trueSolarText: string; // 真太陽時 11:42（經度與均時差改正後）
   lateZi: boolean;
-  notes: string[]; // 晚子时/时辰未知/夏令时/未识别城市等提示
+  notes: string[]; // 晚子時/時辰未知/夏令時/未識別城市等提示
   chartJson: {
     solar: string; lunar: string;
     pillars: { year: string; month: string; day: string; hour: string | null };
@@ -178,19 +183,19 @@ export interface BaziResult {
 export type BaziOutcome = { ok: true; result: BaziResult } | { ok: false; error: BaziErrorKey };
 
 export const GOD_NOTES: Record<string, string> = {
-  比肩: "自立自强，同辈助力分明。",
-  劫财: "行动果决，财来财去需留意。",
-  食神: "才艺与口福之星，表达从容。",
-  伤官: "聪明外露，锋芒宜收三分。",
-  偏财: "活财机会多，善抓时机。",
-  正财: "勤俭务实之财，积少成多。",
-  七杀: "压力中见魄力，宜化压为进。",
-  正官: "守规矩得名分，责任在肩。",
-  偏印: "悟性独特，宜深耕一门。",
-  正印: "有学识庇护，贵人多助。",
+  比肩: "自立自強，同輩助力分明。",
+  劫財: "行動果決，財來財去需留意。",
+  食神: "才藝與口福之星，表達從容。",
+  傷官: "聰明外露，鋒芒宜收三分。",
+  偏財: "活財機會多，善抓時機。",
+  正財: "勤儉務實之財，積少成多。",
+  七殺: "壓力中見魄力，宜化壓為進。",
+  正官: "守規矩得名分，責任在肩。",
+  偏印: "悟性獨特，宜深耕一門。",
+  正印: "有學識庇護，貴人多助。",
 };
 
-/** 十神：日主之外的天干，按五行生克与阴阳同异命名。 */
+/** 十神：日主之外的天干，按五行生剋與陰陽同異命名。 */
 export function tenGod(dayStem: string, other: string): string {
   if (dayStem === other) return "比肩";
   const dEl = STEM_ELEMENT[dayStem];
@@ -198,10 +203,10 @@ export function tenGod(dayStem: string, other: string): string {
   const dYang = STEMS.indexOf(dayStem as (typeof STEMS)[number]) % 2 === 0;
   const oYang = STEMS.indexOf(other as (typeof STEMS)[number]) % 2 === 0;
   const samePolarity = dYang === oYang;
-  if (oEl === dEl) return samePolarity ? "比肩" : "劫财";
-  if (GENERATES[dEl] === oEl) return samePolarity ? "食神" : "伤官";
-  if (CONQUERS[dEl] === oEl) return samePolarity ? "偏财" : "正财";
-  if (CONQUERS[oEl] === dEl) return samePolarity ? "七杀" : "正官";
+  if (oEl === dEl) return samePolarity ? "比肩" : "劫財";
+  if (GENERATES[dEl] === oEl) return samePolarity ? "食神" : "傷官";
+  if (CONQUERS[dEl] === oEl) return samePolarity ? "偏財" : "正財";
+  if (CONQUERS[oEl] === dEl) return samePolarity ? "七殺" : "正官";
   return samePolarity ? "偏印" : "正印";
 }
 
@@ -210,7 +215,7 @@ function branchClash(a: string, b: string): boolean {
 }
 
 export function dayBranchClash(aZhi: string, bZhi: string): string | null {
-  return branchClash(aZhi, bZhi) ? `${aZhi}${bZhi}相冲` : null;
+  return branchClash(aZhi, bZhi) ? `${aZhi}${bZhi}相沖` : null;
 }
 
 function parseClock(time: string): { hour: number; minute: number } | null {
@@ -224,10 +229,10 @@ function parseClock(time: string): { hour: number; minute: number } | null {
 
 function pillarSentence(role: "year" | "month" | "day" | "hour", label: string, animal: string | null): string {
   switch (role) {
-    case "year": return animal ? `年柱${label}（属${animal}）：祖上根基与早年环境之源。` : `年柱${label}：祖上根基与早年环境之源。`;
-    case "month": return `月柱${label}：父母宫与青年运，月令之气贯穿全局。`;
-    case "day": return `日柱${label}：日主自坐${label[1]}，代表本人本命气质。`;
-    case "hour": return `时柱${label}：晚年景况与子女缘分之所。`;
+    case "year": return animal ? `年柱${label}（屬${animal}）：祖上根基與早年環境之源。` : `年柱${label}：祖上根基與早年環境之源。`;
+    case "month": return `月柱${label}：父母宮與青年運，月令之氣貫穿全域性。`;
+    case "day": return `日柱${label}：日主自坐${label[1]}，代表本人本命氣質。`;
+    case "hour": return `時柱${label}：晚年景況與子女緣分之所。`;
   }
 }
 
@@ -267,11 +272,11 @@ function rawChart(req: BaziRequest, requirePlace: boolean): { ok: true; chart: C
   const minute = req.hourUnknown ? 0 : parseClock(req.time)!.minute;
   const place = resolvePlace(req.place);
 
-  // 1) 钟表时间 → 真太阳时（分钟），跨日进位。
+  // 1) 鐘錶時間 → 真太陽時（分鐘），跨日進位。
   const clockMinutes = hour * 60 + minute;
   const corrected = trueSolarMinutes(req.year!, req.month!, req.day!, clockMinutes, place.longitude);
 
-  // 2) 换算日期（跨日时前进/后退一天）。
+  // 2) 換算日期（跨日時前進/後退一天）。
   let solar = Solar.fromYmd(req.year!, req.month!, req.day!);
   if (corrected.dayShift !== 0) solar = solar.nextDay(corrected.dayShift);
   let lunar = solar.getLunar();
@@ -282,7 +287,7 @@ function rawChart(req: BaziRequest, requirePlace: boolean): { ok: true; chart: C
     return { ok: false, error: "baziErrDate" };
   }
 
-  // 3) 四柱。晚子时（真太阳时 23:00 之后）日柱进位到次日（流派一）。
+  // 3) 四柱。晚子時（真太陽時 23:00 之後）日柱進位到次日（流派一）。
   const ec = lunar.getEightChar();
   ec.setSect(1);
   const lateZi = !req.hourUnknown && corrected.minutes >= 23 * 60;
@@ -296,7 +301,7 @@ function rawChart(req: BaziRequest, requirePlace: boolean): { ok: true; chart: C
     ok: true,
     chart: {
       pillarStrings,
-      lunarText: `农历${lunar.getYearInChinese()}年${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
+      lunarText: `農曆${lunar.getYearInChinese()}年${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
       lunarMonthDay: `${lunar.getMonthInChinese()}月${lunar.getDayInChinese()}`,
       animal: BRANCH_ANIMAL[pillarStrings.year[1]] ?? "",
       lateZi,
@@ -323,7 +328,7 @@ function buildResult(req: BaziRequest, chart: Chart): BaziResult {
     gan: label[0],
     zhi: label[1],
     label,
-    display: label + { year: "年", month: "月", day: "日", hour: "时" }[role],
+    display: label + { year: "年", month: "月", day: "日", hour: "時" }[role],
     shiShen: role === "day" ? null : tenGod(dayGan, label[0]),
     sentence: pillarSentence(role, label, role === "year" ? chart.animal : null),
   });
@@ -335,17 +340,17 @@ function buildResult(req: BaziRequest, chart: Chart): BaziResult {
     hour: pillarStrings.hour ? makePillar(pillarStrings.hour, "hour") : null,
   };
 
-  // 每柱十神一句简读（年、月、时干的十神）。
+  // 每柱十神一句簡讀（年、月、時乾的十神）。
   const godLines = (["year", "month", "hour"] as const)
     .map((role) => pillars[role])
     .filter((p): p is PillarInfo => p != null && p.shiShen != null)
-    .map((p) => `${p.display.slice(0, 2)}（${p.zhi}）天干${p.gan}为「${p.shiShen}」：${GOD_NOTES[p.shiShen!]}`);
+    .map((p) => `${p.display.slice(0, 2)}（${p.zhi}）天干${p.gan}為「${p.shiShen}」：${GOD_NOTES[p.shiShen!]}`);
 
   const dominant = WUXING_ORDER.filter((el) => counts[el] >= 3);
   const missing = WUXING_ORDER.filter((el) => counts[el] === 0);
   const overviewParts = [
     `日主${dayGan}（${STEM_ELEMENT[dayGan]}）。`,
-    dominant.length ? `五行以${dominant.join("、")}为旺。` : "",
+    dominant.length ? `五行以${dominant.join("、")}為旺。` : "",
     missing.length ? `${missing.join("、")}弱，命局缺${missing.join("、")}。` : "",
     ...godLines,
   ];
@@ -353,22 +358,19 @@ function buildResult(req: BaziRequest, chart: Chart): BaziResult {
 
   const notes: string[] = [];
   if (chart.lateZi) {
-    notes.push("出生在真太阳时 23:00 之后，按晚子时计：日柱已进位到次日。");
+    notes.push("出生在真太陽時 23:00 之後，按晚子時計：日柱已進位到次日。");
   }
   if (req.hourUnknown) {
-    notes.push("时辰未知：时柱留空，年、月、日三柱照常排出；时柱相关论断（晚运、子女缘）暂缺。");
-  }
-  if (chart.dstApplied) {
-    notes.push("出生时间处在中国夏令时段（1986–1991），已按钟表时间减 1 小时校正。");
+    notes.push("時辰未知：時柱留空，年、月、日三柱照常排出；時柱相關論斷（晚運、子女緣）暫缺。");
   }
   if (req.place.trim() !== "" && !chart.placeResolved.matched) {
-    notes.push(`未识别出生地「${chart.placeResolved.name}」，按北京时间东经120°排盘；可改用常见城市名获得真太阳时改正。`);
+    notes.push(`未識別出生地「${chart.placeResolved.name}」，按東經 120°（UTC+8）排盤；可改用常見城市名獲得真太陽時改正。`);
   }
 
-  const shiChenText = chart.shiChenIndex == null ? "（时辰未知）" : SHICHEN_NAMES[chart.shiChenIndex];
+  const shiChenText = chart.shiChenIndex == null ? "（時辰未知）" : SHICHEN_NAMES[chart.shiChenIndex];
   const trueSolarText = req.hourUnknown || chart.correctedMinutes == null
     ? ""
-    : `真太阳时 ${formatMinutes(chart.correctedMinutes)}（${chart.placeResolved.matched ? `东经${chart.placeResolved.longitude}°，${chart.placeResolved.name}` : "东经120°"}，已含均时差）`;
+    : `真太陽時 ${formatMinutes(chart.correctedMinutes)}（${chart.placeResolved.matched ? `東經${chart.placeResolved.longitude}°，${chart.placeResolved.name}` : "東經120°"}，已含均時差）`;
 
   return {
     pillars,
@@ -395,7 +397,7 @@ function buildResult(req: BaziRequest, chart: Chart): BaziResult {
   };
 }
 
-/** 排八字：返回完整盘面或一个错误键（由界面按 ui-strings 翻成提示文字）。 */
+/** 排八字：返回完整盤面或一個錯誤鍵（由介面按 ui-strings 翻成提示文字）。 */
 export function computeBazi(req: BaziRequest, options?: { requirePlace?: boolean }): BaziOutcome {
   const requirePlace = options?.requirePlace ?? true;
   const raw = rawChart(req, requirePlace);

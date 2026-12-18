@@ -1,6 +1,6 @@
 "use client";
-// 例盘按钮（客户端）：点首页横幅上的示例盘，向排盘工具发出载入事件并一键排出这张盘。
-// 柱与盘面由服务端 HomePage 以 children 传入，按钮本身只负责派发事件。
+// 例盤按鈕（客戶端）：點首頁橫幅上的示例盤，向排盤工具發出載入事件並一鍵排出這張盤。
+// 柱與盤面由服務端 HomePage 以 children 傳入，按鈕本身只負責派發事件。
 import type { ReactNode } from "react";
 
 export default function ExampleLoadButton({
@@ -18,7 +18,7 @@ export default function ExampleLoadButton({
       className="example-load"
       onClick={() => {
         window.dispatchEvent(new CustomEvent("paipan:load-example", { detail }));
-        // 载入即滚回排盘工具，让读者把文中规则与刚排出的盘面逐条对照。
+        // 載入即滾回排盤工具，讓讀者把文中規則與剛排出的盤面逐條對照。
         window.setTimeout(() => {
           document.getElementById("panel-bazi")?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 150);

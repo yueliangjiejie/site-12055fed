@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const hints: Record<string, string> = {
   en: "To try again, review this plan and its price.",
-  zh: "如需重试，请先确认这个套餐和价格。",
+  zh: "如需重試，請先確認這個套餐和價格。",
   ja: "再試行する前に、このプランと料金をご確認ください。",
   ko: "다시 시도하려면 이 요금제와 가격을 확인하세요.",
   es: "Antes de volver a intentarlo, revisa este plan y su precio.",

@@ -1,10 +1,10 @@
 "use client";
-// 排盘工具区：三个本地排盘（八字 / 紫微 / 合婚）放在一张白卡的三个标签页里，
-// 「烦恼点题」（服务端生成）单独一张卡放在页面后段的点题区。
-// 每个工具是一个 capability：data-capability + data-operation="tool-spec"，
-// 状态机 data-state: idle → working → success | error；结果在 data-tool-output，
-// 错误在带 的 [data-tool-error]；动作按钮在 .capability-actions 里。
-// 输入默认值 = 各工具第一个验收样例的值（打开即可直接运行）。
+// 排盤工具區：三個本地排盤（八字 / 紫微 / 合婚）放在一張白卡的三個標籤頁裡，
+// 「煩惱點題」（服務端生成）單獨一張卡放在頁面後段的點題區。
+// 每個工具是一個 capability：data-capability + data-operation="tool-spec"，
+// 狀態機 data-state: idle → working → success | error；結果在 data-tool-output，
+// 錯誤在帶 的 [data-tool-error]；動作按鈕在 .capability-actions 裡。
+// 輸入預設值 = 各工具第一個驗收樣例的值（開啟即可直接執行）。
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { computeBazi, CITY_LONGITUDE, type BaziErrorKey, type BaziResult } from "@/lib/bazi";
 import { computeZiwei, type ZiweiResult } from "@/lib/ziwei";
@@ -37,7 +37,7 @@ function intOrNull(value: string): number {
 
 const CITY_NAMES = Object.keys(CITY_LONGITUDE);
 
-/* ————— 结果小部件 ————— */
+/* ————— 結果小部件 ————— */
 
 function PillarColumn({ role, gan, zhi, display, shiShen }: {
   role: string; gan: string; zhi: string; display: string; shiShen: string;
@@ -93,7 +93,7 @@ function BaziChart({ result, strings }: { result: BaziResult; strings: UiStrings
         ) : (
           <div className="pillar">
             <span className="pillar-role">{strings.pillarHour}</span>
-            <span className="pillar-empty">时柱留空</span>
+            <span className="pillar-empty">時柱留空</span>
           </div>
         )}
       </div>
@@ -134,7 +134,7 @@ function ZiweiChart({ result, strings }: { result: ZiweiResult; strings: UiStrin
       </div>
       <div className="palace-grid">
         {result.palaces.map((palace) => (
-          <div className={`palace${palace.name === "命宫" ? " soul" : ""}`} key={palace.name}>
+          <div className={`palace${palace.name === "命宮" ? " soul" : ""}`} key={palace.name}>
             <span className="palace-name">{palace.name} · {palace.branch}</span>
             <span className="palace-stars">{palace.stars.length ? palace.stars.join(" · ") : " "}</span>
             <span className="palace-sentence">{palace.sentence}</span>
@@ -203,15 +203,15 @@ function HehunView({ result, strings }: { result: HehunResult; strings: UiString
   );
 }
 
-/* ————— 主组件 ————— */
+/* ————— 主元件 ————— */
 
-// 缺项提示用完整字段名（表单标签是「年/月/日/时/出生地」的短名，
-// 列表框与汇总句里用全名，访客才知道要补哪一格）。
+// 缺項提示用完整欄位名（表單標籤是「年/月/日/時/出生地」的短名，
+// 列表框與彙總句裡用全名，訪客才知道要補哪一格）。
 const BAZI_FIELD_NAMES: Record<string, string> = {
   "bazi-b-y": "出生年份",
   "bazi-b-m": "出生月份",
   "bazi-b-d": "出生日期",
-  "bazi-b-t": "出生时间",
+  "bazi-b-t": "出生時間",
   "bazi-b-p": "出生地",
 };
 
@@ -220,8 +220,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
 }) {
   const [mode, setMode] = useState<"bazi" | "ziwei" | "hehun">("bazi");
 
-  // 专题页的按钮带 ?mode=hehun / ?mode=ziwei 进来，直接打开对应的排盘面，
-  // 访客不必再自己找标签（P13：内页的入口落到它讲的那件事上）。
+  // 專題頁的按鈕帶 ?mode=hehun / ?mode=ziwei 進來，直接開啟對應的排盤面，
+  // 訪客不必再自己找標籤（P13：內頁的入口落到它講的那件事上）。
   useEffect(() => {
     if (typeof window === "undefined") return;
     const wanted = new URLSearchParams(window.location.search).get("mode");
@@ -289,7 +289,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     trackEvent("task_complete", { tool: "bazi-paipan" });
   }
 
-  // 例盘一键载入：点首页横幅的示例盘（或手机端下方示例）即填入并排出这张盘。
+  // 例盤一鍵載入：點首頁橫幅的示例盤（或手機端下方示例）即填入並排出這張盤。
   useEffect(() => {
     function loadExample(event: Event) {
       const detail = (event as CustomEvent<{ y: string; m: string; d: string; t: string; u: string; p: string }>).detail;
@@ -320,8 +320,8 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // 打开工具即按已填好的默认值排出第一张盘，首屏就有真实结果；
-  // 自动运行不是访客操作，不记埋点、不聚焦输入框、不显示错误态。
+  // 開啟工具即按已填好的預設值排出第一張盤，首屏就有真實結果；
+  // 自動執行不是訪客操作，不記埋點、不聚焦輸入框、不顯示錯誤態。
   useEffect(() => {
     const outcome = computeBazi({
       year: intOrNull(b.y),
@@ -403,17 +403,17 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     trackEvent("task_complete", { tool: "hehun-paipan" });
   }
 
-  /* —— 烦恼点题（服务端）—— */
+  /* —— 煩惱點題（服務端）—— */
   const [topic, setTopic] = useState("合婚");
   const [dianbaState, setDianbaState] = useState<ToolState>("idle");
   const [dianbaMessage, setDianbaMessage] = useState("");
   const [dianbaBlocker, setDianbaBlocker] = useState<string | null>(null);
   const [report, setReport] = useState<{ topic: string; title: string; paragraphs: string[]; sourceNote: string } | null>(null);
   const [stage, setStage] = useState(0);
-  // PDF 下载：报告渲染完成后出现；下载在浏览器本地拼出 application/pdf 文件。
+  // PDF 下載：報告渲染完成後出現；下載在瀏覽器本地拼出 application/pdf 檔案。
   const [pdfState, setPdfState] = useState<"idle" | "working" | "done" | "error">("idle");
 
-  // 合婚页已排过对方盘时，把对方要点带进本地合婚/复合报告（全部本机 state，不发请求）。
+  // 合婚頁已排過對方盤時，把對方要點帶進本地合婚/複合報告（全部本機 state，不發請求）。
   const partnerFromHehun = (): PartnerContext | null =>
     hehunResult
       ? {
@@ -429,7 +429,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     try {
       await downloadReportPdf(report);
       setPdfState("done");
-      // 文件真实落盘后才记：export 是漏斗的规范下载事件名，result_download 是站内沿用名。
+      // 檔案真實落盤後才記：export 是漏斗的規範下載事件名，result_download 是站內沿用名。
       trackEvent("export", { tool: "dianba-report", format: "pdf" });
       trackEvent("result_download", { tool: "dianba-report", format: "pdf" });
     } catch {
@@ -452,7 +452,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
     setReport(null);
     setPdfState("idle");
     if (isFreeTopic(topic)) {
-      // 免费题目：本地解读版直接在浏览器生成——零网络请求、不计次数（免费档零成本）。
+      // 免費題目：本地解讀版直接在瀏覽器生成——零網路請求、不計次數（免費檔零成本）。
       const local = buildLocalReport(topic, chart.result, partnerFromHehun());
       setReport({ topic, title: local.title, paragraphs: local.paragraphs, sourceNote: local.sourceNote });
       setDianbaMessage("");
@@ -460,7 +460,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
       trackEvent("task_complete", { tool: "dianba-report" });
       return;
     }
-    // 财运：云端深度报告是会员项，服务端校验登录与 60 次/月额度；未登录答 401。
+    // 財運：雲端深度報告是會員項，服務端校驗登入與 60 次/月額度；未登入答 401。
     setDianbaMessage("");
     setDianbaState("working");
     const timer = setInterval(() => setStage((s) => Math.min(s + 1, 2)), 1800);
@@ -497,9 +497,9 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
         const paragraphs = data.report.split(/\n+/).map((s) => s.trim()).filter(Boolean);
         setReport({
           topic,
-          title: `${topic}点题报告（云端版）`,
+          title: `${topic}點題報告（雲端版）`,
           paragraphs,
-          sourceNote: "云端深度报告由大模型只读这张盘的结构化数据撰写，排盘本身不含 AI；属会员项，按每月 60 次计额。",
+          sourceNote: "雲端深度報告由大模型只讀這張盤的結構化資料撰寫，排盤本身不含 AI；屬會員項，按每月 60 次計額。",
         });
         setDianbaState("success");
         trackEvent("task_complete", { tool: "dianba-report" });
@@ -514,7 +514,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
   }
 
   /* —— 渲染 —— */
-  // 切换标签后滚动到对应面板（面板用 hidden 收起，须等重渲染后再滚）。
+  // 切換標籤後滾動到對應面板（面板用 hidden 收起，須等重渲染後再滾）。
   const touchedMode = useRef(false);
   useEffect(() => {
     if (!touchedMode.current) {
@@ -545,7 +545,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
             {tab("hehun", strings.modeHehun)}
           </div>
 
-          {/* —— 八字排盘 —— */}
+          {/* —— 八字排盤 —— */}
           <div data-instrument="bazi-paipan" id={panelIds.bazi} className="capability-panel" role="group" aria-labelledby={tabIds.bazi} hidden={mode !== "bazi"}>
             <section className="capability" data-capability="bazi-paipan" data-operation="tool-spec" data-state={baziState}>
               <form
@@ -569,22 +569,22 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                   <div className="field span-2">
                     <label htmlFor="bazi-b-y">{strings.labelYear}</label>
                     <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} aria-invalid={baziShowErrors && !String(b.y).trim()} aria-describedby={baziShowErrors && !String(b.y).trim() ? "bazi-b-y-err" : undefined} placeholder={strings.phYear} value={b.y} onChange={(e) => setB({ ...b, y: e.target.value })} />
-                    {baziShowErrors && !String(b.y).trim() ? <p className="field-error" id="bazi-b-y-err">请填写出生年份，如 1992</p> : null}
+                    {baziShowErrors && !String(b.y).trim() ? <p className="field-error" id="bazi-b-y-err">請填寫出生年份，如 1992</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-m">{strings.labelMonth}</label>
                     <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} aria-invalid={baziShowErrors && !String(b.m).trim()} aria-describedby={baziShowErrors && !String(b.m).trim() ? "bazi-b-m-err" : undefined} placeholder={strings.phMonth} value={b.m} onChange={(e) => setB({ ...b, m: e.target.value })} />
-                    {baziShowErrors && !String(b.m).trim() ? <p className="field-error" id="bazi-b-m-err">请填写出生月份，1–12</p> : null}
+                    {baziShowErrors && !String(b.m).trim() ? <p className="field-error" id="bazi-b-m-err">請填寫出生月份，1–12</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-d">{strings.labelDay}</label>
                     <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} aria-invalid={baziShowErrors && !String(b.d).trim()} aria-describedby={baziShowErrors && !String(b.d).trim() ? "bazi-b-d-err" : undefined} placeholder={strings.phDay} value={b.d} onChange={(e) => setB({ ...b, d: e.target.value })} />
-                    {baziShowErrors && !String(b.d).trim() ? <p className="field-error" id="bazi-b-d-err">请填写出生日期，1–31</p> : null}
+                    {baziShowErrors && !String(b.d).trim() ? <p className="field-error" id="bazi-b-d-err">請填寫出生日期，1–31</p> : null}
                   </div>
                   <div className="field span-3">
                     <label htmlFor="bazi-b-t">{strings.labelTime}</label>
                     <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
-                    {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">请填写出生时间，如 13:30；确实不知道就把右边选成「不确定」</p> : null}
+                    {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">請填寫出生時間，如 13:30；確實不知道就把右邊選成「不確定」</p> : null}
                   </div>
                   <div className="span-6">
                     <details className="tool-more">
@@ -612,7 +612,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 </div>
                 {baziShowErrors && baziGaps.length > 0 ? (
                   <p className="form-error-summary" role="alert">
-                    请填写{baziGaps.map((g) => BAZI_FIELD_NAMES[g.id] ?? g.label).join("、")}后再点「开始排盘」。
+                    請填寫{baziGaps.map((g) => BAZI_FIELD_NAMES[g.id] ?? g.label).join("、")}後再點「開始排盤」。
                   </p>
                 ) : null}
                 <div className="capability-actions">
@@ -629,7 +629,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
             </section>
           </div>
 
-          {/* —— 紫微斗数 —— */}
+          {/* —— 紫微斗數 —— */}
           <div data-instrument="ziwei-paipan" id={panelIds.ziwei} className="capability-panel" role="group" aria-labelledby={tabIds.ziwei} hidden={mode !== "ziwei"}>
             <section className="capability" data-capability="ziwei-paipan" data-operation="tool-spec" data-state={ziweiState}>
               <form id="ziwei-form" noValidate onSubmit={runZiwei}>
@@ -734,7 +734,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
           </div>
         </div>
         <p className="privacy-strip">{strings.privacyNote}</p>
-        {/* 示例与授权说明移到排盘卡下方：首屏只留输入、开始与「更多选项」。 */}
+        {/* 示例與授權說明移到排盤卡下方：首屏只留輸入、開始與「更多選項」。 */}
         {mode === "bazi" ? (
           <div className="example-row">
             <button type="button" className="btn-ghost example-btn" data-shipsite-example
@@ -746,7 +746,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
             </button>
             <p className="example-credit" data-shipsite-example-credit>
               {strings.exampleCaption}
-              <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有领域</a>
+              <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0 1.0 公有領域</a>
               {strings.exampleCaptionTail}
             </p>
           </div>
@@ -790,10 +790,10 @@ export default function PaipanTool({ strings, middleHead, phoneExample }: {
                 <label htmlFor="dianba-topic">{strings.topicLabel}</label>
                 <select id="dianba-topic" className="select" data-tool-input="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
                   <option value="合婚">{strings.topicMarriage}</option>
-                  <option value="复合">{strings.topicRekindle}</option>
-                  <option value="子女缘">{strings.topicChildren}</option>
+                  <option value="複合">{strings.topicRekindle}</option>
+                  <option value="子女緣">{strings.topicChildren}</option>
                   <option value="流年">{strings.topicYear}</option>
-                  <option value="财运">{strings.topicWealth}</option>
+                  <option value="財運">{strings.topicWealth}</option>
                 </select>
               </div>
               <div className="capability-actions">

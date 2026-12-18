@@ -1,7 +1,7 @@
-// 正文里的行内标记（[文字](链接) 与 **着重**）渲染成 React 节点。
-// 冻结文案一律经由本渲染器（各页面共享）输出，不允许裸表达式：
-// 裸输出会把 [label](/path/) 的方括号原样显示给访客。
-// 服务端/客户端都可用；不引入任何 HTML 注入。
+// 正文裡的行內標記（[文字](連結) 與 **著重**）渲染成 React 節點。
+// 凍結文案一律經由本渲染器（各頁面共享）輸出，不允許裸表示式：
+// 裸輸出會把 [label](/path/) 的方括號原樣顯示給訪客。
+// 服務端/客戶端都可用；不引入任何 HTML 注入。
 import type { ReactNode } from "react";
 
 const INLINE = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
@@ -29,7 +29,7 @@ export function RichText({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
-/** 把一段长文按句号切成要点列表（不改一个字，只重排）。 */
+/** 把一段長文按句號切成要點列表（不改一個字，只重排）。 */
 export function splitSentences(body: string): string[] {
   return body
     .split(/(?<=。)/)

@@ -1,7 +1,7 @@
 "use client";
-// 近 7 天真实结果数：读本站 Worker 的 /api/_site/stats（由 shipsite_events 里
-// task_complete 记录实时统计，工具真实跑到出结果才计一次）。只展示真实发生的数字，
-// 不编造、不预估、不取整；接口不可用或数字没拿到时整行不渲染，绝不显示占位数字。
+// 近 7 天真實結果數：讀本站 Worker 的 /api/_site/stats（由 shipsite_events 裡
+// task_complete 記錄即時統計，工具真實跑到出結果才計一次）。只展示真實發生的數字，
+// 不編造、不預估、不取整；介面不可用或數字沒拿到時整行不渲染，絕不顯示佔位數字。
 import { useEffect, useState } from "react";
 
 export default function ResultsCount() {
@@ -21,7 +21,7 @@ export default function ResultsCount() {
   if (count === null) return null;
   return (
     <span data-results-7d={count}>
-      近 7 天真实完成的排盘与报告：{count} 次（来自本站事件记录）
+      近 7 天真實完成的排盤與報告：{count} 次（來自本站事件記錄）
     </span>
   );
 }

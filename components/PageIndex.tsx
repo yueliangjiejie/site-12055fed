@@ -1,8 +1,8 @@
 "use client";
 
 // The page's "On this page" index (Shipsite's starter, with components/Layout.tsx; the site's engineer owns the file once
-// it is in the tree). Owner, 2026-12-07, on mashup-maker.com at 1440 ("排版依旧存在只排半边的问题"; then "这里的排版有点太
-// 贴近了，没有间距" on a hand-made index): a long guide or legal page sets its prose at 80ch on the container's left and
+// it is in the tree). Owner, 2026-12-07, on mashup-maker.com at 1440 ("排版依舊存在只排半邊的問題"; then "這裡的排版有點太
+// 貼近了，沒有間距" on a hand-made index): a long guide or legal page sets its prose at 80ch on the container's left and
 // this index in the width beside it, so no half of the screen is empty. Nobody writes it: Section renders it on a
 // reading section, and the first one on a page whose sections make it a long read (Layout.tsx INDEXED_PAGE: three or
 // more titled reading sections, no aside, no tool) lists the page's section headings, sticky beside the prose from the
@@ -14,7 +14,7 @@ import { createPortal } from "react-dom";
 
 /** "On this page" in the languages a site may serve; another language shows the list without the word. */
 const LABELS: Record<string, string> = {
-  en: "On this page", zh: "本页内容", ja: "このページの内容", ko: "이 페이지의 내용", es: "En esta página", pt: "Nesta página",
+  en: "On this page", zh: "本頁內容", ja: "このページの內容", ko: "이 페이지의 내용", es: "En esta página", pt: "Nesta página",
   fr: "Sur cette page", de: "Auf dieser Seite", it: "In questa pagina", nl: "Op deze pagina", ru: "На этой странице",
   pl: "Na tej stronie", tr: "Bu sayfada", id: "Di halaman ini", vi: "Trên trang này", th: "ในหน้านี้", ar: "في هذه الصفحة", hi: "इस पृष्ठ पर",
 };

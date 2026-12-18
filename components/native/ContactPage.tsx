@@ -1,5 +1,5 @@
-// 联系我们 —— 表单卡放左边（访客落地即见），六类事项的说明在右侧；
-// 表单提交到站点自己的 /api/_site/contact，状态行即时反馈。
+// 聯絡我們 —— 表單卡放左邊（訪客落地即見），六類事項的說明在右側；
+// 表單提交到站點自己的 /api/_site/contact，狀態行即時反饋。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -36,7 +36,7 @@ export default function ContactPage({
           </p>
         </div>
         <figure className="band-media">
-          <img alt="摊开的信纸与毛笔" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />
+          <img alt="攤開的信紙與毛筆" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />
         </figure>
       </div>
       <main id="main" className="page-ground">

@@ -1,5 +1,5 @@
 "use client";
-// 联系表单：提交到本站 Worker 的 /api/_site/contact，状态行如实反馈是否存下。
+// 聯絡表單：提交到本站 Worker 的 /api/_site/contact，狀態行如實反饋是否存下。
 import { useState, type FormEvent } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 

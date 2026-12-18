@@ -1,4 +1,4 @@
-// 时间输入解析（供 lib/ziwei.ts 与界面共用，保持零依赖）。
+// 時間輸入解析（供 lib/ziwei.ts 與介面共用，保持零依賴）。
 export interface TimeHM {
   hour: number;
   minute: number;

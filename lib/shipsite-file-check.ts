@@ -210,7 +210,7 @@ export function installFileChecks(serverIds: readonly string[]) {
     message.tabIndex = -1;
     message.setAttribute("role", "status");
     message.dataset.fileCheck = "pending";
-    message.textContent = chinese ? "正在本机检查文件…" : "Checking files on this device…";
+    message.textContent = chinese ? "正在本機檢查檔案…" : "Checking files on this device…";
     scope.append(message);
     reports.set(picker, message);
     const limits = { accept: picker.accept, maxBytes: Number(picker.dataset.maxBytes),
@@ -227,8 +227,8 @@ export function installFileChecks(serverIds: readonly string[]) {
           message.dataset.fileIssue = result.issue;
           message.setAttribute("role", "alert");
           const reason = chinese ? ({
-            empty: "请选择非空文件。", damaged: "文件不完整，请选择完整副本。", size: "文件不得超过 " + limits.maxBytes + " 字节。",
-            format: "请选择支持的格式 " + limits.accept, duration: "时长不能超过 " + limits.maxSeconds + " 秒。", pages: "请选择不超过 " + limits.maxPages + " 页的文档。",
+            empty: "請選擇非空檔案。", damaged: "檔案不完整，請選擇完整副本。", size: "檔案不得超過 " + limits.maxBytes + " 位元組。",
+            format: "請選擇支援的格式 " + limits.accept, duration: "時長不能超過 " + limits.maxSeconds + " 秒。", pages: "請選擇不超過 " + limits.maxPages + " 頁的文件。",
           })[result.issue] : result.detail;
           message.textContent = (files.length > 1 ? "#" + (index + 1) + " " : "") + reason;
           return;
@@ -237,14 +237,14 @@ export function installFileChecks(serverIds: readonly string[]) {
         unknown ||= Boolean(result.unknown);
       }
       message.dataset.fileCheck = unknown ? "unknown" : "ready";
-      const info = unknown ? (chinese ? "本机无法完整预检，仍需服务端确认。" : "Local check incomplete. Server limits still apply.")
-        : (chinese ? "已在本机读取文件。" : first?.detail ?? "");
-      message.textContent = info + [limits.maxBytes && limits.maxBytes + (chinese ? " 字节" : " bytes"),
-        limits.maxPages && limits.maxPages + (chinese ? " 页" : " pages"), limits.maxSeconds && limits.maxSeconds + " s"]
+      const info = unknown ? (chinese ? "本機無法完整預檢，仍需服務端確認。" : "Local check incomplete. Server limits still apply.")
+        : (chinese ? "已在本機讀取檔案。" : first?.detail ?? "");
+      message.textContent = info + [limits.maxBytes && limits.maxBytes + (chinese ? " 位元組" : " bytes"),
+        limits.maxPages && limits.maxPages + (chinese ? " 頁" : " pages"), limits.maxSeconds && limits.maxSeconds + " s"]
         .filter(Boolean).map(value => (chinese ? " · 上限 " : " · Max ") + value).join("");
       if (first?.preview && files.length === 1) {
         const preview = document.createElement(first.preview === "image" ? "img" : first.preview);
-        if (preview instanceof HTMLImageElement) preview.alt = chinese ? "本地预览" : "Local preview";
+        if (preview instanceof HTMLImageElement) preview.alt = chinese ? "本地預覽" : "Local preview";
         else { preview.controls = true; preview.preload = "metadata"; }
         preview.style.cssText = "display:block;max-width:100%;max-height:120px";
         preview.src = URL.createObjectURL(files[0]!);

@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 
-// 字体加载标记：两个中文 webfont（self-host 的思源黑体/思源宋体）真正载入后，
-// 在 <html> 上置 data-fonts-loaded="ok"（任一失败为 "no"）。
-// 供验收复查字体是否真实加载，也方便诊断回退字体。
+// 字型載入標記：兩個中文 webfont（self-host 的思源黑體/思源宋體）真正載入後，
+// 在 <html> 上置 data-fonts-loaded="ok"（任一失敗為 "no"）。
+// 供驗收復查字型是否真實載入，也方便診斷回退字型。
 export default function FontsReady() {
   useEffect(() => {
     const root = document.documentElement;

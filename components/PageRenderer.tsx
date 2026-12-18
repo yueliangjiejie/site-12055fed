@@ -272,7 +272,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   }
   // No platform "Sources" strip under the page. It listed every link in the
   // copy under every page (Beat Maker: Soundation and Soundtrap under each
-  // guide and the About; owner 2026-11-13: "source不应该显示在生成的站点上").
+  // guide and the About; owner 2026-11-13: "source不應該顯示在生成的站點上").
   // Links stay inline where the copy and the page's own design put them, and
   // zero outbound links is a warning, not a failure (#2769).
   const v = config.visual;
@@ -413,10 +413,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
-        {/* 站点自己的事件上报（owner-accounts.md 数据线）不在这棵 JSX 树里：
-            站点代码不允许写 <script>（js_admission: inline_embed），标准
-            Shipsite 片段由 worker.mjs 在服务端注入每个 HTML 页面的 </head> 前
-            （backend/tracking-snippet.mjs，哈希进 CSP 白名单）。 */}
+        {/* 站點自己的事件上報（owner-accounts.md 資料線）不在這棵 JSX 樹裡：
+            站點程式碼不允許寫 <script>（js_admission: inline_embed），標準
+            Shipsite 片段由 worker.mjs 在服務端注入每個 HTML 頁面的 </head> 前
+            （backend/tracking-snippet.mjs，雜湊進 CSP 白名單）。 */}
       </head>
       <body data-composition="native-authored">
       <PageViewTracker />
