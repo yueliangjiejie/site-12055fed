@@ -1623,7 +1623,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-5RHPMJFDHZ"
+    "ga4": "G-5RHPMJFDHZ",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "baziturn.com"
+    }
   },
   "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
 }
