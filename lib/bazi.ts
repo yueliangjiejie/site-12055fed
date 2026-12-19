@@ -220,12 +220,24 @@ export function dayBranchClash(aZhi: string, bZhi: string): string | null {
 }
 
 function parseClock(time: string): { hour: number; minute: number } | null {
-  const match = /^(\d{1,2}):(\d{1,2})$/.exec(time.trim());
-  if (!match) return null;
-  const hour = Number(match[1]);
-  const minute = Number(match[2]);
-  if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
-  return { hour, minute };
+  const raw = time.trim();
+  const colon = /^(\d{1,2}):(\d{1,2})$/.exec(raw);
+  if (colon) {
+    const hour = Number(colon[1]);
+    const minute = Number(colon[2]);
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+    return { hour, minute };
+  }
+  // 手機純數字鍵盤無法輸入冒號：0930、930 等三四位純數字讀作 09:30（時分上限照樣驗證）。
+  const digits = /^(\d{3,4})$/.exec(raw);
+  if (digits) {
+    const s = digits[1];
+    const hour = Number(s.slice(0, s.length - 2));
+    const minute = Number(s.slice(-2));
+    if (hour < 0 || hour > 23 || minute > 59) return null;
+    return { hour, minute };
+  }
+  return null;
 }
 
 function pillarSentence(role: "year" | "month" | "day" | "hour", label: string, animal: string | null): string {

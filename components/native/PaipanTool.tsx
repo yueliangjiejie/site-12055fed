@@ -296,6 +296,17 @@ export default function PaipanTool({ strings, middleHead, phoneExample, only = f
       setCarriedToHepan(true);
     } catch { /* 隱私模式等：靜默略過 */ }
   }
+  // 改生辰／出生地後舊盤不再對應輸入：隱藏舊結果，並把剛帶入、還沒被合盤頁
+  // 讀取的 hepan-first-person 一併清掉，避免舊生辰被帶到雙人合盤。
+  function resetBaziOutput() {
+    setBaziResult(null);
+    setBaziError("");
+    setBaziState("idle");
+    if (carriedToHepan) {
+      setCarriedToHepan(false);
+      try { window.sessionStorage.removeItem("hepan-first-person"); } catch { /* 隱私模式等 */ }
+    }
+  }
 
   // 例盤一鍵載入：點首頁橫幅的示例盤（或手機端下方示例）即填入並排出這張盤。
   useEffect(() => {
@@ -562,22 +573,22 @@ export default function PaipanTool({ strings, middleHead, phoneExample, only = f
                 <div className="field-grid">
                   <div className="field span-2">
                     <label htmlFor="bazi-b-y">{strings.labelYear}</label>
-                    <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} aria-invalid={baziShowErrors && !String(b.y).trim()} aria-describedby={baziShowErrors && !String(b.y).trim() ? "bazi-b-y-err" : undefined} placeholder={strings.phYear} value={b.y} onChange={(e) => setB({ ...b, y: e.target.value })} />
+                    <input id="bazi-b-y" className="text-input" data-tool-input="b-y" type="number" inputMode="numeric" min={1901} max={2050} aria-invalid={baziShowErrors && !String(b.y).trim()} aria-describedby={baziShowErrors && !String(b.y).trim() ? "bazi-b-y-err" : undefined} placeholder={strings.phYear} value={b.y} onChange={(e) => { setB({ ...b, y: e.target.value }); resetBaziOutput(); }} />
                     {baziShowErrors && !String(b.y).trim() ? <p className="field-error" id="bazi-b-y-err">請填寫出生年份，如 1992</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-m">{strings.labelMonth}</label>
-                    <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} aria-invalid={baziShowErrors && !String(b.m).trim()} aria-describedby={baziShowErrors && !String(b.m).trim() ? "bazi-b-m-err" : undefined} placeholder={strings.phMonth} value={b.m} onChange={(e) => setB({ ...b, m: e.target.value })} />
+                    <input id="bazi-b-m" className="text-input" data-tool-input="b-m" type="number" inputMode="numeric" min={1} max={12} aria-invalid={baziShowErrors && !String(b.m).trim()} aria-describedby={baziShowErrors && !String(b.m).trim() ? "bazi-b-m-err" : undefined} placeholder={strings.phMonth} value={b.m} onChange={(e) => { setB({ ...b, m: e.target.value }); resetBaziOutput(); }} />
                     {baziShowErrors && !String(b.m).trim() ? <p className="field-error" id="bazi-b-m-err">請填寫出生月份，1–12</p> : null}
                   </div>
                   <div className="field span-2">
                     <label htmlFor="bazi-b-d">{strings.labelDay}</label>
-                    <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} aria-invalid={baziShowErrors && !String(b.d).trim()} aria-describedby={baziShowErrors && !String(b.d).trim() ? "bazi-b-d-err" : undefined} placeholder={strings.phDay} value={b.d} onChange={(e) => setB({ ...b, d: e.target.value })} />
+                    <input id="bazi-b-d" className="text-input" data-tool-input="b-d" type="number" inputMode="numeric" min={1} max={31} aria-invalid={baziShowErrors && !String(b.d).trim()} aria-describedby={baziShowErrors && !String(b.d).trim() ? "bazi-b-d-err" : undefined} placeholder={strings.phDay} value={b.d} onChange={(e) => { setB({ ...b, d: e.target.value }); resetBaziOutput(); }} />
                     {baziShowErrors && !String(b.d).trim() ? <p className="field-error" id="bazi-b-d-err">請填寫出生日期，1–31</p> : null}
                   </div>
                   <div className="field span-3">
                     <label htmlFor="bazi-b-t">{strings.labelTime}</label>
-                    <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => setB({ ...b, t: e.target.value })} />
+                    <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => { setB({ ...b, t: e.target.value }); resetBaziOutput(); }} />
                     {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">請填寫出生時間，如 13:30；確實不知道就把右邊選成「不確定」</p> : null}
                   </div>
                   <div className="span-6">
@@ -586,14 +597,14 @@ export default function PaipanTool({ strings, middleHead, phoneExample, only = f
                       <div className="field-grid tool-more-grid">
                         <div className="field span-3">
                           <label htmlFor="bazi-b-u">{strings.labelUnknown}</label>
-                          <select id="bazi-b-u" className="select" data-tool-input="b-u" value={b.u} onChange={(e) => setB({ ...b, u: e.target.value })}>
+                          <select id="bazi-b-u" className="select" data-tool-input="b-u" value={b.u} onChange={(e) => { setB({ ...b, u: e.target.value }); resetBaziOutput(); }}>
                             <option value="no">{strings.optUnknownNo}</option>
                             <option value="yes">{strings.optUnknownYes}</option>
                           </select>
                         </div>
                         <div className="field span-6">
                           <label htmlFor="bazi-b-p">{strings.labelPlace} <span className="label-hint">{strings.hintPlaceShort}</span></label>
-                          <input id="bazi-b-p" className="text-input" data-tool-input="b-p" type="text" list="city-longitudes" placeholder={strings.phPlace} value={b.p} onChange={(e) => setB({ ...b, p: e.target.value })} />
+                          <input id="bazi-b-p" className="text-input" data-tool-input="b-p" type="text" list="city-longitudes" placeholder={strings.phPlace} value={b.p} onChange={(e) => { setB({ ...b, p: e.target.value }); resetBaziOutput(); }} />
                           <datalist id="city-longitudes">
                             {CITY_NAMES.map((city) => (
                               <option value={city} key={city} />
@@ -731,7 +742,11 @@ export default function PaipanTool({ strings, middleHead, phoneExample, only = f
           </>
           )}
         </div>
-        <p className="privacy-strip">{strings.privacyNote}</p>
+        <p className="privacy-strip">
+          {only
+            ? "排盤在你的裝置上完成。選擇帶入合盤時，生辰會暫存在這個分頁，讀取後即清除。"
+            : strings.privacyNote}
+        </p>
         {/* 示例與授權說明移到排盤卡下方：首屏只留輸入、開始與「更多選項」。 */}
         {only ? null : mode === "bazi" ? (
           <div className="example-row">

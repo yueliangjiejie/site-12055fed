@@ -91,6 +91,24 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
     }
   }, []);
 
+  // 改任一出生欄位後，舊的兩張命盤與討論卡不再對應輸入：立即隱藏，避免誤讀舊結果。
+  function hideStaleResult() {
+    setResult(null);
+    setState("idle");
+    setError("");
+    setCopied(false);
+  }
+  const setAPerson = (next: { y: string; m: string; d: string; t: string; p: string }) => { setA(next); hideStaleResult(); };
+  const setBPerson = (next: { y: string; m: string; d: string; t: string; p: string }) => { setB(next); hideStaleResult(); };
+  // 清空帶入／清空資料：欄位、兩張命盤與討論卡一起回到初始狀態。
+  function clearAll() {
+    setA({ y: "", m: "", d: "", t: "", p: "" });
+    setB({ y: "", m: "", d: "", t: "", p: "" });
+    setCarried(false);
+    hideStaleResult();
+  }
+  const hasInput = [a.y, a.m, a.d, a.t, a.p, b.y, b.m, b.d, b.t, b.p].some((v) => v.trim() !== "");
+
   const gaps: Array<{ id: string; label: string }> = [];
   if (!a.y.trim()) gaps.push({ id: "hehun-a-y", label: `${strings.groupA}·${strings.labelYear}` });
   if (!a.m.trim()) gaps.push({ id: "hehun-a-m", label: `${strings.groupA}·${strings.labelMonth}` });
@@ -221,7 +239,7 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
             <div className="dianba-row" data-hepan-carried>
               <p className="hint">已帶入你在八字排盤頁核對過的生辰（只存在這台裝置），可直接改任一格再算。</p>
               <div className="capability-actions">
-                <button type="button" className="btn-ghost" onClick={() => { setA({ y: "", m: "", d: "", t: "", p: "" }); setB({ y: "", m: "", d: "", t: "", p: "" }); setCarried(false); }}>
+                <button type="button" className="btn-ghost" onClick={clearAll}>
                   清空帶入
                 </button>
               </div>
@@ -229,8 +247,8 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
           ) : null}
           <form id="hehun-form" noValidate onSubmit={runHehun}>
             <fieldset className="group-pair">
-              {personFields(a, setA, "hehun-a", strings.groupA)}
-              {personFields(b, setB, "hehun-b", strings.groupB)}
+              {personFields(a, setAPerson, "hehun-a", strings.groupA)}
+              {personFields(b, setBPerson, "hehun-b", strings.groupB)}
             </fieldset>
             <div className="dianba-row">
               <div className="field">
@@ -245,6 +263,9 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
                 <button type="submit" className="btn-primary primary" data-tool-primary data-jtbd-action>
                   {state === "success" ? "改了生辰，重新合盤" : "排出兩張盤，看對照"}
                 </button>
+                {!carried && hasInput ? (
+                  <button type="button" className="btn-ghost" onClick={clearAll}>清空資料</button>
+                ) : null}
               </div>
             </div>
           </form>

@@ -1215,3 +1215,40 @@ main.page-ground > * { padding-block: var(--space-section) !important; margin-bl
 .compare-card h3 { margin: 0 0 8px; font-size: 16px; }
 .compare-card p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-soft); }
 
+/* —— 修復輪：紅色首屏（/、/bazi/、/hepan/）主按鈕與背景同色，改米金底、深棗紅字 —— */
+.band a.btn-gold {
+  background: #FFE2A3 !important;
+  border-color: #FFE2A3 !important;
+  color: #692419 !important;
+  border-radius: 10px;
+}
+.band a.btn-gold:hover {
+  background: #f3cf82 !important;
+  border-color: #f3cf82 !important;
+  color: #692419 !important;
+}
+.band a.btn-gold:active {
+  background: #e9bd6c !important;
+  border-color: #e9bd6c !important;
+  color: #692419 !important;
+}
+.band a.btn-gold:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+  background: #f3cf82 !important;
+  border-color: #f3cf82 !important;
+  color: #692419 !important;
+}
+
+/* —— 手機 ≤480px：生辰四格（年、月、日、時間）排成整齊 2×2，不溢出 —— */
+@media (max-width: 480px) {
+  .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-grid > .span-2, .field-grid > .span-3, .field-grid > .span-4 { grid-column: span 1; }
+  .field-grid > .field { min-width: 0; }
+  .field-grid > .field .text-input, .field-grid > .field .select { width: 100%; min-width: 0; }
+  .group-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .group-fields .field { min-width: 0; }
+  .group-fields .text-input, .group-fields .select { width: 100%; min-width: 0; }
+}
+
+
