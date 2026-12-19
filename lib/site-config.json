@@ -1617,9 +1617,8 @@
   "contactEmail": "hello@baziturn.com",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },

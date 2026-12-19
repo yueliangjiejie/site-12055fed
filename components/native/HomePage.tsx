@@ -430,11 +430,11 @@ function TopicsSection({ section }: { section: PageSection }) {
           ))}
           <figure className="topic-photo">
             <img
-              alt="庙廊下挂着的一排红灯笼"
-              height={1200}
+              alt="紅色結婚證與白花，象徵和和美美"
+              height={1300}
               loading="lazy"
-              src="/images/temple-lanterns.png"
-              width={900}
+              src="/images/almanac-tongshu.png"
+              width={841}
             />
           </figure>
           {(section.items ?? []).slice(2).map((item) => (
