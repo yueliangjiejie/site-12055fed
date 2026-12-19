@@ -407,7 +407,7 @@
       "index": true,
       "canonical": "/hepan/",
       "navLabel": "八字合盤",
-      "routeArchetype": "article_guide",
+      "routeArchetype": "tool",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
       "compositionIdOrTemplateFamily": "route:/hehun/",
