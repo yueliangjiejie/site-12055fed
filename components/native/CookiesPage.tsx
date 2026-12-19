@@ -1,4 +1,4 @@
-// Cookie 政策页 —— 版式见 LegalDoc（法务文档的共同版式）。
+// Cookie 政策頁 —— 版式見 LegalDoc（法務文件的共同版式）。
 import LegalDoc from "@/components/site/LegalDoc";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";

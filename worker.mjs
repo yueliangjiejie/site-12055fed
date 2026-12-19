@@ -149,6 +149,16 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
+    // 舊合婚路由統一導向新的主要網址 /hepan/（站主整版要求）：/hehun/ 與任何
+    // ?mode=hehun 都 301 到 /hepan/，其餘查詢參數保留。
+    if (/^\/hehun\/?$/i.test(requestUrl.pathname) || requestUrl.searchParams.get("mode") === "hehun") {
+      const search = new URLSearchParams(requestUrl.search);
+      search.delete("mode");
+      const qs = search.toString();
+      const headers = new Headers({ Location: `/hepan/${qs ? `?${qs}` : ""}`, "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff" });
+      if (env.SHIPSITE_ENVIRONMENT !== "production") headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: request.method === "GET" || request.method === "HEAD" ? 301 : 308, headers });
+    }
     // 站点自己的 /api 路由（登录、点题报告、支付、联系表单、行为事件）。
     if (requestUrl.pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env, requestUrl);

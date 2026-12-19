@@ -34,6 +34,7 @@
     "@types/node": "26.0.1",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "opencc-js": "^1.4.2",
     "pdfjs-dist": "4.10.38",
     "sharp": "0.35.5",
     "subset-font": "2.10.0",

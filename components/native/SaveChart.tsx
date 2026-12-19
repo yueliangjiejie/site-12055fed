@@ -1,6 +1,6 @@
 "use client";
-// 保存盘面：把结果区渲染出来的文字导成 .txt 下载，并记一条 result_download 事件。
-// 取的是访客眼前那块结果（fromId 指向的元素）的实际文字，不另算一份，不会和盘面不一致。
+// 儲存盤面：把結果區渲染出來的文字導成 .txt 下載，並記一條 result_download 事件。
+// 取的是訪客眼前那塊結果（fromId 指向的元素）的實際文字，不另算一份，不會和盤面不一致。
 import { trackEvent } from "@/lib/track";
 
 export default function SaveChart({
@@ -30,7 +30,7 @@ export default function SaveChart({
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
-    // export 是漏斗的规范下载事件名，result_download 是站内沿用名，两条都记。
+    // export 是漏斗的規範下載事件名，result_download 是站內沿用名，兩條都記。
     trackEvent("export", { tool, format: "txt" });
     trackEvent("result_download", { tool, format: "txt" });
   }
@@ -40,7 +40,7 @@ export default function SaveChart({
       <button type="button" className="btn-ghost" onClick={save} data-tool-export={tool}>
         {label}
       </button>
-      <span className="save-note">纯文本，便于保存与转发</span>
+      <span className="save-note">純文本，便於儲存與轉發</span>
     </div>
   );
 }

@@ -1,6 +1,6 @@
-// 专题页（子女缘 / 复合 / 方法 / 犯太岁 / 流年 / 合婚 / 紫微）共用的版式：
-// 朱砂页头（h1 + 导语 + 一个回到工具的按钮）→ 一条窄阅读栏（每节 h2 + 正文 /
-// 条目 / 表格）→ 问答 → 结尾把访客送回首页工具。内容全部来自 content/<key>.json。
+// 專題頁（子女緣 / 複合 / 方法 / 犯太歲 / 流年 / 合婚 / 紫微）共用的版式：
+// 硃砂頁頭（h1 + 導語 + 一個回到工具的按鈕）→ 一條窄閱讀欄（每節 h2 + 正文 /
+// 條目 / 表格）→ 問答 → 結尾把訪客送回首頁工具。內容全部來自 content/<key>.json。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -23,7 +23,7 @@ export default function TopicPage({
     strings.topicAsidePoint2,
     strings.topicAsidePoint3,
   ];
-  const showPricingLink = content.topicAside?.showPricingLink ?? true;
+  const showPricingLink = content.topicAside?.showPricingLink ?? false;
 
   return (
     <>
@@ -59,12 +59,21 @@ export default function TopicPage({
                       </p>
                     ))
                 ) : null}
+                {section.flow?.length ? (
+                  <ol className="flow-diagram">
+                    {section.flow.map((step, index) => (
+                      <li key={step.slice(0, 16)}>
+                        <span className="flow-step-index" aria-hidden="true">{index + 1}</span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
                 {section.items?.length ? (
                   <ul className="topic-list">
                     {section.items.map((item) => (
                       <li key={item.title ?? item.body}>
-                        {item.title ? <strong>{item.title}</strong> : null}
-                        {item.title ? " " : null}
+                        {item.title ? <strong className="topic-item-title">{item.title}</strong> : null}
                         <RichText text={item.body} />
                       </li>
                     ))}

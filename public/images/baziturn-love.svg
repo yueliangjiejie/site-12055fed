@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="一對白頭翁相依停在桃花枝上，暖杏色日光下">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="38%" r="85%">
+      <stop offset="0%" stop-color="#FDF7EA"/>
+      <stop offset="62%" stop-color="#FAF1DD"/>
+      <stop offset="100%" stop-color="#F3E3C6"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F9D9A9" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#F7C98F" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#F7C98F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FB79B"/>
+      <stop offset="100%" stop-color="#6E9B84"/>
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A5BCAE"/>
+      <stop offset="100%" stop-color="#7B9F8C"/>
+    </linearGradient>
+    <g id="bloom">
+      <g fill="#F7A6B4" stroke="#E78CA0" stroke-width="1.2">
+        <ellipse cy="-13" rx="9" ry="12.5"/>
+        <ellipse cy="-13" rx="9" ry="12.5" transform="rotate(72)"/>
+        <ellipse cy="-13" rx="9" ry="12.5" transform="rotate(144)"/>
+        <ellipse cy="-13" rx="9" ry="12.5" transform="rotate(216)"/>
+        <ellipse cy="-13" rx="9" ry="12.5" transform="rotate(288)"/>
+      </g>
+      <circle r="5.6" fill="#E8846B"/>
+      <circle r="2.4" fill="#FBE6BE"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0C-6 -12 -3 -21 0 -25C3 -21 6 -12 0 0Z" fill="#EE93A6"/>
+      <path d="M-7 -6C-3 -12 3 -12 7 -6C3 -2 -3 -2 -7 -6Z" fill="#7FA98F"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C13 -8 30 -7 41 1C31 12 12 11 0 0Z" fill="url(#leafGrad)"/>
+      <path d="M3 1C15 -3 28 -3 38 1" stroke="#5F8A73" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="bird">
+      <path d="M-26 -38C-64 -30 -88 -14 -98 8C-84 10 -58 4 -38 -10C-32 -18 -27 -28 -26 -38Z" fill="#5E6B63"/>
+      <path d="M-40 -24C-62 -14 -78 -2 -88 6" stroke="#8DA398" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-6" cy="-56" rx="47" ry="53" fill="#FFFCF4"/>
+      <ellipse cx="-2" cy="-44" rx="33" ry="40" fill="#F7EAD4"/>
+      <circle cx="28" cy="-98" r="35" fill="#FFFCF4"/>
+      <path d="M4 -124C16 -136 34 -136 44 -126C36 -118 20 -116 10 -118Z" fill="#4C4A47"/>
+      <path d="M2 -112C10 -120 22 -122 30 -118" stroke="#4C4A47" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M60 -102L86 -94L60 -86C62 -92 62 -96 60 -102Z" fill="#E58C5B"/>
+      <path d="M60 -94L80 -94" stroke="#C46F42" stroke-width="1.6"/>
+      <circle cx="44" cy="-102" r="7" fill="#33291F"/>
+      <circle cx="46.5" cy="-104.5" r="2.3" fill="#FFFDF7"/>
+      <path d="M-16 -70C10 -82 34 -70 38 -46C22 -32 -8 -28 -28 -40C-30 -52 -27 -63 -16 -70Z" fill="url(#wingGrad)"/>
+      <path d="M-20 -52C0 -44 18 -44 34 -50" stroke="#6C8F7C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M-18 -42C0 -34 16 -34 30 -40" stroke="#6C8F7C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M-14 -6L-14 4M4 -6L4 4" stroke="#9A6A4A" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#paper)"/>
+
+  <!-- 暖杏日光 -->
+  <circle cx="990" cy="132" r="170" fill="url(#sunGlow)"/>
+  <circle cx="990" cy="132" r="84" fill="#F4BC84"/>
+  <circle cx="990" cy="132" r="84" fill="none" stroke="#EFAF74" stroke-width="3" opacity="0.6"/>
+
+  <!-- 淡青遠坡 -->
+  <path d="M0 520C220 470 420 500 640 512C860 524 1030 500 1200 522L1200 630L0 630Z" fill="#DCE7D4" opacity="0.55"/>
+  <path d="M0 560C260 520 560 552 820 548C1000 545 1120 532 1200 546L1200 630L0 630Z" fill="#CDDCC6" opacity="0.5"/>
+
+  <!-- 桃花主枝與小枝 -->
+  <path d="M22 456C210 442 380 436 600 414C790 395 1000 380 1180 402" fill="none" stroke="#8A5A44" stroke-width="11" stroke-linecap="round"/>
+  <path d="M340 434C420 400 500 372 588 366" fill="none" stroke="#8A5A44" stroke-width="7" stroke-linecap="round"/>
+  <path d="M880 388C950 352 1020 322 1096 314" fill="none" stroke="#8A5A44" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- 葉與花 -->
+  <use href="#leaf" transform="translate(118 434) rotate(-18)"/>
+  <use href="#bloom" transform="translate(168 396) scale(1.15)"/>
+  <use href="#bud" transform="translate(226 412)"/>
+  <use href="#bloom" transform="translate(298 362)"/>
+  <use href="#leaf" transform="translate(322 400) rotate(-8)"/>
+  <use href="#bloom" transform="translate(452 380) scale(1.3)"/>
+  <use href="#bud" transform="translate(516 362)"/>
+  <use href="#bloom" transform="translate(584 356) scale(0.9)"/>
+  <use href="#bloom" transform="translate(940 350) scale(1.2)"/>
+  <use href="#leaf" transform="translate(958 372) rotate(-14)"/>
+  <use href="#bloom" transform="translate(1008 316) scale(1.25)"/>
+  <use href="#bud" transform="translate(1074 300)"/>
+  <use href="#bloom" transform="translate(1122 356) scale(0.9)"/>
+  <use href="#leaf" transform="translate(1136 388) rotate(-24)"/>
+
+  <!-- 一對白頭翁：彼此相向、喙尖近近相對 -->
+  <use href="#bird" transform="translate(420 430) rotate(3)"/>
+  <use href="#bird" transform="translate(660 410) scale(-1 0.94) rotate(3)"/>
+  <use href="#bloom" transform="translate(543 322) scale(0.85)"/>
+
+  <!-- 飄落的花瓣 -->
+  <g fill="#F6BCC8" opacity="0.8">
+    <ellipse cx="352" cy="196" rx="10" ry="6" transform="rotate(-24 352 196)"/>
+    <ellipse cx="530" cy="132" rx="8" ry="5" transform="rotate(18 530 132)"/>
+    <ellipse cx="704" cy="216" rx="9" ry="5.5" transform="rotate(-12 704 216)"/>
+    <ellipse cx="256" cy="268" rx="8" ry="5" transform="rotate(30 256 268)"/>
+    <ellipse cx="876" cy="238" rx="8" ry="5" transform="rotate(24 876 238)"/>
+  </g>
+</svg>

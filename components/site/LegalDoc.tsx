@@ -1,6 +1,6 @@
-// 法务页（隐私 / 条款 / Cookie）的共同文档版式：
-// 窄朱砂横幅 + 居中阅读栏，逐节渲染 content.sections，正文里的
-// [文字](链接) 由 RichText 处理。三页各有一个很薄的入口文件。
+// 法務頁（隱私 / 條款 / Cookie）的共同文件版式：
+// 窄硃砂橫幅 + 居中閱讀欄，逐節渲染 content.sections，正文裡的
+// [文字](連結) 由 RichText 處理。三頁各有一個很薄的入口檔案。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";

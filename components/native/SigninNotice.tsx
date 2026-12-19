@@ -1,7 +1,7 @@
 "use client";
-// /?signin=not_configured：登录服务还没开通时，/api/auth/google/start 把浏览器
-// 送回首页并带上这个参数，首页在这里用一句正常说明（不是错误提示、不是 role="alert"）
-// 告诉访客登录尚未开通，并说明免费功能照常可用。
+// /?signin=not_configured：登入服務還沒開通時，/api/auth/google/start 把瀏覽器
+// 送回首頁並帶上這個引數，首頁在這裡用一句正常說明（不是錯誤提示、不是 role="alert"）
+// 告訴訪客登入尚未開通，並說明免費功能照常可用。
 import { useEffect, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 

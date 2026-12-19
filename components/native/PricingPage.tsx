@@ -1,6 +1,6 @@
-// 会员方案与价格 —— 两张方案卡（免费 / 会员）并排，会员卡带首月价大字、
-// 划线原价与「之后」小字；支付尚未接入，会员卡暂以「即将开通」占位，不设结账入口；
-// 下方是三列对照表与账单问答。
+// 會員方案與價格 —— 兩張方案卡（免費 / 會員）並排，會員卡帶首月價大字、
+// 劃線原價與「之後」小字；支付尚未接入，會員卡暫以「即將開通」佔位，不設結賬入口；
+// 下方是三列對照表與賬單問答。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -17,7 +17,7 @@ export default function PricingPage({
 }) {
   const strings = uiStringsFor(config.language ?? "zh");
   // Sections are looked up by id, not by position, so the content file can grow
-  // (行情怎么看 / 本站的收法) without re-numbering this page's blocks.
+  // (行情怎麼看 / 本站的收法) without re-numbering this page's blocks.
   const sections = content.sections ?? [];
   const plans = sections.find((s) => s.id === "plans");
   const marketPrice = sections.find((s) => s.id === "market-price");
@@ -44,7 +44,7 @@ export default function PricingPage({
           </p>
         </div>
         <figure className="band-media">
-          <img alt="翻开的通书（老黄历）" height={1300} loading="lazy" src="/images/almanac-tongshu.png" width={841} />
+          <img alt="翻開的通書（老黃曆）" height={1300} loading="lazy" src="/images/almanac-tongshu.png" width={841} />
         </figure>
       </div>
       <main id="main" className="page-ground">
@@ -77,12 +77,12 @@ export default function PricingPage({
                 {memberFeatures.map((feature) => (
                   <li key={feature}><RichText text={feature} /></li>
                 ))}
-                <li>首月价仅限新客户一次</li>
+                <li>首月價僅限新客戶一次</li>
               </ul>
               <p className="plan-soon">{strings.comingSoon}</p>
             </article>
           </div>
-          {/* 报价旁的真实证明：近 7 天结果数从本站事件记录实时读出，接口不可用就整行不渲染。 */}
+          {/* 報價旁的真實證明：近 7 天結果數從本站事件記錄即時讀出，介面不可用就整行不渲染。 */}
           <p className="trust-line"><ResultsCount /></p>
           <p className="trust-line">{strings.trustLine}</p>
         </section>
@@ -91,13 +91,43 @@ export default function PricingPage({
             <div className="container">
               <h2 id={marketPrice.id}>{marketPrice.title}</h2>
               <p className="section-body"><RichText text={marketPrice.body} /></p>
-              <ul className="topic-list">
-                {marketPrice.items?.map((item) => (
-                  <li key={item.title}>
-                    <strong>{item.title}</strong> <RichText text={item.body} />
-                  </li>
-                ))}
-              </ul>
+              {marketPrice.table ? (
+                <div className="table-wrap">
+                  <table>
+                    {marketPrice.table.caption ? (
+                      <caption>{marketPrice.table.caption}</caption>
+                    ) : null}
+                    <thead>
+                      <tr>
+                        {marketPrice.table.columns.map((column) => (
+                          <th key={column} scope="col">{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {marketPrice.table.rows.map((row, index) => (
+                        <tr key={`${marketPrice.id}-${index}`}>
+                          {row.cells.map((cell, cellIndex) =>
+                            cellIndex === 0 ? (
+                              <th key={cellIndex} scope="row">{cell}</th>
+                            ) : (
+                              <td key={cellIndex}><RichText text={cell} /></td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <ul className="topic-list">
+                  {marketPrice.items?.map((item) => (
+                    <li key={item.title}>
+                      <strong className="topic-item-title">{item.title}</strong> <RichText text={item.body} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </section>
         ) : null}
@@ -109,7 +139,7 @@ export default function PricingPage({
               <ul className="topic-list">
                 {ourPrice.items?.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong> <RichText text={item.body} />
+                    <strong className="topic-item-title">{item.title}</strong> <RichText text={item.body} />
                   </li>
                 ))}
               </ul>
