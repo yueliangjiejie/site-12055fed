@@ -1,6 +1,6 @@
 // 點題報告（本地解讀版）——合婚、複合、子女緣、流年四個免費題目的逐段報告，
 // 全部在訪客瀏覽器本地生成：只引用真實排盤資料（四柱、五行、十神、日柱關係），
-// 確定性規則句庫，不髮網絡請求、不用大模型。財運題的雲端深度報告是會員項，
+// 確定性規則句庫，不髮網絡請求、不用大模型。財運題的雲端深度報告尚未開通，
 // 仍走 /api/report/generate（未登入由服務端答 401，見 plan/backend-contract.md）。
 import {
   BRANCHES,
@@ -22,7 +22,7 @@ const CLASH_PAIRS = new Set(["子午", "醜未", "寅申", "卯酉", "辰戌", "
 
 const FREE_TOPICS = ["合婚", "複合", "子女緣", "流年"] as const;
 
-/** 該題目是否屬於本地免費報告（財運是會員雲端題目，不在其列）。 */
+/** 該題目是否屬於本地免費報告（財運是雲端題目，尚未開通，不在其列）。 */
 export function isFreeTopic(topic: string): boolean {
   return (FREE_TOPICS as readonly string[]).includes(topic);
 }
@@ -179,6 +179,6 @@ export function buildLocalReport(topic: string, chart: BaziResult, partner: Part
     title: `${topic}點題報告（本地解讀版）`,
     paragraphs,
     sourceNote:
-      "本報告由本站確定性規則引擎在你的瀏覽器本地生成：引用上面這張真實排盤資料，不含大模型、不髮網絡請求、不計次數。合婚、複合、子女緣、流年四題免費；財運題的雲端深度報告屬會員項，會員方案開通前暫不可用。命理解讀供參考娛樂，不構成醫療、財務或法律建議。",
+      "本報告由本站確定性規則引擎在你的瀏覽器本地生成：引用上面這張真實排盤資料，不含大模型、不髮網絡請求、不計次數。合婚、複合、子女緣、流年四題免費；財運題的雲端深度報告尚未開通，開通前暫不可用。命理解讀供參考娛樂，不構成醫療、財務或法律建議。",
   };
 }

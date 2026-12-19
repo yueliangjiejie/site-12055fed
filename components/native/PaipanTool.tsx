@@ -463,7 +463,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample, only = f
       trackEvent("task_complete", { tool: "dianba-report" });
       return;
     }
-    // 財運：雲端深度報告是會員項，服務端校驗登入與 60 次/月額度；未登入答 401。
+    // 財運：雲端深度報告尚未開通，服務端擋下未開通的請求；免費排盤不受影響。
     setDianbaMessage("");
     setDianbaState("working");
     const timer = setInterval(() => setStage((s) => Math.min(s + 1, 2)), 1800);
@@ -502,7 +502,7 @@ export default function PaipanTool({ strings, middleHead, phoneExample, only = f
           topic,
           title: `${topic}點題報告（雲端版）`,
           paragraphs,
-          sourceNote: "雲端深度報告由大模型只讀這張盤的結構化資料撰寫，排盤本身不含 AI；屬會員項，按每月 60 次計額。",
+          sourceNote: "雲端深度報告由大模型只讀這張盤的結構化資料撰寫，排盤本身不含 AI；該功能尚未開通。",
         });
         setDianbaState("success");
         trackEvent("task_complete", { tool: "dianba-report" });

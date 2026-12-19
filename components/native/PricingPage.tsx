@@ -1,5 +1,5 @@
-// 會員方案與價格 —— 兩張方案卡（免費 / 會員）並排，會員卡帶首月價大字、
-// 劃線原價與「之後」小字；支付尚未接入，會員卡暫以「即將開通」佔位，不設結賬入口；
+// 會員方案與價格 —— 兩張方案卡（免費 / 會員）並排；支付尚未接入，會員卡以「即將開通」佔位，
+// 只列不含價格的權益說明，不設結賬入口；
 // 下方是三列對照表與賬單問答。
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
@@ -66,18 +66,11 @@ export default function PricingPage({
             <article className="plan-card plan-card--featured">
               <p className="plan-badge">{strings.mostPopular}</p>
               <h3>{member?.title}</h3>
-              <p className="price-figure">
-                $4.9<span className="price-period">/首月</span>
-              </p>
-              <p className="price-line">
-                <s className="price-strike">$8.90</s>
-                <span className="price-then">{strings.thenPrice} $8.9/月</span>
-              </p>
+              <p className="price-figure price-figure--soon">{strings.comingSoon}</p>
               <ul className="plan-features">
                 {memberFeatures.map((feature) => (
                   <li key={feature}><RichText text={feature} /></li>
                 ))}
-                <li>首月價僅限新客戶一次</li>
               </ul>
               <p className="plan-soon">{strings.comingSoon}</p>
             </article>
