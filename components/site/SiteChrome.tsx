@@ -79,6 +79,11 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; path?: str
               {config.brandName}
             </a>
             <p className="footer-blurb">{strings.footerBlurb}</p>
+            {config.contactEmail ? (
+              <p className="footer-contact">
+                <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+              </p>
+            ) : null}
           </div>
           {(config.footerGroups ?? []).map((group) => (
             <nav className="footer-group" key={group.title} aria-label={group.title}>
