@@ -16,8 +16,12 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
   // 當前路徑由 usePathname 得出；currentPath 僅作可選覆蓋（如平臺殼元件傳入）。
   const pathname = usePathname();
   const path = currentPath ?? (pathname || "/");
-  const nav = config.nav ?? [];
-  const more = config.navMore ?? [];
+  // 導航固定三項：首頁、八字排盤、八字合盤。不讀 config.nav（平台補寫的舊導航一律不出現）。
+  const nav: { label: string; href: string }[] = [
+    { label: "首頁", href: "/" },
+    { label: "八字排盤", href: "/bazi/" },
+    { label: "八字合盤", href: "/hepan/" },
+  ];
   const link = (item: { label: string; href: string }, extra?: string) => (
     <a
       key={item.href + (extra ?? "")}
@@ -42,14 +46,6 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
         </a>
         <nav className="nav-group" aria-label="主導航">
           {nav.map((item) => link(item))}
-          {more.length > 0 && (
-            <details className="nav-more">
-              <summary>更多主題</summary>
-              <div className="menu-panel nav-more-panel">
-                {more.map((item) => link(item))}
-              </div>
-            </details>
-          )}
         </nav>
         <button
           type="button"
@@ -70,7 +66,6 @@ export function SiteHeader({ config, strings, currentPath }: { config: SiteConfi
       </div>
       <nav id="mobile-nav" className="menu-panel mobile-nav-panel" hidden={!open} aria-label="手機導航">
         {nav.map((item) => link(item, undefined))}
-        {more.map((item) => link(item, undefined))}
       </nav>
     </header>
   );
@@ -89,6 +84,11 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; path?: str
               {config.brandName}
             </a>
             <p className="footer-blurb">{strings.footerBlurb}</p>
+            {config.contactEmail ? (
+              <p className="footer-contact">
+                <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+              </p>
+            ) : null}
           </div>
           {(config.footerGroups ?? []).map((group) => (
             <nav className="footer-group" key={group.title} aria-label={group.title}>

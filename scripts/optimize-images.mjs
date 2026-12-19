@@ -80,6 +80,35 @@ async function allOnDisk(variants) {
 }
 
 const sharp = await loadSharp();
+
+// 原創首屏與分享插圖：baziturn-love.svg → public/images/baziturn-love.png
+// （1200x630、米白底、無文字）。og:image 與 twitter:image 需要點陣圖
+// （SVG 分享卡在 Facebook、X、LINE 不顯示），同一份原創插畫也作為首頁
+// 首屏右側配圖。同一 SVG 位元組每次編碼出同一張 PNG；已是 1200x630 時不重寫。
+if (sharp) {
+  try {
+    const loveSvg = join(IMAGES_ROOT, "baziturn-love.svg");
+    const lovePng = join(IMAGES_ROOT, "baziturn-love.png");
+    const loveBytes = await readFile(loveSvg);
+    let loveMeta = null;
+    try {
+      loveMeta = await sharp(lovePng).metadata();
+    } catch {
+      loveMeta = null;
+    }
+    if (loveMeta?.width !== 1200 || loveMeta?.height !== 630) {
+      await sharp(loveBytes, { density: 144 })
+        .resize(1200, 630, { fit: "cover" })
+        .flatten({ background: "#FBF3E4" })
+        .png({ compressionLevel: 9 })
+        .toFile(lovePng);
+      console.log("optimize-images: baziturn-love.svg → baziturn-love.png (1200x630)");
+    }
+  } catch (error) {
+    console.warn(`optimize-images: baziturn-love.png not regenerated (${error?.message ?? error})`);
+  }
+}
+
 const manifest = {};
 let variantCount = 0;
 let reused = 0;

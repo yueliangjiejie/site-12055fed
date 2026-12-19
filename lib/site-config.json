@@ -1623,7 +1623,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [],
-  "ogImage": "/images/hero-xiang.png",
+  "ogImage": "/images/baziturn-love.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -1671,6 +1671,7 @@
     }
   ],
   "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站為獨立運營的排盤工具站，與任何命理機構或大師無關。",
+  "contactEmail": "hello@baziturn.com",
   "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",

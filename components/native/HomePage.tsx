@@ -20,24 +20,35 @@ export default function HomePage({ content, config }: { content: PageContent; co
     <>
       <div className="band">
         <SiteHeader config={config} strings={strings} />
-        <div className="container">
-          <h1>{content.h1}</h1>
-          <p className="hero-lede">
-            <RichText text={content.heroText} />
-          </p>
-          <div className="hero-actions">
-            {primaryCta ? (
-              <a className="btn-gold" href={primaryCta.href}>{primaryCta.label}</a>
-            ) : null}
-            {secondaryCta ? (
-              <a className="btn-ghost" href={secondaryCta.href}>{secondaryCta.label}</a>
-            ) : null}
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <h1>{content.h1}</h1>
+            <p className="hero-lede">
+              <RichText text={content.heroText} />
+            </p>
+            <div className="hero-actions">
+              {primaryCta ? (
+                <a className="btn-gold" href={primaryCta.href}>{primaryCta.label}</a>
+              ) : null}
+              {secondaryCta ? (
+                <a className="btn-ghost" href={secondaryCta.href}>{secondaryCta.label}</a>
+              ) : null}
+            </div>
+            <p className="hero-note">免費、免註冊：排盤在你自己的裝置上用曆法算出，不用聯網。</p>
           </div>
-          <p className="hero-note">免費、免註冊：排盤在你自己的裝置上用曆法算出，不用聯網。</p>
+          <figure className="hero-art">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/baziturn-love.svg"
+              alt="一對白頭翁相依停在桃花枝上，暖杏色日光下"
+              width={1200}
+              height={630}
+            />
+          </figure>
         </div>
       </div>
       <main id="main" className="page-ground">
-        <PaipanTool strings={strings} />
+        <PaipanTool strings={strings} only />
         <article className="container topic-layout">
           <div className="topic-prose">
             {sections.map((section) => (
