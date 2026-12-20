@@ -39,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/fuhe/": TopicPage,
   "/methodology/": TopicPage,
   "/taisui/": TopicPage,
+  "/taisui/shengxiao/": TopicPage,
   "/liunian/": TopicPage,
   "/hehun/": TopicPage,
   "/ziwei-paipan/": TopicPage,

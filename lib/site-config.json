@@ -427,6 +427,17 @@
       "lastModified": "2026-12-20",
       "h1": "八字合盤",
       "heroText": "把兩個人的生辰並排排出兩張四柱盤：年支與日支的六沖、五行互補與年差一目了然，再依情境給你可討論的話題。"
+    },
+    {
+      "path": "/taisui/shengxiao/",
+      "contentKey": "taisui-shengxiao",
+      "role": "detail",
+      "title": "犯太歲生肖查詢｜2027 丁未年誰犯太歲、怎麼自查",
+      "description": "2027 丁未年哪些生肖犯太歲？本頁整理值太歲、沖太歲等犯太歲生肖對照表，教你用出生年支自查、依立春年界判斷年初年末出生的自己是否犯太歲，並說明安太歲、攝太歲等傳統習俗的由來與當代看待方式，最後用站內免費排盤即可當場核對自己的年柱地支。",
+      "index": true,
+      "navLabel": "犯太歲生肖",
+      "lastModified": "2026-12-20",
+      "canonical": "/taisui/shengxiao/"
     }
   ],
   "nav": [
