@@ -78,6 +78,8 @@ export type PageContent = {
   /** Topic-page overrides: FAQ heading and the sidebar card, per page. */
   faqTitle?: string;
   topicAside?: { title?: string; points?: string[]; showPricingLink?: boolean };
+  /** Optional per-page override for the shared closing block on topic pages. */
+  topicClosing?: { title?: string; body?: string };
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];

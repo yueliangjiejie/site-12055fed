@@ -105,6 +105,9 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 </dl>
               </section>
             ) : null}
+            <p className="updated-line">
+              {strings.lastUpdated} <time dateTime="2026-12-20">2026-12-20</time>
+            </p>
           </div>
         </article>
       </main>

@@ -62,9 +62,24 @@ export default function ContactPage({
               {content.sections?.map((section) => (
                 <section className="contact-topic" id={section.id} key={section.id}>
                   <h2>{section.title}</h2>
-                  <p>
-                    <RichText text={section.body} />
-                  </p>
+                  {section.body ? (
+                    <p>
+                      <RichText text={section.body} />
+                    </p>
+                  ) : null}
+                  {section.items?.length ? (
+                    <ol className="flow-diagram">
+                      {section.items.map((item, index) => (
+                        <li key={item.title}>
+                          <span className="flow-step-index" aria-hidden="true">{index + 1}</span>
+                          <span>
+                            <strong>{item.title}</strong>：
+                            <RichText text={item.body} />
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
                   {section.table ? (
                     <div className="table-wrap">
                       <table>

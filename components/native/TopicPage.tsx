@@ -138,11 +138,6 @@ export default function TopicPage({
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-              {cta ? (
-                <a className="btn-gold topic-aside-cta" href={cta.href}>
-                  {cta.label}
-                </a>
-              ) : null}
               {showPricingLink && cta ? (
                 <a className="quiet-link" href="/pricing/">
                   {strings.seePlans}
@@ -153,8 +148,8 @@ export default function TopicPage({
         </article>
         <section className="closing-entry topic-closing">
           <div className="container">
-            <h2>{strings.topicClosingTitle}</h2>
-            <p>{strings.topicClosingBody}</p>
+            <h2>{content.topicClosing?.title ?? strings.topicClosingTitle}</h2>
+            <p><RichText text={content.topicClosing?.body ?? strings.topicClosingBody} /></p>
             {cta ? (
               <a className="btn-gold" href={cta.href}>
                 {cta.label}
