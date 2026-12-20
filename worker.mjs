@@ -144,8 +144,13 @@ import { handleApi } from "./backend/router.mjs";
 // 所以文档级片段在 Worker 注入，而不是渲染进静态导出的页面。
 import { TRACKING_SNIPPET_JS } from "./backend/tracking-snippet.mjs";
 
-export default {
-  async fetch(request, env, ctx) {
+// 交付可靠性：fetch 只做一件事——呼叫 handleRequest 並捕捉任何未預期的例外。
+// 過去若處理途中拋錯（例如注入追蹤片段前讀取 HTML 本文時串流出錯），執行環境
+// 會直接斷線，訪客看到 ERR_CONNECTION_CLOSED 而不是任何回應（QA
+// run_9439579b-774-infra-qa 對 / 的觀察）。任何內部失敗都退回資產層重取一次；
+// 連資產層也失敗時，仍回一個最小 503 文字回應——連線永不被丟下。此為交付路徑
+// 的防護，不改變任何路由、內容或應用邏輯：handleRequest 的行為與過去完全一致。
+async function handleRequest(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
@@ -244,5 +249,39 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    let response;
+    try {
+      response = await handleRequest(request, env, ctx);
+    } catch (error) {
+      const path = new URL(request.url).pathname;
+      console.warn(`fetch-fallback:${path}: ${error?.message ?? error}`);
+      try {
+        const asset = await env.ASSETS.fetch(request);
+        const headers = new Headers(asset.headers);
+        headers.set("X-Content-Type-Options", "nosniff");
+        headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        if (env.SHIPSITE_ENVIRONMENT !== "production") {
+          headers.set("X-Robots-Tag", "noindex, nofollow");
+        }
+        response = new Response(asset.body, { status: asset.status || 200, headers });
+      } catch (fallbackError) {
+        console.warn(`fetch-fallback-assets-failed:${path}: ${fallbackError?.message ?? fallbackError}`);
+        const headers = new Headers({
+          "Content-Type": "text/plain; charset=utf-8",
+          "Retry-After": "30",
+          "X-Content-Type-Options": "nosniff",
+        });
+        headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+        if (env.SHIPSITE_ENVIRONMENT !== "production") {
+          headers.set("X-Robots-Tag", "noindex, nofollow");
+        }
+        response = new Response("服務暫時無法回應，請稍後重新整理。\nService temporarily unavailable, please retry.\n", { status: 503, headers });
+      }
+    }
+    return response;
   },
 };

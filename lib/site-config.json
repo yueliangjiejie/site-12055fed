@@ -1,5 +1,5 @@
 {
-  "title": "命盤轉角 BaZiTurn｜免費八字排盤與雙人合盤",
+  "title": "命盤轉角 BaZiTurn｜免費八字算命排盤與雙人合盤",
   "description": "免費免登入的八字排盤與雙人合盤：四柱、五行與六沖對照排在你自己的裝置上，看懂兩個人的相處方式，想清楚下一步。",
   "brandName": "命盤轉角 BaZiTurn",
   "domain": "baziturn.com",
@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "命盤轉角 BaZiTurn｜免費八字排盤與雙人合盤",
+      "title": "命盤轉角 BaZiTurn｜免費八字算命排盤與雙人合盤",
       "description": "免費、免註冊：先排自己的八字命盤，再把兩個人的生辰並排合盤，看懂相處方式、準備婚前該聊的事。看懂命盤，想清楚下一步。",
       "index": true,
       "canonical": "/",
@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "免費使用說明｜命盤轉角 BaZiTurn",
+      "title": "八字算命多少錢？免費使用說明｜命盤轉角 BaZiTurn",
       "description": "單人排盤與雙人合盤各能看到什麼、有什麼限制：免費、免註冊，排盤在你的裝置上用曆法計算；本站目前沒有付費方案。",
       "index": true,
       "canonical": "/pricing/",
