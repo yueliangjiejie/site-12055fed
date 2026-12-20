@@ -1681,6 +1681,7 @@
   },
   "analyticsTags": {
     "ga4": "G-5RHPMJFDHZ",
+    "cloudflare": "a7faf47c5ae44713b98176c270bfa8a2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "baziturn.com"
