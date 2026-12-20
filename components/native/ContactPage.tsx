@@ -32,12 +32,25 @@ export default function ContactPage({
             </div>
           ) : null}
           <p className="updated-line" data-shipsite-updated>
-            {strings.lastUpdated} <time dateTime={new Date().toISOString().slice(0, 10)}>{new Date().toISOString().slice(0, 10)}</time>
+            {strings.lastUpdated} <time dateTime="2026-12-20">2026-12-20</time>
           </p>
         </div>
-        <figure className="band-media">
-          <img alt="攤開的信紙與毛筆" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />
-        </figure>
+          <figure className="band-media">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <picture>
+              <source
+                type="image/avif"
+                srcSet="/images/derived/contact-letter.w480.avif 480w, /images/derived/contact-letter.w960.avif 960w, /images/derived/contact-letter.w1440.avif 1440w"
+                sizes="(max-width: 700px) 92vw, 1100px"
+              />
+              <source
+                type="image/webp"
+                srcSet="/images/derived/contact-letter.w480.webp 480w, /images/derived/contact-letter.w960.webp 960w, /images/derived/contact-letter.w1440.webp 1440w"
+                sizes="(max-width: 700px) 92vw, 1100px"
+              />
+              <img alt="攤開的信紙與毛筆" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />
+            </picture>
+          </figure>
       </div>
       <main id="main" className="page-ground">
         <section className="section">
