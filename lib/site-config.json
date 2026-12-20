@@ -47,11 +47,11 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "會員方案與價格｜八字算命 — 八字算命多少钱",
-      "description": "八字算命多少錢、行情怎麼看：排盤與人工解讀的收費差別；免費排盤永遠免註冊、不限次數，會員方案尚未開通，開通前全站免費使用。",
+      "title": "免費使用說明｜命盤轉角 BaZiTurn",
+      "description": "單人排盤與雙人合盤各能看到什麼、有什麼限制：免費、免註冊，排盤在你的裝置上用曆法計算；本站目前沒有付費方案。",
       "index": true,
       "canonical": "/pricing/",
-      "navLabel": "價格",
+      "navLabel": "免費使用說明",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "index",
@@ -71,16 +71,16 @@
       "copyContractRef": "copy:0428f9fbd26f85b17a19311e9cf7d217e830ec0829887a37c4f38f13d8195d4b",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "聯絡我們｜八字算命",
-      "description": "向八字算命站長留言：排盤結果報錯、隱私刪除或功能建議。說明問題與輸入，站長會檢視並回復。",
+      "title": "聯絡我們｜命盤轉角 BaZiTurn",
+      "description": "排盤結果報錯、隱私權問題或功能建議，透過表單留言給我們；回報時可用虛構日期與去識別畫面說明，請勿附上雙方真實生辰。",
       "index": true,
       "canonical": "/contact/",
-      "navLabel": "聯絡我們｜八字算命",
+      "navLabel": "聯絡我們",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -98,16 +98,16 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "隱私政策｜八字算命",
-      "description": "八字算命如何處理你的出生資訊與排盤資料：排盤在你自己的裝置上用曆法算出，不用聯網，付費報告生成時的資料處理與刪除方式說明。",
+      "title": "隱私權政策｜命盤轉角 BaZiTurn",
+      "description": "排盤在你的裝置上用曆法計算、不需連線；自願帶入合盤的生辰暫存於分頁並在讀取後清除；聯絡留言與匿名統計的處理範圍說明。",
       "index": true,
       "canonical": "/privacy/",
-      "navLabel": "隱私政策｜八字算命",
+      "navLabel": "隱私權政策",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -125,16 +125,16 @@
       "copyContractRef": "copy:1545ffd658fc49f73858faa19be2bf322db3221268138ceb38b40e8346aae5e0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "服務條款｜八字算命",
-      "description": "八字算命的服務條款：命理內容僅供參考，會員方案尚未開通，開通前全站免費；免費排盤免註冊、不限次數。",
+      "title": "服務條款｜命盤轉角 BaZiTurn",
+      "description": "命盤轉角 BaZiTurn 的使用條款：命理內容僅供參考，全站免費、免註冊；資料留在你的裝置上，服務按現況提供。",
       "index": true,
       "canonical": "/terms/",
-      "navLabel": "服務條款｜八字算命",
+      "navLabel": "服務條款",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -152,16 +152,16 @@
       "copyContractRef": "copy:3982787ddd61980fb09e664c6190142143ac4e59abcf87de03c2bba332beb164",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie 政策｜八字算命",
-      "description": "八字算命如何使用瀏覽器儲存：儲存排盤偏好等資料，以及如何在你的瀏覽器裡清除這些資料。",
+      "title": "Cookie 與本機儲存說明｜命盤轉角 BaZiTurn",
+      "description": "本站不使用非必要 Cookie：說明排盤偏好與自願帶入的分頁暫存如何存在你的瀏覽器，以及怎麼清除。",
       "index": true,
       "canonical": "/cookies/",
-      "navLabel": "Cookie 政策｜八字算命",
+      "navLabel": "Cookie 政策",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -179,13 +179,13 @@
       "copyContractRef": "copy:b0e3c6b3db1d6a61b2de914e27b8a7a56be0bc48acfd4c4d38f478cb6beaeb60",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/zinv-yuan/",
       "contentKey": "zinv-yuan",
-      "title": "八字子女緣排盤｜免費看子女緣",
-      "description": "輸入生辰免費排出四柱，從子女宮（時柱）、食傷與流年看子女緣的厚薄與相處節奏；想看完整解讀，可在首頁生成點題報告。",
+      "title": "八字子女緣怎麼看｜時柱與食傷的傳統讀法｜命盤轉角 BaZiTurn",
+      "description": "從子女宮（時柱）與食傷的傳統讀法理解子女緣；是否生育與照顧分工是兩人自己的決定。免費排盤查你的四柱，本站不預測生育。",
       "index": true,
       "canonical": "/zinv-yuan/",
       "navLabel": "子女緣",
@@ -206,16 +206,16 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/fuhe/",
       "contentKey": "fuhe",
-      "title": "八字看複合｜你們還有緣分嗎",
-      "description": "把兩個人的生辰並排排出合盤：日支相合還是相沖、五行互補還是相耗、年差幾歲，免費看；完整複合解讀在首頁生成點題報告。",
+      "title": "復合前該談什麼｜用合盤整理相處與底線｜命盤轉角 BaZiTurn",
+      "description": "想復合，先把話談開：界線、分開原因、見面步調的對話例，再用免費雙人合盤對照日支衝合與五行互補；本站不預測復合結果。",
       "index": true,
       "canonical": "/fuhe/",
-      "navLabel": "看複合",
+      "navLabel": "復合前該談什麼",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -233,13 +233,13 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/methodology/",
       "contentKey": "methodology",
-      "title": "排盤方法與原理｜盤是怎麼算出來的",
-      "description": "年柱按立春、月柱按節氣、時柱用真太陽時校正經度併疊加 1986–1991 夏令時：本站排盤的每一步依據與自檢方式。",
+      "title": "排盤方法｜四柱怎麼算、未知時辰與六沖怎麼核對｜命盤轉角 BaZiTurn",
+      "description": "本站排盤的每一步：年柱按立春、月柱按節氣、時柱用真太陽時校正；時辰不詳只排三柱，日支六沖怎麼查、怎麼核對。",
       "index": true,
       "canonical": "/methodology/",
       "navLabel": "排盤原理",
@@ -260,13 +260,13 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/taisui/",
       "contentKey": "taisui",
-      "title": "犯太歲生肖查詢｜今年哪些生肖犯太歲",
-      "description": "2026 丙午年犯太歲的生肖是馬、鼠、牛、兔：值、衝、害、破各自的來由與分量，以及怎麼放回自己的盤裡看。",
+      "title": "犯太歲是什麼｜2026 丙午年生肖查詢｜命盤轉角 BaZiTurn",
+      "description": "2026 丙午年值太歲的是馬，沖鼠、害牛、破兔：值、沖、害、破的來由與常見說法，以及怎麼用免費排盤對照自己的年柱。",
       "index": true,
       "canonical": "/taisui/",
       "navLabel": "犯太歲",
@@ -287,13 +287,13 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/liunian/",
       "contentKey": "liunian",
-      "title": "2027流年運勢｜丁未年運程免費查",
-      "description": "2027 年是丁未年。把丁未放回你的四柱，看它與日主的十神關係、與大運疊加的方向；免費排盤給四柱、十神與五行分佈，頁面附丁未年逐月要點與犯太歲生肖。",
+      "title": "2027 丁未流年怎麼看｜流年干支與十神對照｜命盤轉角 BaZiTurn",
+      "description": "流年是當年的干支：2027 丁未年的基本資料、與五種日主的十神關係對照、逐月刑沖合害與犯太歲生肖；用免費排盤排出自己的四柱來對照。",
       "index": true,
       "canonical": "/liunian/",
       "navLabel": "流年運勢",
@@ -314,13 +314,13 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/hehun/",
       "contentKey": "hehun",
-      "title": "八字合婚排盤｜兩人命盤免費對照",
-      "description": "看懂日支衝合、五行互補與年柱差在傳統合婚裡怎麼讀；雙人合盤工具請到 /hepan/ 免費排出兩張四柱盤。",
+      "title": "八字合婚到哪裡排｜雙人合盤在 /hepan/｜命盤轉角 BaZiTurn",
+      "description": "舊合婚頁已整併：日支衝合、五行互補與年柱差的讀法，請到雙人合盤頁免費排出兩張四柱盤對照。",
       "index": false,
       "canonical": "/hehun/",
       "navLabel": "合婚排盤",
@@ -341,16 +341,16 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/ziwei-paipan/",
       "contentKey": "ziwei-paipan",
-      "title": "紫微斗數排盤線上｜免費十二宮命盤與簡讀",
-      "description": "輸入生辰當場排出紫微斗數十二宮，十四主星落宮與每宮一句簡讀，安星按傳統規則，排盤在你自己的裝置上用曆法算出，不用聯網。",
+      "title": "紫微斗數與八字排盤差在哪｜本站只提供八字｜命盤轉角 BaZiTurn",
+      "description": "紫微斗數排十二宮、八字排四柱：兩種術數怎麼分工、各自適合的問題，以及為什麼本站只做八字排盤與雙人合盤。",
       "index": true,
       "canonical": "/ziwei-paipan/",
-      "navLabel": "紫微排盤",
+      "navLabel": "紫微與八字",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -368,7 +368,7 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-02"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/bazi/",
@@ -443,7 +443,7 @@
       "href": "/hepan/"
     },
     {
-      "label": "價格",
+      "label": "免費使用說明",
       "href": "/pricing/"
     },
     {
@@ -451,7 +451,7 @@
       "href": "/zinv-yuan/"
     },
     {
-      "label": "看複合",
+      "label": "復合前該談什麼",
       "href": "/fuhe/"
     },
     {
@@ -467,7 +467,7 @@
       "href": "/liunian/"
     },
     {
-      "label": "紫微排盤",
+      "label": "紫微與八字",
       "href": "/ziwei-paipan/"
     }
   ],
@@ -1647,6 +1647,14 @@
       "title": "幫助",
       "links": [
         {
+          "label": "排盤原理",
+          "href": "/methodology/"
+        },
+        {
+          "label": "免費使用說明",
+          "href": "/pricing/"
+        },
+        {
           "label": "聯絡我們",
           "href": "/contact/"
         }
@@ -1670,7 +1678,7 @@
       ]
     }
   ],
-  "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站為獨立運營的排盤工具站，與任何命理機構或大師無關。",
+  "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站獨立營運，與任何命理機構或大師無關。",
   "contactEmail": "hello@baziturn.com",
   "attribution": false,
   "freeFirstLaunch": {
@@ -1681,6 +1689,8 @@
   },
   "analyticsTags": {
     "ga4": "G-5RHPMJFDHZ",
+    "clarity": "zvwc9g2eyk",
+    "cloudflare": "a7faf47c5ae44713b98176c270bfa8a2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "baziturn.com"
