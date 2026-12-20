@@ -81,7 +81,7 @@ const zhTW: UiStrings = {
   topicAsidePoint2: "四柱、十神、五行與日主簡讀當場排出，附逐柱說明",
   topicAsidePoint3: "全站免費：單人排盤與雙人合盤都不需要帳號",
   topicClosingTitle: "先把盤排出來，再談結論",
-  topicClosingBody: "免費排盤免註冊、不計次數，盤在你自己的裝置上用曆法算出，不用連上網路，結果當場顯示。",
+  topicClosingBody: "免費排盤免註冊、不計次數，結果當場顯示；單人四柱與雙人對照用的是同一套曆法算法。",
   seePlans: "看免費使用說明",
   planFreeTag: "免費使用，不需要帳號",
   mostPopular: "付費方案",

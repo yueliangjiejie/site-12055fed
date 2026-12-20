@@ -5,7 +5,6 @@
 // the site's recipe sheet.
 import "./globals.css";
 import AnalyticsTags from "@/components/site/AnalyticsTags";
-import FontsReady from "@/components/site/FontsReady";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -17,7 +16,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <AnalyticsTags />
-      <FontsReady />
     </>
   );
 }
