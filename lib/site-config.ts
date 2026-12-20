@@ -363,7 +363,10 @@ const OG_LOCALE_BY_LANGUAGE: Record<string, string> = { en: "en_US", zh: "zh_CN"
 /** og:locale for a language code; an explicit contract override wins. */
 export function ogLocaleFor(code: string, override?: string): string {
   if (override) return override;
-  const language = code.trim().toLowerCase().split(/[-_]/)[0] || "en";
+  const normalized = code.trim().toLowerCase().replace(/_/g, "-");
+  // zh-TW 的市場標記是 zh_TW，不是 zh_CN。
+  if (normalized === "zh-tw") return "zh_TW";
+  const language = normalized.split(/[-_]/)[0] || "en";
   return OG_LOCALE_BY_LANGUAGE[language] ?? `${language}_${language.toUpperCase()}`;
 }
 
