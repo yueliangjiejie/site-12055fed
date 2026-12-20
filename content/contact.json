@@ -5,8 +5,8 @@
   "heroText": "排盤結果報錯、畫面跑版、功能建議，都歡迎寫信給我們：hello@baziturn.com。下面的表單也可以，我們讀每一封。",
   "ctas": [
     {
-      "label": "先去免費排盤",
-      "href": "/bazi/"
+      "label": "寫信給我們",
+      "href": "#contact-email"
     }
   ],
   "sections": [

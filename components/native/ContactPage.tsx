@@ -6,6 +6,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { RichText } from "@/components/site/rich";
 import ContactForm from "./ContactForm";
+import styles from "./ContactPage.module.css";
 
 export default function ContactPage({
   content,
@@ -19,41 +20,38 @@ export default function ContactPage({
 
   return (
     <>
-      <div className="band band-narrow">
+      <div className={`band ${styles.contactHeroBand}`}>
         <SiteHeader config={config} strings={strings} />
-        <div className="container narrow-head">
-          <h1>{content.h1}</h1>
-          <p className="hero-lede"><RichText text={content.heroText} /></p>
-          {cta ? (
-            <div className="hero-actions">
-              <a className="btn-gold" href={cta.href}>
-                {cta.label}
-              </a>
-            </div>
-          ) : null}
-          <p className="updated-line" data-shipsite-updated>
-            {strings.lastUpdated} <time dateTime="2026-12-20">2026-12-20</time>
-          </p>
-        </div>
-          <figure className="band-media">
+        <div className={`container ${styles.contactHero}`}>
+          <div className={styles.contactHeroCopy}>
+            <h1>{content.h1}</h1>
+            <p className="hero-lede"><RichText text={content.heroText} /></p>
+            {cta ? (
+              <div className="hero-actions">
+                <a className="btn-gold" href={cta.href}>
+                  {cta.label}
+                </a>
+              </div>
+            ) : null}
+            <p className="updated-line" data-shipsite-updated>
+              {strings.lastUpdated} <time dateTime="2026-12-20">2026-12-20</time>
+            </p>
+          </div>
+          <figure className={styles.contactHeroFigure}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <picture>
-              <source
-                type="image/avif"
-                srcSet="/images/derived/contact-letter.w480.avif 480w, /images/derived/contact-letter.w960.avif 960w, /images/derived/contact-letter.w1440.avif 1440w"
-                sizes="(max-width: 700px) 92vw, 1100px"
-              />
-              <source
-                type="image/webp"
-                srcSet="/images/derived/contact-letter.w480.webp 480w, /images/derived/contact-letter.w960.webp 960w, /images/derived/contact-letter.w1440.webp 1440w"
-                sizes="(max-width: 700px) 92vw, 1100px"
-              />
-              <img alt="攤開的信紙與毛筆" height={1254} loading="lazy" src="/images/contact-letter.png" width={1880} />
-            </picture>
+            <img
+              alt="兩隻白頭翁在桃花枝上一起銜著一封信"
+              fetchPriority="high"
+              height={590}
+              loading="eager"
+              src="/images/baziturn-letter.svg"
+              width={1200}
+            />
           </figure>
+        </div>
       </div>
       <main id="main" className="page-ground">
-        <section className="section">
+        <section className={`section ${styles.contactFormSection}`}>
           <article className="container contact-grid">
             <div className="contact-form-col">
               <ContactForm strings={strings} />

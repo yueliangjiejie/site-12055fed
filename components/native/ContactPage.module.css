@@ -1,0 +1,44 @@
+/* 僅 /contact/ 使用：朱紅首屏兩欄——左邊內文靠左、右邊完整呈現信箋插畫。
+   不共用 .band-media（200px 寬、brightness 濾鏡、300px min-height）等舊樣式。 */
+.contactHero {
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+  gap: var(--space-6);
+  align-items: center;
+  padding-block: 22px 32px;
+}
+.contactHeroCopy { min-width: 0; }
+.contactHeroCopy h1 {
+  color: var(--paper);
+  margin-bottom: var(--space-3);
+}
+.contactHeroFigure {
+  margin: 0;
+  min-width: 0;
+}
+.contactHeroFigure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.contactFormSection { padding-top: 24px; }
+/* 錨點落點：非 sticky 頁首會捲走，只留一點上緣呼吸空間，讓「寫信給我們」跳到位不貼邊。 */
+.contactFormSection :global(#contact-email) { scroll-margin-top: 24px; }
+
+@media (max-width: 700px) {
+  /* 單欄：文字在上、插畫在下滿內容寬；圖下 20–24px 就接表單區。
+     .band/.section 是全站 class，在 CSS module 內要寫 :global() 才不會被加上 hash。 */
+  .contactHero {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-block: 14px 8px;
+  }
+  /* globals.css 同一區塊有 `.band { padding-block: 12px 14px !important }`，
+     同為 !important 才能贏（本 module 選擇器 (0,2,0) > (0,1,0)）。 */
+  :global(.band).contactHeroBand { padding-bottom: 4px !important; }
+  /* globals.css 的 `main.page-ground > *` 用 !important 強制 22px 版塊內距，
+     這裡以更高優先權抵消上緣，讓插畫下 24px 就接表單卡。 */
+  :global(main.page-ground) > .contactFormSection { padding-block: 0 22px !important; }
+  .contactFormSection :global(.contact-form-col) { padding-top: 12px; }
+}
