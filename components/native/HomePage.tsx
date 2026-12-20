@@ -34,7 +34,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
                 <a className="btn-ghost" href={secondaryCta.href}>{secondaryCta.label}</a>
               ) : null}
             </div>
-            <p className="hero-note">免費、免註冊：排盤在你自己的裝置上用曆法算出，不用聯網。</p>
+            <p className="hero-note">免費、免註冊：排盤在你自己的裝置上用曆法算出，不用連上網路。</p>
           </div>
           <figure className="hero-art">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -48,7 +48,7 @@ export default function HomePage({ content, config }: { content: PageContent; co
         </div>
       </div>
       <main id="main" className="page-ground">
-        <PaipanTool strings={strings} only />
+        <PaipanTool strings={strings} />
         <article className="container topic-layout">
           <div className="topic-prose">
             {sections.map((section) => (

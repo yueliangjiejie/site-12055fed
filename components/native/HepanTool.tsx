@@ -233,7 +233,7 @@ export default function HepanTool({ strings }: { strings: UiStrings }) {
         <section className="capability" data-capability="hehun-paipan" data-operation="tool-spec" data-state={state}>
           <p className="tool-lead">
             填兩個人的出生年、月、日（時間知道就填，不知道可留空），當場排出兩張盤。
-            排盤在你自己的裝置上用曆法算出，不用聯網；生辰不進網址、不上傳。
+            排盤在你自己的裝置上用曆法算出，不用連上網路；生辰不進網址、不上傳。
           </p>
           {carried ? (
             <div className="dianba-row" data-hepan-carried>

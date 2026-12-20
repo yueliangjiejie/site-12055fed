@@ -1,25 +1,38 @@
 {
-  "title": "Cookie 政策 — 八字算命",
-  "description": "八字算命 的Cookie 政策：数据实践、承诺与联系方式。",
-  "h1": "Cookie 政策",
-  "heroText": "本页说明 八字算命 的Cookie 政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
-  "ctas": [],
+  "title": "Cookie 與本機儲存說明｜命盤轉角 BaZiTurn",
+  "description": "本站排盤不使用 Cookie：說明瀏覽器裡實際存在的本機儲存（自願帶入暫存、偏好）、匿名統計的 Cookie，以及怎麼清除它們。",
+  "h1": "Cookie 與本機儲存說明",
+  "heroText": "排盤本身不用任何 Cookie。你的瀏覽器裡可能出現的，只有統計工具的 Cookie、以及你主動操作時留下的本機儲存，這一頁逐一說明。",
+  "ctas": [
+    { "label": "回到免費排盤", "href": "/bazi/" },
+    { "label": "看隱私政策", "href": "/privacy/" }
+  ],
+  "schema": { "dateModified": "2026-12-20" },
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookie 与追踪",
-      "body": "本站不使用非必要 Cookie，因此无需 Cookie 同意横幅。如未来引入分析或广告 Cookie，将先行更新本政策并按所述机制征求同意。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。对这份政策或本站数据实践有疑问，写信到 hello@baziturn.com。"
+      "id": "no-cookie-chart",
+      "title": "排盤與合盤：不用 Cookie",
+      "body": "排盤與合盤在瀏覽器本機用曆法算出，生辰不進 Cookie、不進網址。你輸入什麼、算出什麼，都只存在畫面上，重新整理後表單是空的。"
     },
     {
-      "id": "non-affiliation",
-      "title": "非官方声明",
-      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
+      "id": "local-storage",
+      "title": "本機儲存（不是 Cookie）",
+      "body": "兩個地方會用到瀏覽器的本機儲存技術，但它們不是 Cookie，也不會送到伺服器：一是「帶入合盤」時第一人的生辰暫存（sessionStorage），只活在你自己的分頁裡，關閉即清除；二是網站的顯示偏好。你可以在瀏覽器的「網站資料」設定裡逐站清除這些項目。"
+    },
+    {
+      "id": "analytics",
+      "title": "匿名統計的 Cookie",
+      "body": "網站使用匿名流量統計（例如 Google Analytics、Cloudflare Web Analytics 一類的工具），用來數頁面瀏覽與功能使用次數。這類工具會在你的瀏覽器留下 Cookie 或類似技術；統計資料不會與你輸入的生辰連結，因為生辰沒有上傳。"
+    },
+    {
+      "id": "how-clear",
+      "title": "怎麼清除或封鎖",
+      "body": "想清掉統計 Cookie：瀏覽器設定 → 隱私權 → 清除瀏覽資料 → 勾選 Cookie。想阻止統計：瀏覽器的追蹤防護或封鎖第三方 Cookie 即可，網站功能不受影響——排盤和合盤本來就不需要任何 Cookie。"
+    },
+    {
+      "id": "changes",
+      "title": "說明更新",
+      "body": "若日後儲存方式改變，我們會先更新這一頁。目前為止：沒有廣告 Cookie，沒有社群嵌入，沒有需要同意橫幅的追蹤組合。"
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie 政策",
-    "dateModified": "2026-11-28"
-  }
+  ]
 }

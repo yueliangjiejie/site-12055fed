@@ -7,10 +7,9 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
-import PricingPage from "./PricingPage";
+import TopicPage from "./TopicPage";
 import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
-import TopicPage from "./TopicPage";
 import BaziPage from "./BaziPage";
 import HepanPage from "./HepanPage";
 
@@ -33,7 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/hepan/": HepanPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
-  "/pricing/": PricingPage,
+  "/pricing/": TopicPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
   "/zinv-yuan/": TopicPage,
