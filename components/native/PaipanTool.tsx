@@ -267,7 +267,7 @@ export default function PaipanTool({ strings }: { strings: UiStrings }) {
                   <div className="field span-3">
                     <label htmlFor="bazi-b-t">{strings.labelTime}</label>
                     <input id="bazi-b-t" className="text-input" data-tool-input="b-t" type="text" inputMode="numeric" aria-invalid={baziShowErrors && !String(b.t).trim() && b.u !== "yes"} aria-describedby={baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? "bazi-b-t-err" : undefined} placeholder={strings.phTime} value={b.t} onChange={(e) => { setB({ ...b, t: e.target.value }); resetBaziOutput(); }} />
-                    {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">請填寫出生時間，如 13:30；確實不知道就把右邊選成「不確定」</p> : null}
+                    {baziShowErrors && !String(b.t).trim() && b.u !== "yes" ? <p className="field-error" id="bazi-b-t-err">請填寫出生時間，如 13:30；確實不知道就展開「更多選項」，選「是，時辰不確定」</p> : null}
                   </div>
                   <div className="span-6">
                     <details className="tool-more">

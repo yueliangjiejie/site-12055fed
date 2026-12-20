@@ -51,7 +51,7 @@
       "description": "單人排盤與雙人合盤各能看到什麼、有什麼限制：免費、免註冊，排盤在你的裝置上用曆法計算；本站目前沒有付費方案。",
       "index": true,
       "canonical": "/pricing/",
-      "navLabel": "價格",
+      "navLabel": "免費使用說明",
       "role": "pricing",
       "routeArchetype": "pricing",
       "indexPolicy": "index",
@@ -350,7 +350,7 @@
       "description": "紫微斗數排十二宮、八字排四柱：兩種術數怎麼分工、各自適合的問題，以及為什麼本站只做八字排盤與雙人合盤。",
       "index": true,
       "canonical": "/ziwei-paipan/",
-      "navLabel": "紫微排盤",
+      "navLabel": "紫微與八字",
       "routeArchetype": "article_guide",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -443,7 +443,7 @@
       "href": "/hepan/"
     },
     {
-      "label": "價格",
+      "label": "免費使用說明",
       "href": "/pricing/"
     },
     {
@@ -467,7 +467,7 @@
       "href": "/liunian/"
     },
     {
-      "label": "紫微排盤",
+      "label": "紫微與八字",
       "href": "/ziwei-paipan/"
     }
   ],
@@ -1647,6 +1647,14 @@
       "title": "幫助",
       "links": [
         {
+          "label": "排盤原理",
+          "href": "/methodology/"
+        },
+        {
+          "label": "免費使用說明",
+          "href": "/pricing/"
+        },
+        {
           "label": "聯絡我們",
           "href": "/contact/"
         }
@@ -1670,7 +1678,7 @@
       ]
     }
   ],
-  "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站為獨立運營的排盤工具站，與任何命理機構或大師無關。",
+  "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站獨立營運，與任何命理機構或大師無關。",
   "contactEmail": "hello@baziturn.com",
   "attribution": false,
   "freeFirstLaunch": {

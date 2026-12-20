@@ -35,6 +35,8 @@ const zhTW: UiStrings = {
   hintPlaceShort: "用於真太陽時校正；留空按台灣（UTC+8）計",
   runBazi: "開始排盤",
   beforeRunBazi: "排出的四柱、五行與每柱簡讀會顯示在這裡。",
+  groupA: "甲方",
+  groupB: "乙方",
   fourPillars: "四柱八字",
   pillarYear: "年柱",
   pillarMonth: "月柱",
@@ -81,6 +83,11 @@ const zhTW: UiStrings = {
   topicClosingTitle: "先把盤排出來，再談結論",
   topicClosingBody: "免費排盤免註冊、不計次數，盤在你自己的裝置上用曆法算出，不用連上網路，結果當場顯示。",
   seePlans: "看免費使用說明",
+  planFreeTag: "免費使用，不需要帳號",
+  mostPopular: "付費方案",
+  comingSoon: "即將開通",
+  trustLine: "免費排盤與合盤，生辰在你的裝置上計算。",
+  tableNote: "上表內容核對於",
   signinNotConfigured: "登入尚未開通：站方還沒有配置登入服務，免費排盤與合盤照常可用。",
 };
 
