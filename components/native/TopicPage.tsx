@@ -24,6 +24,10 @@ export default function TopicPage({
     strings.topicAsidePoint3,
   ];
   const showPricingLink = content.topicAside?.showPricingLink ?? false;
+  // 最後更新標記：與 LegalDoc 同一種讀法（content.schema.dateModified），
+  // 未給日期的專題頁維持原樣、不渲染任何標記。
+  const schema = content.schema as { dateModified?: string } | undefined;
+  const updated = schema?.dateModified;
 
   return (
     <>
@@ -34,6 +38,11 @@ export default function TopicPage({
           <p className="hero-lede">
             <RichText text={content.heroText} />
           </p>
+          {updated ? (
+            <p className="updated-line" data-shipsite-updated>
+              {strings.lastUpdated} <time dateTime={updated}>{updated}</time>
+            </p>
+          ) : null}
           {cta ? (
             <div className="hero-actions">
               <a className="btn-gold" href={cta.href}>
