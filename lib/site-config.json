@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "八字算命線上排盤｜免費八字與紫微命盤，按煩惱出報告",
-      "description": "免費八字算命線上排盤：輸入生辰當場排出四柱與紫微十二宮，附簡讀；想看得更深，按合婚、流年等煩惱解鎖點題報告。",
+      "title": "命盤轉角 BaZiTurn｜免費八字排盤與雙人合盤",
+      "description": "免費、免註冊：先排自己的八字命盤，再把兩個人的生辰並排合盤，看懂相處方式、準備婚前該聊的事。看懂命盤，想清楚下一步。",
       "index": true,
       "canonical": "/",
       "navLabel": "首頁",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d0835e77bee3b5807f5c670ff5b19d3ac92704c5ee0d40fc6de27ac48d2a82f4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/pricing/",
@@ -373,8 +373,8 @@
     {
       "path": "/bazi/",
       "contentKey": "bazi",
-      "title": "八字排盤｜免費四柱命盤線上排盤 — 命盤轉角 BaZiTurn",
-      "description": "輸入出生年月日與時辰（可標記時辰不詳），免費排出年、月、日、時四柱干支與五行，出生地可留空，按台灣 UTC+8 排盤。",
+      "title": "免費八字排盤｜查四柱、五行與十神，時辰不詳也能排｜命盤轉角",
+      "description": "免費八字排盤：請輸入西元國曆生日，排盤後會顯示對應農曆；時辰不詳可只排三柱，當場看四柱、五行與十神，免註冊。",
       "index": true,
       "canonical": "/bazi/",
       "navLabel": "八字排盤",
@@ -395,15 +395,15 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07",
+      "lastModified": "2026-12-20",
       "h1": "八字排盤",
       "heroText": "免費排出你的四柱命盤：年、月、日、時四柱干支與五行分佈，當場顯示，可存檔核對。"
     },
     {
       "path": "/hepan/",
       "contentKey": "hepan",
-      "title": "八字合盤｜雙人命盤免費對照 — 命盤轉角 BaZiTurn",
-      "description": "兩個人的生辰分開輸入，免費排出兩張四柱盤，對照年支與日支六沖、五行互補與年差，並依你選的情境給討論卡與今晚可問的一句話。",
+      "title": "免費八字合盤｜合八字、看兩人相處與婚前溝通｜命盤轉角",
+      "description": "輸入兩人的國曆生日，免費比對年支、日支六沖與五行。時辰不詳也能算，還能帶走婚後住哪裡、家用分擔和吵架後怎麼談的討論卡。免註冊。",
       "index": true,
       "canonical": "/hepan/",
       "navLabel": "八字合盤",
@@ -424,7 +424,7 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07",
+      "lastModified": "2026-12-20",
       "h1": "八字合盤",
       "heroText": "把兩個人的生辰並排排出兩張四柱盤：年支與日支的六沖、五行互補與年差一目了然，再依情境給你可討論的話題。"
     }
@@ -1674,9 +1674,8 @@
   "contactEmail": "hello@baziturn.com",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in"
     ]
   },
