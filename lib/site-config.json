@@ -848,10 +848,6 @@
               },
               {
                 "type": "prose",
-                "source": "usage-rules"
-              },
-              {
-                "type": "prose",
                 "source": "accuracy"
               }
             ]
