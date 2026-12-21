@@ -761,7 +761,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .flow-diagram li + li { padding-top: 16px; }
 .flow-step-index { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cinnabar-soft); border: 1px solid var(--background); color: var(--background); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transform: translateY(4px); }
 /* 合盤示範對話：輪替對話氣泡，畫在代碼裡的示例，可讓訪客一眼落眼並抄去用 */
-.example-dialog { margin: 14px 0 0; display: grid; gap: 12px; max-width: 60ch; }
+.example-dialog { margin: 14px 0 0; display: grid; gap: 12px; max-width: 48em; }
 .dialog-line { display: grid; gap: 3px; }
 .dialog-line.dialog-them { justify-items: end; }
 .dialog-line.dialog-them .dialog-speaker { text-align: right; }
