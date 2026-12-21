@@ -755,10 +755,10 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .topic-list { margin: 8px 0 0; padding-left: 1.2em; }
 .topic-list li { color: var(--ink-soft); font-size: 17px; line-height: 1.75; margin-bottom: 10px; }
 .topic-list li strong { display: block; margin-bottom: 2px; color: var(--ink); }
-/* 代码绘制的流程图（隐私说明等）：编号节点 + 虚线连接，让一屏文字有可落眼的结构 */
+/* 代码绘制的流程图（隐私说明等）：编号节点，用留白分隔，不画分隔线 */
 .flow-diagram { list-style: none; margin: 16px 0 0; padding: 0; display: grid; }
 .flow-diagram li { display: flex; gap: 12px; align-items: baseline; color: var(--ink-soft); font-size: 17px; line-height: 1.7; padding: 10px 0; }
-.flow-diagram li + li { border-top: 1px dashed var(--line-strong); }
+.flow-diagram li + li { padding-top: 16px; }
 .flow-step-index { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cinnabar-soft); border: 1px solid var(--background); color: var(--background); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transform: translateY(4px); }
 /* 合盤示範對話：輪替對話氣泡，畫在代碼裡的示例，可讓訪客一眼落眼並抄去用 */
 .example-dialog { margin: 14px 0 0; display: grid; gap: 12px; max-width: 60ch; }
