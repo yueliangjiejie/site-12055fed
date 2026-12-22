@@ -801,7 +801,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 }
 
 /* ===== repair round: one section rhythm, compact home, visible hovers, reading measure ===== */
-:root { --section-pad: 56px; --read-measure: 50em; }
+:root { --section-pad: 56px; --read-measure: 1088px; } /* 全站正文一種寬度（=64em@17px，即主要閱讀欄實測 1088px）；標題隨所屬閱讀欄同寬 */
 @media (max-width: 720px) { :root { --section-pad: 36px; } }
 main > section, main > .band, main > .page-ground > section, main > .page-ground > .container { margin-block: 0; }
 .section, .gallery-band, .closing-entry { padding-block: var(--section-pad); }
@@ -1078,8 +1078,8 @@ button.primary:hover,
 .topic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .topic-card { display: grid; grid-template-columns: minmax(0, 1fr); }
 .topic-card p { max-width: none; }
-.faq-list { grid-template-columns: minmax(0, 1fr) !important; max-width: 54em !important; }
-.faq-list dd, .faq-item dd { width: 100% !important; max-width: 54em !important; }
+.faq-list { grid-template-columns: minmax(0, 1fr) !important; max-width: var(--read-measure) !important; }
+.faq-list dd, .faq-item dd { width: 100% !important; max-width: var(--read-measure) !important; }
 @media (max-width: 900px) {
   .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .gallery-grid { grid-template-columns: minmax(0, 1fr) !important; }
@@ -1095,7 +1095,7 @@ button.primary:hover,
 .topic-card { aspect-ratio: auto !important; min-height: 0 !important; }
 .topic-photo { aspect-ratio: auto !important; height: 200px !important; max-height: 200px !important; }
 .topic-photo img { height: 100% !important; width: 100% !important; object-fit: cover; }
-.faq-list { max-width: 60em !important; gap: 18px !important; }
+.faq-list { max-width: var(--read-measure) !important; gap: 18px !important; }
 .faq-list dd { max-width: none !important; }
 @media (min-width: 901px) {
   .capability-panel .field-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
@@ -1108,20 +1108,19 @@ button.primary:hover,
 .plain-steps > li { padding-block: 12px !important; }
 
 /* —— repair: 阅读栏统一 64em（约 50–64 字/行） —— */
-.section-body, .section-head, .section-head p, .section-head > p,
-.reading-col, .reading-col p, .prose p, .faq-list, .faq-list dd, dd,
+.section-body, .section-head, .section-head p, .section-head > p, .section h2,
+.reading-col p, .prose p, .faq-list, .faq-list dd, dd, .container li,
+.narrow-head h1, .legal-section h2, .contact-topic h2,
 .topic-body, .legal-section p, .legal-doc p, .contact-topic p,
-.band p, .container > p, .steps-section p, article p { max-width: 75em !important; }
+.band p, .container > p, .steps-section p, article p { max-width: var(--read-measure) !important; }
 
-/* —— repair: 条款/隐私正文行宽 45–75 字（桌面端把阅读栏定宽 1288px（含左右 32px 内边距）居中，
-   正文 1224px ≈ 72 字/行。旧写法 margin-inline:-83px 是给窄栏外扩用的；栏已全宽时它把正文推出屏幕左缘
-   51px（padding 32px − 83px），1440×900 起每页都裁字，改为定宽居中，行宽不变。） —— */
-@media (min-width: 1290px) {
-  .reading-col { max-width: 1288px; }
-}
+/* —— repair: 条款/隐私正文行宽 45–75 字（阅读栏 = 正文测宽 + 容器左右内边距 32px×2，内容宽度恰为
+   var(--read-measure)，与全站正文同一条右缘。旧写法 margin-inline:-83px 是给窄栏外扩用的；
+   栏已全宽时它把正文推出屏幕左缘 51px（padding 32px − 83px），1440×900 起每页都裁字。） —— */
+.reading-col { max-width: calc(var(--read-measure) + 64px); }
 
 /* —— repair: 窄栏放宽到 45 字以上 —— */
-.faq-col { max-width: 52em !important; }
+.faq-col { max-width: var(--read-measure) !important; }
 .faq-item, .faq-list { max-width: 100% !important; }
 @media (min-width: 901px) {
   .topic-layout { grid-template-columns: minmax(0, 1fr) !important; }
