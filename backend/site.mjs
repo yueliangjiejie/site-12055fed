@@ -127,8 +127,14 @@ async function stats(request, env) {
     return json({ ok: false, error: "store_failed" }, 503);
   }
   try {
+    // 公开周结果只数真实访客：自动化与测试标记的事件带 probe:1
+    // （lib/shipsite-events.ts、lib/track.ts 的排除契约），在这里剔除，
+    // 探测排盘不混进「近 7 天真实完成的排盘」。
     const row = await env.DB
-      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?")
+      .prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND occurred_at > ?" +
+          " AND (props IS NULL OR (props NOT LIKE '%\"probe\":1%' AND props NOT LIKE '%\"probe\":true%'))",
+      )
       .bind(since)
       .first();
     return json({ ok: true, results_7d: row?.n ?? 0, since });
