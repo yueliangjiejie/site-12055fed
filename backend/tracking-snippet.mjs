@@ -17,12 +17,21 @@ export const TRACKING_SNIPPET_JS = `(function () {
   // 路由同判）。路径只是统计字段，这里改从 document.URL 解析，值相同、不触碰
   // 浏览器地址对象，且脚本正文保持与请求路径无关（inline script 的 CSP 哈希不变）。
   var path = new URL(document.URL).pathname;
+  // SS-FUNNEL-1222：entrance 只在本次 sessionStorage 里的第一次文档加载为 true，
+  // 刷新与同标签整页跳转不再重复计入外部入口；客户端路由切换由
+  // components/site/PageViewTracker.tsx 接手（navigation 逻辑不变）。
+  var key = "__shipsiteEntranceSent";
+  var entrance = false;
+  try {
+    entrance = !sessionStorage.getItem(key);
+    if (entrance) sessionStorage.setItem(key, "1");
+  } catch (e) {}
   window.__shipsiteEvents.push({ name: "page_view", path: path, at: new Date().toISOString() });
   var payload = JSON.stringify({
     name: "page_view",
     path: path,
     environment: "production",
-    props: { entrance: true }
+    props: { entrance: entrance, navigation: !entrance }
   });
   var url = "/api/_site/events";
   try {
