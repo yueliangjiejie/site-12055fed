@@ -78,7 +78,7 @@ a { color: inherit; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 26px; }
 /* 首屏原創插圖（米紙底白頭翁桃花枝）：坐在 hero-grid 右欄，等比縮放不溢出。 */
 .hero-art { margin: 0; align-self: center; justify-self: center; width: 100%; max-width: 520px; }
-.hero-art img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); box-shadow: 0 20px 48px rgba(43, 12, 8, 0.32); }
+.hero-art img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); } /* 不加投影：與深紅底以色階區分，陰影只留給真正浮起的元素 */
 .quiet-link { color: var(--paper-soft); text-decoration: underline; text-underline-offset: 3px; font-size: 16px; padding: 10px 0; }
 .quiet-link:hover { color: var(--accent); }
 .quiet-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -761,7 +761,7 @@ h1, h2, h3, h4, .brand, .pillar-tile { font-family: var(--font-display); }
 .flow-diagram li + li { padding-top: 16px; }
 .flow-step-index { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cinnabar-soft); border: 1px solid var(--background); color: var(--background); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transform: translateY(4px); }
 /* 合盤示範對話：輪替對話氣泡，畫在代碼裡的示例，可讓訪客一眼落眼並抄去用 */
-.example-dialog { margin: 14px 0 0; display: grid; gap: 12px; max-width: 48em; }
+.example-dialog { margin: 14px 0 0; display: grid; gap: 12px; max-width: none; } /* 與 .topic-prose 同一閱讀行寬（64em），不再另設 48em */
 .dialog-line { display: grid; gap: 3px; }
 .dialog-line.dialog-them { justify-items: end; }
 .dialog-line.dialog-them .dialog-speaker { text-align: right; }
