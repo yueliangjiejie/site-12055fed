@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d0835e77bee3b5807f5c670ff5b19d3ac92704c5ee0d40fc6de27ac48d2a82f4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-20"
+      "lastModified": "2026-12-22"
     },
     {
       "path": "/pricing/",
@@ -395,7 +395,7 @@
       "copyContractRef": "copy:84ee8f35f3ce263f0b49291ef65ad17858e3952c3cbf63ad6df23b8e0ee48a86",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-20",
+      "lastModified": "2026-12-22",
       "h1": "八字排盤",
       "heroText": "免費排出你的四柱命盤：年、月、日、時四柱干支與五行分佈，當場顯示，可存檔核對。"
     },
