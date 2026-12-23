@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-22 · 不再给 /ziwei-paipan 补紫微排盘内容或工具：该页已是「本站不做紫微排盘」的差异说明页，紫微已按站主指示移除，全站聚焦八字合盘。 — why: 站主明确要求清理旧会员、聚焦八字合盘；增长记录要求「紫微排盘工具第一屏」与此冲突，已按规则跳过并写入当日日志。 (from dijiang:turn_fee698b5287a4aa98225)
 - 2026-12-06 · Never re-add `.capability[data-state="error"] .text-input/.select` (or `.field …` without a :not(:focus) guard) in app/globals.css: error styling lives only on `[aria-invalid="true"]:not(:focus):not(:focus-visible)` (#8a — why: The old card-wide data-state rules overrode the focus rules (same specificity, earlier-then-later order), making "typing" and "error" look identical deep-red; QA/owner flagged it and a re-add would bring the finding straight back. (from run_64dc327c-59c)
 
 ## Product decisions
