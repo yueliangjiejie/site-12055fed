@@ -1582,12 +1582,6 @@
   "footerNote": "排盤與解讀內容僅供娛樂參考，不構成醫療、財務或法律建議；本站獨立營運，與任何命理機構或大師無關。",
   "contactEmail": "hello@baziturn.com",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-5RHPMJFDHZ",
     "clarity": "zvwc9g2eyk",
@@ -1597,5 +1591,12 @@
       "domain": "baziturn.com"
     }
   },
-  "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA"
+  "googleSiteVerification": "gUKGiKbbvoHK0qPMTmCYnuyh97Xqe7yUz8nTu55dzEA",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in"
+    ],
+    "reviewPricing": true
+  }
 }
