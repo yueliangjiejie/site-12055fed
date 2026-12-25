@@ -8,9 +8,10 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-25 · 外链提交只由 Dot 承接，禁止唤醒或加派其他外链机器人，避免重复投放 — owner's words: "外链已由 Dot 独家承接，禁止唤醒或加派其他外链 Bot、避免重复投放" (from dijiang:turn_8c17b04fcf0c4959b8d5)
 
 ## Never do
+- 2026-12-25 · 外链建设由 Dot 独家承接：禁止唤醒或加派任何其他外链 Bot，避免重复投放。 — why: 站主 12/25 明确指令（orq_r1e0zuwf1s）：外链已由 Dot 独家承接。 (from dijiang:turn_b4d3527141ba479e83e1)
 - 2026-12-22 · 不再给 /ziwei-paipan 补紫微排盘内容或工具：该页已是「本站不做紫微排盘」的差异说明页，紫微已按站主指示移除，全站聚焦八字合盘。 — why: 站主明确要求清理旧会员、聚焦八字合盘；增长记录要求「紫微排盘工具第一屏」与此冲突，已按规则跳过并写入当日日志。 (from dijiang:turn_fee698b5287a4aa98225)
 - 2026-12-06 · Never re-add `.capability[data-state="error"] .text-input/.select` (or `.field …` without a :not(:focus) guard) in app/globals.css: error styling lives only on `[aria-invalid="true"]:not(:focus):not(:focus-visible)` (#8a — why: The old card-wide data-state rules overrode the focus rules (same specificity, earlier-then-later order), making "typing" and "error" look identical deep-red; QA/owner flagged it and a re-add would bring the finding straight back. (from run_64dc327c-59c)
 
@@ -36,7 +37,6 @@ _(none yet)_
 - 2026-12-06 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec,tool-spec,tool-spec,tool-spec:hehun-paipan:sample:wu-zi-chong:acceptance_failed:hehun-paipan:wu-zi-chong: contains: expected output to include 庚子; saw: 甲（你）年柱己卯 月柱丙子 日柱 — why: it blocked 5 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 5×] (from run_87b2daad-1dd-infra-qa)
 - 2026-12-06 · QA keeps finding [owner-request.orq-rvgj3pel8j]: owner-request:route-1: Owner request [orq_rvgj3pel8j] (section-repeat): the owner asked for this and it is not met yet — 1440px the same claim in other words appears 4 tim — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_87b2daad-1dd-infra-qa)
 - 2026-12-02 · 点题报告要真的出报告，只能等站长加 LLM_API_KEY（以及登录用的 GOOGLE_CLIENT_ID/GOOGLE_CLIENT_SECRET）。在那之前站点只许答「报告生成服务尚未接通」，并且主按钮每次退出都必须把 data-state 写成 success 或 error，绝不留 idle；拦截面板给「登录」与「看会员方案」两条路，不用 role=alert。 — why: check_site_setup 报 LLM_BASE_URL/LLM_MODEL 未设置，owner_waits 列出这些键；QA 连续判 error 态与 idle 态两种失败，说明它要的是动作终止而不是挂在中间；done-criteria D12 允许密钥未加时答「尚未接通」。 (from run_e4447aa8-4cb-infra-qa)
-- 2026-12-02 · QA keeps finding: jtbd-e2e:no-tool-route-completed-a-real-browser-action — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_e4447aa8-4cb-infra-qa)
 
 ## Lessons
 - 2026-12-11 · On /fuhe, growth actions that ask to delete frozen sections cannot delete them outright — frozen_copy_cut refuses the cut; the passing fix keeps the section shell (id + title) and rewrites its body to be 复合-specific, so  — why: Turn-3 quick_check fired frozen_copy_cut listing 日支/流年与大运/五行/privacy as lost approved copy; the run_730de6eb fix (rewritten bodies, shells kept) passed the build check while still meeting the 复合-exclusive growth action. (from run_730de6eb-339)
